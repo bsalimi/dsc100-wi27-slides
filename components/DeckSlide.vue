@@ -52,12 +52,13 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
   if (getComputedStyle(pre).position === 'static') pre.style.position = 'relative'
 
   const bar = el('div', 'lv-bar')
+  const busyNote = el('span', 'lv-busy')
   const runBtn = el('button', 'lv-btn', '▶ Run')
   runBtn.title = 'Run this query (Ctrl or ⌘ + Enter). Changes are never saved.'
   const resetBtn = el('button', 'lv-btn ghost', '↺')
   resetBtn.title = 'Put the original query back'
   resetBtn.style.display = 'none'
-  bar.append(resetBtn, runBtn)
+  bar.append(busyNote, resetBtn, runBtn)
   pre.appendChild(bar)
 
   try { sql.contentEditable = 'plaintext-only' } catch { /* older browsers */ }
@@ -116,7 +117,7 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
     if (busy) { if (!auto) again = true; return }
     busy = true
     const text = textOf()
-    runBtn.textContent = dbState.status === 'ready' ? '▶ Running…' : '▶ Loading database…'
+    busyNote.textContent = dbState.status === 'ready' ? 'running…' : 'loading the database…'
     try {
       const r: any = await runSql(text, { cached: true })
       if (!alive) return
@@ -137,7 +138,7 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
       else if (!auto) panel(`<p class="lv-err">ERROR:  ${msg.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`, 'Error')
       else slots.forEach(s => s.classList.remove('lv-pending'))
     }
-    finally { busy = false; runBtn.textContent = '▶ Run'; if (again && alive) { again = false; run(false) } }
+    finally { busy = false; busyNote.textContent = ''; if (again && alive) { again = false; run(false) } }
   }
 
   if (hint && context !== 'overview') {

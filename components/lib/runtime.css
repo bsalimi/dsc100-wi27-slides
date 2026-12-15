@@ -11,7 +11,9 @@ pre[data-q]:not([data-norun]):hover { box-shadow: 0 0 0 2px #D9E3FB; }
 pre.lv-editing { box-shadow: 0 0 0 3px #BFD0FA; }
 .lv-bar { position: absolute; top: -13px; right: 12px; display: flex; gap: 6px; opacity: 0.75; transition: opacity 0.2s; z-index: 5; }
 pre:hover > .lv-bar, .lv-bar.on { opacity: 1; }
-.lv-btn { font: 600 17px/1 Inter, Arial, sans-serif; border: 1px solid #BFD0FA; background: #EFF4FF; color: #1D4ED8; border-radius: 8px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.lv-busy { font: 500 16px/26px Inter, Arial, sans-serif; color: #676D7A; background: #FFFFFF; border-radius: 6px; padding: 0 6px; }
+.lv-busy:empty { display: none; }
+.lv-btn { font: 600 19px/1 Inter, Arial, sans-serif; border: 1px solid #BFD0FA; background: #EFF4FF; color: #1D4ED8; border-radius: 8px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
 .lv-btn:hover { background: #DCE7FF; }
 .lv-btn.ghost { background: #FFFFFF; border-color: #D3D7DE; color: #676D7A; }
 .lv-btn[disabled] { opacity: 0.6; cursor: progress; }
