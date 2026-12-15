@@ -1,0 +1,17 @@
+<section class="v2 f40" data-quiz='{"type": "sql", "id": "sql/l5-big-q"}' data-slide="l5-big-q" id="l5-big-q" style="gap:30px">
+<h2 class="q">Question: which customers paid more than $320 in total?</h2>
+<div class="box q"><p class="boxt">Write it on your own (2 minutes)</p>
+<p>Customer ids and their total payments, only totals over $320, biggest first. One table is enough. Is the $320 test in WHERE or in HAVING?</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id, <span class="sq-f">SUM</span>(amount) <span class="sq-k">AS</span> total
+<span class="sq-k">FROM</span> payment
+___
+<span class="sq-k">ORDER BY</span> total <span class="sq-k">DESC</span>;</pre>
+<div class="col" data-click="1" style="gap:8px"><p class="tl m">A hint: single payments, for comparison</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">MIN</span>(amount), <span class="sq-f">MAX</span>(amount)
+<span class="sq-k">FROM</span> payment;
+<span class="lv-out" data-out="2"> min  |  max
+------+-------
+ 0.00 | 11.99</span></pre></div>
+<p class="pn">79</p>
+
+</section>

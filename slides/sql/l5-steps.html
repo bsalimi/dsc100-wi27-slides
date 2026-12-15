@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l5-steps" id="l5-steps" style="gap:32px">
+<h2 class="how">GROUP BY step by step, on five films. Step 1: the rows</h2>
+<p class="ql">In plain English: for each rental rate, how many of films 1–5, and their total length?</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> film_id, rental_rate, length
+<span class="sq-k">FROM</span> film <span class="sq-k">WHERE</span> film_id &lt;= <span class="sq-n">5</span>
+<span class="sq-k">ORDER BY</span> rental_rate;
+<span class="lv-out" data-out="1"> film_id | rental_rate | length
+---------+-------------+--------
+       1 |        0.99 |     86
+       3 |        <span class="mk-hl">2.99</span> |     50
+       4 |        <span class="mk-hl">2.99</span> |    117
+       5 |        <span class="mk-hl">2.99</span> |    130
+       2 |        4.99 |     48</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">FROM</span> and <span class="m">WHERE</span> run first: films 1 to 5, with their rate and length.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Sorted by rate only so the groups are easy to see.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Guess: how many output rows will GROUP BY rental_rate give?</p></div></div>
+<p class="pn">46</p>
+
+</section>

@@ -1,0 +1,20 @@
+<section class="v2 f40" data-slide="l6-sel" id="l6-sel" style="gap:28px">
+<h2>A subquery in SELECT: copies of each film</h2>
+<p class="ql">In plain English: for each film, how many copies do the stores have?</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, f.title,
+  (<span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> inventory i
+   <span class="sq-k">WHERE</span> i.film_id = f.film_id) <span class="sq-k">AS</span> copies
+<span class="sq-k">FROM</span> film f
+<span class="sq-k">WHERE</span> f.film_id &gt;= <span class="sq-n">12</span>
+<span class="sq-k">ORDER BY</span> f.film_id <span class="sq-k">LIMIT</span> <span class="sq-n">4</span>;
+<span class="lv-out" data-out="1"> film_id |     title      | copies
+---------+----------------+--------
+      12 | ALASKA PHANTOM |      7
+      13 | ALI FOREVER    |      4
+      14 | <span class="mk-hl">ALICE FANTASIA</span> |      0
+      15 | ALIEN CENTER   |      6</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>The subquery runs for each film and returns <span class="d">one number</span>: a COUNT always returns one row.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>ALICE FANTASIA has no copies: <span class="r">0</span>. Without WHERE and LIMIT: <span class="d">1,000 rows</span>, one per film.</p></div></div>
+<p class="pn">106</p>
+
+</section>

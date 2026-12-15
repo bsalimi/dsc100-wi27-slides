@@ -1,0 +1,15 @@
+<section class="v2 f40" data-slide="l4-where" id="l4-where" style="gap:40px">
+<h2>Where we are, and where we're going today</h2>
+<div class="pts"><div class="b"><div class="sq"></div><p>Last lecture: a <span class="m">join</span> keeps the pairs of rows that match; a self join uses one table twice.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Left open: rows with <span class="d">no match</span>, like a film with no copies or a customer who never rented.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Today: what <span class="d">NULL</span> means, how SQL compares it, and <span class="m">outer joins</span> that keep unmatched rows.</p></div></div>
+<div class="box q"><p class="boxt">Opening question</p>
+<p>rental has 51,805 rows, and every value equals itself. So why does this count only 51,564 of them?</p>
+<pre class="code s30" data-q="1" style="transform:translate(3px, 0)"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> return_date = return_date;
+<span class="lv-out" data-out="1"> count
+-------
+ 51564</span></pre></div>
+<p class="pn">2</p>
+
+</section>

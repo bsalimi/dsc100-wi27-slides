@@ -1,0 +1,23 @@
+<section class="v2 f40" data-slide="l5-ex-ans" id="l5-ex-ans" style="gap:14px">
+<h2 class="res">Answer: two LEFT JOINs, then count the rental key</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, f.title,
+       <span class="sq-f">COUNT</span>(r.rental_id) <span class="sq-k">AS</span> rentals
+<span class="sq-k">FROM</span> film f
+  <span class="sq-k">LEFT JOIN</span> inventory i
+    <span class="sq-k">ON</span> i.film_id = f.film_id
+  <span class="sq-k">LEFT JOIN</span> rental r
+    <span class="sq-k">ON</span> r.inventory_id = i.inventory_id
+<span class="sq-k">WHERE</span> f.film_id <span class="sq-k">BETWEEN</span> <span class="sq-n">31</span> <span class="sq-k">AND</span> <span class="sq-n">35</span>
+<span class="sq-k">GROUP BY</span> f.film_id, f.title
+<span class="sq-k">ORDER BY</span> f.film_id;
+<span class="lv-out" data-out="1"> film_id |            title            | rentals
+---------+-----------------------------+---------
+      31 | APACHE DIVINE               |      94
+      32 | APOCALYPSE FLAMINGOS        |      20
+      33 | <span class="mk-hl">APOLLO TEEN</span>                 |       0
+      34 | ARABIA DOGMA                |      47
+      35 | ARACHNOPHOBIA ROLLERCOASTER |      80</span></pre>
+<div class="box res"><p>APOLLO TEEN has no copies: the LEFT JOINs keep it, and <span class="m">COUNT(r.rental_id)</span> gives <span class="r">0</span>.</p></div>
+<p class="pn">82</p>
+
+</section>

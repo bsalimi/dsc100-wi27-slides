@@ -1,0 +1,24 @@
+<section class="v2 f40" data-slide="l4-cover-q" id="l4-cover-q" style="gap:26px">
+<h2 class="q">Question: do a condition and its NOT cover every row?</h2>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<p>rental has 51,805 rows. The left query keeps 51,162. How many does the right one keep?</p></div>
+<div class="row" style="gap:60px;align-items:flex-start"><div class="col" style="width:520px;gap:8px"><p class="tl">A condition</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> return_date
+   &gt;= <span class="sq-s">'2022-06-01'</span>;
+<span class="lv-out" data-out="1"> count
+-------
+ 51162</span></pre></div>
+<div class="col" style="width:560px;gap:8px"><p class="tl">Its NOT</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> <span class="sq-k">NOT</span> (return_date
+   &gt;= <span class="sq-s">'2022-06-01'</span>);</pre>
+<div class="col" data-click="1" style="gap:8px"><pre class="code s30"> count
+-------
+   402</pre></div></div></div>
+<div class="box res" data-click="1"><p><span class="r">402</span>, not 643: 51,162 + 402 = 51,564. The <span class="w">241 rentals still out</span> are in neither: their condition is UNKNOWN, and NOT UNKNOWN is still UNKNOWN.</p></div>
+<p class="pn">7</p>
+
+</section>

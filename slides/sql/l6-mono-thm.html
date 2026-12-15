@@ -1,0 +1,14 @@
+<section class="v2 f40" data-slide="l6-mono-thm" id="l6-mono-thm" style="gap:26px">
+<h2>Why a plain join can't say "every"</h2>
+<div class="box know"><p>A query built only from <span class="d">inner joins and WHERE</span>, with no subquery, aggregate, outer join or LIMIT, is always monotone.</p></div>
+<p class="tl m">Its meaning, from Lecture 3: try every pair of rows, keep the matches</p>
+<pre class="code s30">for each row x1 of R1:
+  for each row x2 of R2:
+    if WHERE holds for (x1, x2):
+      output the SELECT columns</pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>A new row only <span class="d">adds pairs</span> to try. Every pair kept before is still tried, and still kept.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>"Every copy at store 1" is <span class="w">not</span> monotone, so no plain join can answer it. It needs NOT EXISTS, NOT IN, ALL, GROUP BY, a LEFT JOIN … IS NULL (Lecture 4), or EXCEPT (next lecture).</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> "some" unnests into a plain join; "every" needs more.</p>
+<p class="pn">141</p>
+
+</section>

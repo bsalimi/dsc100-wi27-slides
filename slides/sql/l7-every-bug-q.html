@@ -1,0 +1,16 @@
+<section class="v2 f44" data-slide="l7-every-bug-q" id="l7-every-bug-q" style="gap:54px">
+<h2 class="q">Question: why does this query find no films?</h2>
+<div class="box q"><p class="boxt">Think for a minute, then tell your neighbor</p>
+<p>Same question, written with NOT EXISTS. It runs with no error and returns 0. But the answer is 238. What's wrong?</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> film f
+<span class="sq-k">WHERE</span> <span class="sq-k">NOT</span> <span class="sq-k">EXISTS</span>
+ (<span class="sq-k">SELECT</span> <span class="sq-n">1</span> <span class="sq-k">FROM</span> inventory i, film f
+  <span class="sq-k">WHERE</span> i.film_id = f.film_id
+    <span class="sq-k">AND</span> i.store_id &lt;&gt; <span class="sq-n">1</span>);
+<span class="lv-out" data-out="1"> count
+-------
+     0</span></pre>
+<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: which <span class="d">f</span> does the subquery's WHERE mean?</p></div></div>
+<p class="pn">180</p>
+
+</section>

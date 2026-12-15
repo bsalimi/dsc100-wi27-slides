@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l6-ew-res" id="l6-ew-res" style="gap:30px">
+<h2 class="res">Result: customers 2 and 3 are kept; 1 and 4 never paid over $10</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> c.customer_id
+<span class="sq-k">FROM</span> customer c
+<span class="sq-k">WHERE</span> <span class="sq-k">EXISTS</span>
+  (<span class="sq-k">SELECT</span> <span class="sq-n">1</span> <span class="sq-k">FROM</span> payment p
+   <span class="sq-k">WHERE</span> p.customer_id = c.customer_id
+     <span class="sq-k">AND</span> p.amount &gt; <span class="sq-n">10</span>)
+  <span class="sq-k">AND</span> c.customer_id &lt;= <span class="sq-n">4</span>
+<span class="sq-k">ORDER BY</span> c.customer_id;
+<span class="lv-out" data-out="1"> customer_id
+-------------
+           2
+           3</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>On all 999 customers, the same query keeps <span class="d">107</span>; with <span class="m">NOT EXISTS</span>, the other 892.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="m">EXISTS</span> asks for <span class="d">some</span> row: one is enough, and a second changes nothing.</p></div></div>
+<p class="pn">120</p>
+
+</section>

@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l4-left" id="l4-left" style="gap:36px">
+<h2>A LEFT OUTER JOIN keeps every row of the left table</h2>
+<div class="box know"><p>A <span class="d">LEFT OUTER JOIN</span> keeps every row of the left table: a row with no match appears once, with <span class="d">NULL</span> in the right table's columns.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, f.title, i.inventory_id
+<span class="sq-k">FROM</span> film f <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">WHERE</span> f.film_id <span class="sq-k">IN</span> (<span class="sq-n">32</span>, <span class="sq-n">33</span>)
+<span class="sq-k">ORDER BY</span> f.film_id, i.inventory_id;
+<span class="lv-out" data-out="1"> film_id |        title         | inventory_id
+---------+----------------------+--------------
+      32 | APOCALYPSE FLAMINGOS |          154
+      32 | APOCALYPSE FLAMINGOS |          155
+      33 | APOLLO TEEN          |       <span class="mk-hl">[NULL]</span></span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>The <span class="d">left</span> table is the one written first: here, film.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Film 33 is back, <span class="d">padded</span> with [NULL]: <span class="r">no copy</span>.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p><span class="m">LEFT JOIN</span> is short for LEFT OUTER JOIN.</p></div></div>
+<p class="pn">10</p>
+
+</section>

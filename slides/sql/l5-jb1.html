@@ -1,0 +1,22 @@
+<section class="v2 f40" data-slide="l5-jb1" id="l5-jb1" style="gap:30px">
+<h2 class="how">Build it: FROM and the joins. What is one row?</h2>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:944px;gap:8px"><p class="tl m">FROM and the joins</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> rental r
+<span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.inventory_id = r.inventory_id
+<span class="sq-k">JOIN</span> film_category fc <span class="sq-k">ON</span> fc.film_id = i.film_id;
+<span class="lv-out" data-out="1"> count
+--------
+ 122666</span></pre></div>
+<div class="col" style="width:316px;gap:8px"><p class="tl">Rentals</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> rental;
+<span class="lv-out" data-out="2"> count
+-------
+ 51805</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="w">122,666</span> rows from 51,805 rentals: a film has up to 3 categories, so a rental repeats, as with FAMILY SWEET.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>One row of this join is <span class="d">one rental in one category</span> of its film.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Per category, that is the count we want. Summed over categories, it is <span class="w">not</span> the number of rentals.</p></div></div>
+<p class="pn">86</p>
+
+</section>

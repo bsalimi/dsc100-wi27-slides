@@ -1,0 +1,21 @@
+<section class="v2 f40" data-slide="l6-ai-why" id="l6-ai-why" style="gap:50px">
+<h2 class="res">Answer: one NULL, and NOT IN is never TRUE</h2>
+<div class="box res"><p><span class="d">241 rentals</span> are still out: their return_date is NULL. day NOT IN (list) needs day &lt;&gt; every value, and day &lt;&gt; NULL is <span class="w">UNKNOWN</span>.</p></div>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:520px;gap:8px"><p class="tl">The NULLs: copies still out</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> return_date <span class="sq-k">IS</span> <span class="sq-k">NULL</span>;
+<span class="lv-out" data-out="1"> count
+-------
+   241</span></pre></div>
+<div class="col" style="width:740px;gap:8px"><p class="tl">The smallest case</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span>
+  <span class="sq-n">3</span> <span class="sq-k">NOT</span> <span class="sq-k">IN</span> (<span class="sq-n">1</span>, <span class="sq-n">2</span>) <span class="sq-k">AS</span> no_null,
+  <span class="sq-n">3</span> <span class="sq-k">NOT</span> <span class="sq-k">IN</span> (<span class="sq-n">1</span>, <span class="sq-n">2</span>, <span class="sq-k">NULL</span>) <span class="sq-k">AS</span> with_null;
+<span class="lv-out" data-out="2"> no_null | with_null
+---------+-----------
+ t       | [NULL]</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>NOT IN is a chain of ANDs: 3&lt;&gt;1 AND 3&lt;&gt;2 AND 3&lt;&gt;NULL. TRUE AND UNKNOWN is UNKNOWN; <span class="w">WHERE keeps only TRUE</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>One NULL in the list is enough: <span class="w">no day can pass</span>.</p></div></div>
+<p class="pn">149</p>
+
+</section>

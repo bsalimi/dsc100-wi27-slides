@@ -1,0 +1,18 @@
+<section class="v2 f40" data-quiz='{"type": "sql", "id": "sql/l7-ex2"}' data-slide="l7-ex2" id="l7-ex2" style="gap:32px">
+<h2 class="q">Your turn: customers who always paid at least $0.99</h2>
+<div class="box q"><p class="boxt">Write it in the class environment (5 minutes, ungraded)</p>
+<p>How many customers paid at least $0.99 every time? Use EXCEPT. What is a counterexample, exactly?</p></div>
+<div class="col" data-click="1" style="gap:16px">
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> (
+  <span class="sq-k">SELECT</span> customer_id <span class="sq-k">FROM</span> customer
+  <span class="sq-k">EXCEPT</span>
+  <span class="sq-k">SELECT</span> customer_id <span class="sq-k">FROM</span> payment
+  <span class="sq-k">WHERE</span> amount &lt; <span class="sq-n">0.99</span>) <span class="sq-k">AS</span> t;
+<span class="lv-out" data-out="1"> count
+-------
+   976</span></pre>
+<div class="box res"><p>976, including 2 who never paid. A counterexample is a payment <span class="w">under</span> $0.99. Writing &lt;= 0.99 also removes everyone with a 99-cent payment: <span class="w">18</span> left.</p></div>
+</div>
+<p class="pn">183</p>
+
+</section>

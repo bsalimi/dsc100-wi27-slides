@@ -1,0 +1,21 @@
+<section class="v2 f40" data-slide="l5-having" id="l5-having" style="gap:40px">
+<h2>HAVING keeps only the groups that pass</h2>
+<div class="box know"><p><span class="m">HAVING</span> keeps only the groups that meet a condition. It is checked <span class="d">after GROUP BY</span>, so its condition can use aggregates.</p></div>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:760px;gap:8px"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> rentals
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">GROUP BY</span> customer_id
+<span class="sq-k">HAVING</span> <span class="sq-f">COUNT</span>(*) &gt; <span class="sq-n">90</span>
+<span class="sq-k">ORDER BY</span> rentals <span class="sq-k">DESC</span>;
+<span class="lv-out" data-out="1"> customer_id | rentals
+-------------+---------
+         <span class="mk-hl">380</span> |      97
+         442 |      95
+         468 |      94
+         410 |      91</span></pre></div>
+<div class="pts" style="width:500px"><div class="b"><div class="sq"></div><p>997 customers, so 997 groups; <span class="r">4 pass</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Top: customer 380, with 97 rentals.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p><span class="m">COUNT(*)</span> twice: HAVING filters on it, SELECT shows it.</p></div></div></div>
+<p class="take" data-click="3"><span class="r">Takeaway:</span> WHERE filters rows before grouping; HAVING filters groups after.</p>
+<p class="pn">64</p>
+
+</section>

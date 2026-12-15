@@ -1,0 +1,19 @@
+<section class="v2 f40" data-quiz='{"type": "sql", "id": "sql/l4-ex2"}' data-slide="l4-ex2" id="l4-ex2" style="gap:32px">
+<h2 class="q">Your turn: which customers have never rented?</h2>
+<div class="box q"><p class="boxt">Write it in the class environment (5 minutes, ungraded)</p>
+<p>Ids and names of the customers with no rentals. Which table goes on the left? Which column do you test for NULL?</p></div>
+<div class="col" data-click="1" style="gap:16px">
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> c.customer_id, c.first_name, c.last_name
+<span class="sq-k">FROM</span> customer c <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> rental r
+  <span class="sq-k">ON</span> r.customer_id = c.customer_id
+<span class="sq-k">WHERE</span> r.rental_id <span class="sq-k">IS</span> <span class="sq-k">NULL</span>
+<span class="sq-k">ORDER BY</span> c.customer_id;
+<span class="lv-out" data-out="1"> customer_id | first_name | last_name
+-------------+------------+-----------
+         647 | JENNIFER   | MITCHELL
+         978 | SOFIA      | BAKER</span></pre>
+<div class="box res"><p>2 of the 999 customers. Put customer on the left; test rental's key, r.rental_id.</p></div>
+</div>
+<p class="pn">23</p>
+
+</section>

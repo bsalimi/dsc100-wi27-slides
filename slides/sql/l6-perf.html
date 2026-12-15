@@ -1,0 +1,21 @@
+<section class="v2 f40" data-slide="l6-perf" id="l6-perf" style="gap:14px">
+<h2>Speed: a subquery in SELECT runs once per row</h2>
+<p class="tl m">A subquery in SELECT, as in your answer</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> c.customer_id,
+  (<span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> rental r
+   <span class="sq-k">WHERE</span> r.customer_id = c.customer_id) <span class="sq-k">AS</span> n
+<span class="sq-k">FROM</span> customer c
+<span class="sq-k">ORDER BY</span> n <span class="sq-k">DESC</span>, c.customer_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+Time: 379 ms</pre>
+<p class="tl m">LEFT JOIN and GROUP BY, from Lecture 5</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> c.customer_id, <span class="sq-f">COUNT</span>(r.rental_id) <span class="sq-k">AS</span> n
+<span class="sq-k">FROM</span> customer c <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> rental r
+  <span class="sq-k">ON</span> r.customer_id = c.customer_id
+<span class="sq-k">GROUP BY</span> c.customer_id
+<span class="sq-k">ORDER BY</span> n <span class="sq-k">DESC</span>, c.customer_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+Time: 7.3 ms</pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Same top three: 380, 442, 468. The subquery runs <span class="w">999 times</span>, once per customer, each time looking through rental.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>The join reads rental <span class="d">once</span> and counts as it goes.</p></div></div>
+<p class="pn">113</p>
+
+</section>

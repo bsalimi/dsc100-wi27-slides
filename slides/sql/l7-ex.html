@@ -1,0 +1,18 @@
+<section class="v2 f40" data-quiz='{"type": "sql", "id": "sql/l7-ex"}' data-slide="l7-ex" id="l7-ex" style="gap:32px">
+<h2 class="q">Your turn: customers who returned every rental</h2>
+<div class="box q"><p class="boxt">Write it in the class environment (5 minutes, ungraded)</p>
+<p>How many customers have returned every rental? Use a set operation. Which two queries do you combine, and in which order?</p></div>
+<div class="col" data-click="1" style="gap:16px">
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> (
+  <span class="sq-k">SELECT</span> customer_id <span class="sq-k">FROM</span> customer
+  <span class="sq-k">EXCEPT</span>
+  <span class="sq-k">SELECT</span> customer_id <span class="sq-k">FROM</span> rental
+  <span class="sq-k">WHERE</span> return_date <span class="sq-k">IS</span> <span class="sq-k">NULL</span>) <span class="sq-k">AS</span> t;
+<span class="lv-out" data-out="1"> count
+-------
+   798</span></pre>
+<div class="box res"><p>All customers, minus the 201 with a rental still out: <span class="r">798</span>. That includes 2 who never rented. Starting from rental gives 796.</p></div>
+</div>
+<p class="pn">182</p>
+
+</section>

@@ -1,0 +1,12 @@
+<section class="v2 f40" data-slide="l2-andor-q" id="l2-andor-q" style="gap:40px">
+<h2 class="q">Mixing AND and OR: what does this query count?</h2>
+<div class="box q"><p class="boxt">Think for a minute, then tell your neighbor</p>
+<p>The request: films rated G or PG that run longer than 180 minutes. This query returns <span class="w">182</span> films. Does that look right? What did it actually count?</p></div>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> rating = <span class="sq-s">'G'</span> <span class="sq-k">OR</span> rating = <span class="sq-s">'PG'</span>
+  <span class="sq-k">AND</span> length &gt; <span class="sq-n">180</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">count</th></tr><tr><td class="n">182</td></tr></table></div>
+<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: only 13 films are longer than 3 hours and rated G or PG. Which condition does AND attach to?</p></div></div>
+<p class="pn">76</p>
+
+</section>

@@ -1,0 +1,20 @@
+<section class="v2 f40" data-slide="l5-rule" id="l5-rule" style="gap:22px">
+<h2>Every SELECT column is grouped or aggregated</h2>
+<div class="box rule"><p>Each column in <span class="m">SELECT</span> must be in <span class="m">GROUP BY</span> or inside an aggregate. One row per group can't hold <span class="w">178 different titles</span>.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rating, title, <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film <span class="sq-k">GROUP BY</span> rating;</pre>
+<p class="ql"><span class="e">PostgreSQL rejects it:</span></p>
+<pre class="code s30" style="white-space:pre-wrap"><span class="sq-e">ERROR:  column "film.title" must appear in the GROUP BY clause or be used in an aggregate function</span>
+LINE 1: SELECT rating, title, COUNT(*)
+                       ^</pre>
+<div class="row" style="gap:28px;align-items:center"><div class="col" style="width:300px;gap:4px"><p class="tl r">Fix: aggregate it</p>
+<p class="ts">MIN(title) is the first title, A to Z</p></div>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> rating, <span class="sq-f">MIN</span>(title), <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film <span class="sq-k">GROUP BY</span> rating <span class="sq-k">ORDER BY</span> rating <span class="sq-k">LIMIT</span> <span class="sq-n">2</span>;
+<span class="lv-out" data-out="2"> rating |       min        | count
+--------+------------------+-------
+ G      | ACE GOLDFINGER   |   178
+ PG     | ACADEMY DINOSAUR |   194</span></pre></div>
+<p class="pn">58</p>
+
+</section>

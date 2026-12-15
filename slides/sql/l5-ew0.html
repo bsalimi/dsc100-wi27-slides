@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l5-ew0" id="l5-ew0" style="gap:30px">
+<h2 class="how">Groups with nothing in them: three customers on July 4, 2026</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id, rental_id
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> customer_id <span class="sq-k">IN</span> (<span class="sq-n">6</span>, <span class="sq-n">486</span>, <span class="sq-n">647</span>)
+  <span class="sq-k">AND</span> rental_date &gt;= <span class="sq-s">'2026-07-04'</span>
+  <span class="sq-k">AND</span> rental_date &lt;  <span class="sq-s">'2026-07-05'</span>
+<span class="sq-k">ORDER BY</span> customer_id, rental_id;
+<span class="lv-out" data-out="1"> customer_id | rental_id
+-------------+-----------
+           6 |     86966
+         486 |     86954
+         486 |     86963</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Customer 6 rented once that day, customer 486 twice, customer <span class="d">647 not at all</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Goal: rentals that day <span class="d">per customer</span>, with 647 shown as <span class="r">0</span>.</p></div></div>
+<p class="pn">72</p>
+
+</section>

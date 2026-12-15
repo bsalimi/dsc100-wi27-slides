@@ -1,0 +1,16 @@
+<section class="v2 f40" data-slide="l2-ai" id="l2-ai" style="gap:32px">
+<h2 class="q">Check the query: a date filter that finds nothing</h2>
+<div class="box q"><p class="boxt">The request</p>
+<p>List the rentals made on July 4, 2026.</p></div>
+<p class="tl">The kind of query AI tools write, and its output</p>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rental_id, customer_id <span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date = <span class="sq-s">'2026-07-04'</span>;</pre><table class="res s30" data-out="1"><tr><th>rental_id</th><th>customer_id</th></tr></table><p class="tfoot" data-outfoot="1">(0 rows)</p></div>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:720px"><div class="pts"><div class="b"><div class="sq"></div><p>It runs, with no error, and says nobody rented anything that day.</p></div>
+<div class="b"><div class="sq"></div><p>Think for a minute, then tell your neighbor: <span class="w">what's wrong?</span></p></div>
+</div></div>
+<div class="col" data-click="1" style="width:560px;gap:8px"><p class="tl m">Hint: rental 54, as stored</p><div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> rental_date
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_id = <span class="sq-n">54</span>;</pre><table class="res s30" data-out="2"><tr><th>rental_date</th></tr><tr><td>2022-05-25 06:23:25+00</td></tr></table></div></div></div>
+<p class="pn">89</p>
+
+</section>

@@ -1,0 +1,20 @@
+<section class="v2 f40" data-slide="l6-wit-self" id="l6-wit-self" style="gap:24px">
+<h2 class="how">Longest films, way 3: a self join, then HAVING</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.rating, f.title, f.length
+<span class="sq-k">FROM</span> film f <span class="sq-k">JOIN</span> film f2
+  <span class="sq-k">ON</span> f2.rating = f.rating
+<span class="sq-k">GROUP BY</span> f.film_id, f.rating, f.title, f.length
+<span class="sq-k">HAVING</span> f.length = <span class="sq-f">MAX</span>(f2.length)
+<span class="sq-k">ORDER BY</span> f.rating, f.title <span class="sq-k">LIMIT</span> <span class="sq-n">4</span>;
+<span class="lv-out" data-out="1"> rating |     title      | length
+--------+----------------+--------
+ G      | CONTROL ANTHEM |    185
+ G      | DARN FORRESTER |    185
+ G      | MUSCLE BRIGHT  |    185
+ PG     | WORST BANGER   |    185</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Each film f is paired with <span class="d">every film f2</span> of its rating; one group per f.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>HAVING keeps f when its length equals MAX(f2.length): <span class="r">the same 14</span>.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> compute the maximum, then keep the rows that equal it.</p>
+<p class="pn">147</p>
+
+</section>

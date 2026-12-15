@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l7-compat-q" id="l7-compat-q" style="gap:32px">
+<h2 class="q">Question: will this query run?</h2>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> title, film_id <span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>
+<span class="sq-k">UNION</span>
+<span class="sq-k">SELECT</span> first_name, actor_id <span class="sq-k">FROM</span> actor
+<span class="sq-k">WHERE</span> actor_id = <span class="sq-n">1</span>;</pre>
+<p>A: it fails with an error. B: it runs. If B, what comes back?</p></div>
+<div class="box res" data-click="1"><p class="boxt">Answer</p>
+<pre class="code s30">      title       | film_id
+------------------+---------
+ ACADEMY DINOSAUR |       1
+ PENELOPE         |       1</pre>
+<p>B. Text lines up with text, integer with integer. But <span class="w">PENELOPE sits under title</span>: PostgreSQL checks types, never meaning.</p></div>
+<p class="pn">163</p>
+
+</section>

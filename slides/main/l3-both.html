@@ -1,0 +1,14 @@
+<section class="v2 f40" data-slide="l3-both" id="l3-both" style="gap:22px">
+<h2 class="res">“In both” questions need a self join</h2>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> a.actor_id
+<span class="sq-k">FROM</span> film_actor a
+  <span class="sq-k">JOIN</span> film_actor b <span class="sq-k">ON</span> b.actor_id = a.actor_id
+<span class="sq-k">WHERE</span> a.film_id = <span class="sq-n">1</span> <span class="sq-k">AND</span> b.film_id = <span class="sq-n">9</span>
+<span class="sq-k">ORDER BY</span> a.actor_id;</pre><table class="res s30" data-out="1"><tr><th class="n">actor_id</th></tr><tr><td class="n">10</td></tr><tr><td class="n">53</td></tr><tr><td class="n">108</td></tr></table></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Copy <span class="d">a</span>: a row for film 1. Copy <span class="d">b</span>: a row for film 9.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="m">ON b.actor_id = a.actor_id</span> says the two rows are about the same actor.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Same 3 actors as by hand: <span class="r">10, 53 and 108</span>.</p></div></div>
+<p class="take" data-click="3"><span class="r">Takeaway:</span> "in both X and Y" usually means a self join: two copies, one per condition.</p>
+<p class="pn">148</p>
+
+</section>

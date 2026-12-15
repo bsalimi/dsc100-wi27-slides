@@ -1,0 +1,36 @@
+<section class="v2 f40" data-slide="l6-ex-sel-ans" id="l6-ex-sel-ans" style="gap:24px">
+<h2 class="res">Answer: 999 rows both ways, with a LEFT JOIN</h2>
+<div class="row" style="gap:16px;align-items:flex-start"><div class="col" style="width:640px;gap:8px"><p class="tl m">Subquery in SELECT</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> c.customer_id,
+  (<span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> payment p
+   <span class="sq-k">WHERE</span> p.customer_id
+       = c.customer_id) <span class="sq-k">AS</span> n
+<span class="sq-k">FROM</span> customer c
+<span class="sq-k">WHERE</span> c.customer_id
+      <span class="sq-k">IN</span> (<span class="sq-n">291</span>, <span class="sq-n">647</span>, <span class="sq-n">978</span>)
+<span class="sq-k">ORDER BY</span> c.customer_id;
+<span class="lv-out" data-out="1"> customer_id | n
+-------------+----
+         291 | 63
+         647 |  0
+         978 |  0</span></pre></div>
+<div class="col" style="width:640px;gap:8px"><p class="tl m">Unnested: LEFT JOIN, count the key</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> c.customer_id,
+  <span class="sq-f">COUNT</span>(p.payment_id) <span class="sq-k">AS</span> n
+<span class="sq-k">FROM</span> customer c
+<span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> payment p
+  <span class="sq-k">ON</span> p.customer_id
+   = c.customer_id
+<span class="sq-k">WHERE</span> c.customer_id
+      <span class="sq-k">IN</span> (<span class="sq-n">291</span>, <span class="sq-n">647</span>, <span class="sq-n">978</span>)
+<span class="sq-k">GROUP BY</span> c.customer_id
+<span class="sq-k">ORDER BY</span> c.customer_id;
+<span class="lv-out" data-out="2"> customer_id | n
+-------------+----
+         291 | 63
+         647 |  0
+         978 |  0</span></pre></div></div>
+<div class="box res"><p>Both: 999 rows, the same counts. An inner JOIN gives 997: 647 and 978 never paid.</p></div>
+<p class="pn">112</p>
+
+</section>

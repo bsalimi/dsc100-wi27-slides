@@ -1,0 +1,23 @@
+<section class="v2 f40" data-quiz='{"type": "sql", "id": "sql/l6-ex2"}' data-slide="l6-ex2" id="l6-ex2" style="gap:28px">
+<h2 class="q">Your turn: films no one rented in 2025</h2>
+<div class="box q"><p class="boxt">Write it in the class environment (5 minutes, ungraded)</p>
+<p>The films that no one rented in 2025. Use NOT EXISTS. Hint: a rental points to a copy, and a copy to a film.</p></div>
+<div class="row" data-click="1" style="gap:28px;align-items:flex-start">
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, f.title <span class="sq-k">FROM</span> film f
+<span class="sq-k">WHERE</span> <span class="sq-k">NOT</span> <span class="sq-k">EXISTS</span>
+  (<span class="sq-k">SELECT</span> <span class="sq-n">1</span> <span class="sq-k">FROM</span> inventory i <span class="sq-k">JOIN</span> rental r
+     <span class="sq-k">ON</span> r.inventory_id = i.inventory_id
+   <span class="sq-k">WHERE</span> i.film_id = f.film_id
+     <span class="sq-k">AND</span> r.rental_date &gt;= <span class="sq-s">'2025-01-01'</span>
+     <span class="sq-k">AND</span> r.rental_date &lt;  <span class="sq-s">'2026-01-01'</span>)
+<span class="sq-k">ORDER BY</span> f.film_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> film_id |     title
+---------+----------------
+      14 | ALICE FANTASIA
+      33 | APOLLO TEEN
+      36 | ARGONAUTS TOWN</span></pre>
+<div class="box res" style="width:440px"><p><span class="r">46 films</span>: the 42 with no copies, plus 4 with copies but no 2025 rental: 261, 459, 656, 799.</p></div>
+</div>
+<p class="pn">136</p>
+
+</section>

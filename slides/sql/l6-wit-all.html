@@ -1,0 +1,20 @@
+<section class="v2 f40" data-slide="l6-wit-all" id="l6-wit-all" style="gap:34px">
+<h2 class="how">Longest films, way 2: &gt;= ALL films of its rating</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.rating, f.title, f.length
+<span class="sq-k">FROM</span> film f
+<span class="sq-k">WHERE</span> f.length &gt;= <span class="sq-k">ALL</span>
+ (<span class="sq-k">SELECT</span> f2.length <span class="sq-k">FROM</span> film f2
+  <span class="sq-k">WHERE</span> f2.rating = f.rating)
+<span class="sq-k">ORDER BY</span> f.rating, f.title <span class="sq-k">LIMIT</span> <span class="sq-n">4</span>;
+<span class="lv-out" data-out="1"> rating |     title      | length
+--------+----------------+--------
+ G      | CONTROL ANTHEM |    185
+ G      | DARN FORRESTER |    185
+ G      | MUSCLE BRIGHT  |    185
+ PG     | WORST BANGER   |    185</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Correlated: each film is compared with every film of <span class="d">its own</span> rating.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="m">&gt;= ALL</span>, not &gt; ALL: the film is in its own list, and no film is longer than itself.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Without the LIMIT: <span class="r">the same 14 films</span>.</p></div></div>
+<p class="pn">146</p>
+
+</section>

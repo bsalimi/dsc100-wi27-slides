@@ -1,0 +1,16 @@
+<section class="v2 f40" data-quiz='{"type": "poll", "options": ["a", "b", "c"], "id": "sql/l4-chain-q"}' data-slide="l4-chain-q" id="l4-chain-q" style="gap:22px">
+<h2 class="q">Question: every film with its rentals. How many films come back?</h2>
+<div class="box q"><p class="boxt">Think for a minute, then vote</p>
+<p>The request: every film, with its rentals; films never rented still appear. The query keeps every film with a LEFT JOIN, then adds rental with a plain JOIN. How many distinct films: (a) 1,000, (b) 958, or (c) 42?</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span>
+             f.film_id)
+<span class="sq-k">FROM</span> film f
+<span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">JOIN</span> rental r
+  <span class="sq-k">ON</span> r.inventory_id
+   = i.inventory_id;</pre>
+<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: in a padded row, what is i.inventory_id? What does a plain JOIN do with it?</p></div></div>
+<p class="pn">24</p>
+
+</section>

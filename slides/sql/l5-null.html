@@ -1,0 +1,15 @@
+<section class="v2 f40" data-slide="l5-null" id="l5-null" style="gap:32px">
+<h2 class="q">Question: what do aggregates do with NULL?</h2>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*), <span class="sq-f">COUNT</span>(original_language_id),
+       <span class="sq-f">MAX</span>(original_language_id)
+<span class="sq-k">FROM</span> film;</pre>
+<p>original_language_id is <span class="d">NULL in all 1,000 films</span>. What are the three numbers?</p></div>
+<div class="box res" data-click="1"><p class="boxt">Answer</p>
+<pre class="code s30"> count | count |  max
+-------+-------+--------
+  1000 |     0 | [NULL]</pre>
+<p>Aggregates <span class="r">skip NULLs</span>. COUNT of no values is <span class="r">0</span>; SUM, AVG, MIN and MAX of no values are <span class="r">NULL</span>.</p></div>
+<p class="pn">44</p>
+
+</section>

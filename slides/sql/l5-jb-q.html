@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l5-jb-q" id="l5-jb-q" style="gap:34px">
+<h2 class="q">Question: which categories were rented most in 2022?</h2>
+<div class="box q"><p class="boxt">Plan it with your neighbor (2 minutes)</p>
+<p>Count the 2022 rentals per category, keep the categories with more than 2,900, most first. Which tables, in what order? What goes in WHERE, and what in HAVING?</p></div>
+<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: a rental points to a copy, a copy to a film, a film to its category.</p></div></div>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:620px;gap:8px"><p class="tl">One film, its rows in film_category</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> film_id, category_id
+<span class="sq-k">FROM</span> film_category
+<span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>;
+<span class="lv-out" data-out="1"> film_id | category_id
+---------+-------------
+       1 |          10
+       1 |          13
+       1 |          16</span></pre></div>
+<div class="col" style="width:644px;gap:8px"><div class="pts"><div class="b"><div class="sq"></div><p>Notice: film 1 has <span class="d">three</span> categories, like FAMILY SWEET. Keep that in mind when you count.</p></div></div></div></div>
+<p class="pn">85</p>
+
+</section>

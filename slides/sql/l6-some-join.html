@@ -1,0 +1,27 @@
+<section class="v2 f40" data-slide="l6-some-join" id="l6-some-join" style="gap:30px">
+<h2>"Some" unnests into a join, with DISTINCT</h2>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:600px;gap:8px"><p class="tl w">Count the rows</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film_actor fa
+<span class="sq-k">JOIN</span> film_category fc
+  <span class="sq-k">ON</span> fc.film_id = fa.film_id
+<span class="sq-k">WHERE</span> fc.category_id = <span class="sq-n">14</span>;
+<span class="lv-out" data-out="1"> count
+-------
+   782</span></pre></div>
+<div class="col" style="width:660px;gap:8px"><p class="tl r">Count each actor once</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> fa.actor_id)
+<span class="sq-k">FROM</span> film_actor fa
+<span class="sq-k">JOIN</span> film_category fc
+  <span class="sq-k">ON</span> fc.film_id = fa.film_id
+<span class="sq-k">WHERE</span> fc.category_id = <span class="sq-n">14</span>;
+<span class="lv-out" data-out="2"> count
+-------
+   194</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>The join keeps <span class="w">one row per (actor, Sci-Fi film) pair</span>: 782 rows.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="m">COUNT(DISTINCT fa.actor_id)</span> counts each actor once: <span class="r">194</span>, as with EXISTS and IN.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>A matching pair <span class="d">is</span> the "some": one Sci-Fi film is all an actor needs.</p></div></div>
+<p class="take" data-click="3"><span class="r">Takeaway:</span> "some" can be written with EXISTS, IN, or a join with DISTINCT.</p>
+<p class="pn">123</p>
+
+</section>

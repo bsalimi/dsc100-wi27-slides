@@ -1,0 +1,21 @@
+<section class="v2 f40" data-slide="l7-order" id="l7-order" style="gap:24px">
+<h2 class="how">ORDER BY and LIMIT apply to the whole result</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> film_actor <span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>
+<span class="sq-k">UNION</span>
+<span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> film_actor <span class="sq-k">WHERE</span> film_id = <span class="sq-n">9</span>
+<span class="sq-k">ORDER BY</span> actor_id <span class="sq-k">DESC</span> <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> actor_id
+----------
+      198
+      <span class="mk-hl">194</span>
+      188</span></pre>
+<p class="ql">ORDER BY inside the first query. <span class="e">PostgreSQL rejects it:</span></p>
+<pre class="code s30" data-q="2" style="white-space:pre-wrap"><span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> film_actor <span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>
+<span class="sq-k">ORDER BY</span> actor_id
+<span class="sq-k">UNION</span>
+<span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> film_actor <span class="sq-k">WHERE</span> film_id = <span class="sq-n">9</span>;
+<span class="lv-out" data-out="2"><span class="sq-e">ERROR:  syntax error at or near "UNION"</span></span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>198 and 188 come from film 1, <span class="mk-hl">194</span> from film 9: one sort over the combined rows.</p></div></div>
+<p class="pn">178</p>
+
+</section>

@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l5-ew2" id="l5-ew2" style="gap:14px">
+<h2 class="how">With a LEFT JOIN, customer 647 keeps one padded row</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> c.customer_id, r.rental_id
+<span class="sq-k">FROM</span> customer c
+<span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> rental r <span class="sq-k">ON</span> r.customer_id = c.customer_id
+ <span class="sq-k">AND</span> r.rental_date &gt;= <span class="sq-s">'2026-07-04'</span>
+ <span class="sq-k">AND</span> r.rental_date &lt;  <span class="sq-s">'2026-07-05'</span>
+<span class="sq-k">WHERE</span> c.customer_id <span class="sq-k">IN</span> (<span class="sq-n">6</span>, <span class="sq-n">486</span>, <span class="sq-n">647</span>)
+<span class="sq-k">ORDER BY</span> c.customer_id, r.rental_id;
+<span class="lv-out" data-out="1"> customer_id | rental_id
+-------------+-----------
+           6 |     86966
+         486 |     86954
+         486 |     86963
+         647 |    <span class="mk-hl">[NULL]</span></span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>The date test is in <span class="m">ON</span> (Lecture 4). 647 keeps <span class="d">one row</span>, rental_id [NULL]. COUNT(*)?</p></div></div>
+<p class="pn">74</p>
+
+</section>

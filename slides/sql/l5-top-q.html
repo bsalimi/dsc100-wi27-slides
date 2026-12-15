@@ -1,0 +1,14 @@
+<section class="v2 f40" data-quiz='{"type": "sql", "id": "sql/l5-top-q"}' data-slide="l5-top-q" id="l5-top-q" style="gap:40px">
+<h2 class="q">Question: which film was rented the most, ever?</h2>
+<div class="box q"><p class="boxt">Write it with your neighbor (3 minutes)</p>
+<p>The three most-rented films, with their titles and rental counts. Which tables? What do you group by? Why might you group by both film_id and title?</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> ___, ___, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> rentals
+<span class="sq-k">FROM</span> rental r
+  ___
+<span class="sq-k">GROUP BY</span> ___
+<span class="sq-k">ORDER BY</span> ___
+<span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre>
+<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: Lecture 3's path rental → inventory → film, then GROUP BY, ORDER BY, LIMIT.</p></div></div>
+<p class="pn">77</p>
+
+</section>

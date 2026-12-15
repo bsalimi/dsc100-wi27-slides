@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l6-exists" id="l6-exists" style="gap:34px">
+<h2>EXISTS asks: does the subquery return any row?</h2>
+<div class="box know"><p><span class="m">EXISTS (subquery)</span> is TRUE when the subquery returns at least one row. <span class="m">NOT EXISTS (subquery)</span> is TRUE when it returns none.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> c.customer_id, c.first_name, c.last_name
+<span class="sq-k">FROM</span> customer c
+<span class="sq-k">WHERE</span> <span class="sq-k">NOT</span> <span class="sq-k">EXISTS</span>
+  (<span class="sq-k">SELECT</span> <span class="sq-n">1</span> <span class="sq-k">FROM</span> rental r
+   <span class="sq-k">WHERE</span> r.customer_id = c.customer_id)
+<span class="sq-k">ORDER BY</span> c.customer_id;
+<span class="lv-out" data-out="1"> customer_id | first_name | last_name
+-------------+------------+-----------
+         647 | JENNIFER   | MITCHELL
+         978 | SOFIA      | BAKER</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">SELECT 1</span>: only whether a row exists matters, not what it holds.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>With EXISTS instead: <span class="r">997</span> customers. Lecture 4's LEFT JOIN … IS NULL finds the same 2.</p></div></div>
+<p class="pn">114</p>
+
+</section>

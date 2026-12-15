@@ -1,0 +1,13 @@
+<section class="v2 f40" data-slide="l2-like-ans" id="l2-like-ans" style="gap:34px">
+<h2 class="res">LIKE is case-sensitive; ILIKE is not</h2>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> description <span class="sq-k">LIKE</span> <span class="sq-s">'%Astronaut%'</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">count</th></tr><tr><td class="n">78</td></tr></table></div>
+<div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> title
+<span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> description <span class="sq-k">LIKE</span> <span class="sq-s">'%Astronaut%'</span>
+<span class="sq-k">ORDER BY</span> title <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="2"><tr><th>title</th></tr><tr><td>ALLEY EVOLUTION</td></tr><tr><td>AMERICAN CIRCUS</td></tr><tr><td>ANGELS LIFE</td></tr></table></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Capital A, as written. Lower-case <span class="m">LIKE '%astronaut%'</span>: <span class="w">0</span>, no error. ILIKE: 78.</p></div></div>
+<p class="pn">81</p>
+
+</section>

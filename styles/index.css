@@ -1,0 +1,2 @@
+/* Slidev chrome only; slide content is styled inside each slide's shadow root */
+.slidev-layout.deck-layout { padding: 0; }

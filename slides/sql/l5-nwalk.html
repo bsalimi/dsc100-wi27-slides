@@ -1,0 +1,16 @@
+<section class="v2 f40" data-slide="l5-nwalk" id="l5-nwalk" style="gap:34px">
+<h2 class="res">Answer: 5, 3 and August 30. Aggregates skip the NULLs</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*), <span class="sq-f">COUNT</span>(return_date),
+       <span class="sq-f">MAX</span>(return_date)::date
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_id <span class="sq-k">IN</span> (<span class="sq-n">11033</span>, <span class="sq-n">11496</span>, <span class="sq-n">11951</span>,
+                    <span class="sq-n">12352</span>, <span class="sq-n">14324</span>);
+<span class="lv-out" data-out="1"> count | count |    max
+-------+-------+------------
+     5 |     3 | 2022-08-30</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">COUNT(*)</span> counts <span class="d">rows</span>: all 5, NULL or not.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="m">COUNT(return_date)</span> counts <span class="d">values</span>: the 2 NULLs are skipped, so 3.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p><span class="m">MAX</span> looks only at the 3 dates. SUM, AVG and MIN skip NULLs the same way.</p></div></div>
+<p class="pn">43</p>
+
+</section>

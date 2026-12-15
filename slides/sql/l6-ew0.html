@@ -1,0 +1,25 @@
+<section class="v2 f40" data-slide="l6-ew0" id="l6-ew0" style="gap:30px">
+<h2 class="how">EXISTS by hand: which customers made some payment over $10?</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:480px;gap:8px"><p class="tl">The outer rows: customers 1 to 4</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id
+<span class="sq-k">FROM</span> customer
+<span class="sq-k">WHERE</span> customer_id &lt;= <span class="sq-n">4</span>
+<span class="sq-k">ORDER BY</span> customer_id;
+<span class="lv-out" data-out="1"> customer_id
+-------------
+           1
+           2
+           3
+           4</span></pre></div>
+<div class="col" style="width:780px;gap:8px"><p class="tl m">The query</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> c.customer_id
+<span class="sq-k">FROM</span> customer c
+<span class="sq-k">WHERE</span> <span class="sq-k">EXISTS</span>
+  (<span class="sq-k">SELECT</span> <span class="sq-n">1</span> <span class="sq-k">FROM</span> payment p
+   <span class="sq-k">WHERE</span> p.customer_id = c.customer_id
+     <span class="sq-k">AND</span> p.amount &gt; <span class="sq-n">10</span>);</pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>For each customer c: look for <span class="d">one</span> payment of c over $10. <span class="m">EXISTS</span> is true if the subquery returns <span class="d">at least one row</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Four outer rows, so the subquery runs <span class="d">four times</span>.</p></div></div>
+<p class="pn">115</p>
+
+</section>

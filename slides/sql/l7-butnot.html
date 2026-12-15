@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l7-butnot" id="l7-butnot" style="gap:30px">
+<h2 class="how">EXCEPT is "but not": some Action film, no Drama film</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> actor_cat
+  <span class="sq-k">WHERE</span> category_id = <span class="sq-n">1</span>
+<span class="sq-k">EXCEPT</span>
+<span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> actor_cat
+  <span class="sq-k">WHERE</span> category_id = <span class="sq-n">7</span>
+<span class="sq-k">ORDER BY</span> actor_id;
+<span class="lv-out" data-out="1"> actor_id
+----------
+        6
+      109
+      199</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Three actors: BETTE NICHOLSON, SYLVESTER DERN and JULIA FAWCETT.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>"No Drama film" is an "every" question in disguise: <span class="d">every</span> film of theirs is not Drama. EXCEPT handles it without NOT EXISTS.</p></div></div>
+<p class="pn">170</p>
+
+</section>

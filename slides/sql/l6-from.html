@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l6-from" id="l6-from" style="gap:24px">
+<h2>A subquery in FROM is a derived table</h2>
+<div class="box know"><p>A subquery in FROM gives a <span class="d">derived table</span>: the outer query reads its result like any other table.</p></div>
+<p class="tl w">Average rentals per customer who rented: aggregates can't be nested</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">AVG</span>(<span class="sq-f">COUNT</span>(*)) <span class="sq-k">FROM</span> rental
+<span class="sq-k">GROUP BY</span> customer_id;
+<span class="lv-out" data-out="1"><span class="sq-e">ERROR:  aggregate function calls cannot be nested</span></span></pre>
+<p class="tl m">Count per customer in FROM, then average</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">AVG</span>(n)
+<span class="sq-k">FROM</span> (<span class="sq-k">SELECT</span> customer_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> n
+      <span class="sq-k">FROM</span> rental
+      <span class="sq-k">GROUP BY</span> customer_id) <span class="sq-k">AS</span> t;
+<span class="lv-out" data-out="2">         avg
+---------------------
+ 51.9608826479438315</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>t: one row per customer, <span class="d">997</span> rows. Average: <span class="r">about 52</span>.</p></div></div>
+<p class="pn">142</p>
+
+</section>

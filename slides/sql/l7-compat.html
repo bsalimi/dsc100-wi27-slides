@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l7-compat" id="l7-compat" style="gap:24px">
+<h2>The two queries must line up, column by column</h2>
+<div class="box know"><p>Two query results <span class="d">line up</span> when they have the <span class="d">same number of columns</span> and each pair of columns, in order, has <span class="d">compatible types</span>: text with text, numbers with numbers.</p></div>
+<p class="ql">Two columns against one. <span class="e">PostgreSQL rejects it:</span></p>
+<pre class="code s30" data-q="1" style="white-space:pre-wrap"><span class="sq-k">SELECT</span> actor_id, first_name <span class="sq-k">FROM</span> actor
+<span class="sq-k">UNION</span>
+<span class="sq-k">SELECT</span> customer_id <span class="sq-k">FROM</span> customer;
+<span class="lv-out" data-out="1"><span class="sq-e">ERROR:  each UNION query must have the same number of columns</span></span></pre>
+<p class="ql">Text against an integer. <span class="e">Rejected again:</span></p>
+<pre class="code s30" data-q="2" style="white-space:pre-wrap"><span class="sq-k">SELECT</span> first_name <span class="sq-k">FROM</span> actor
+<span class="sq-k">UNION</span>
+<span class="sq-k">SELECT</span> customer_id <span class="sq-k">FROM</span> customer;
+<span class="lv-out" data-out="2"><span class="sq-e">ERROR:  UNION types text and integer cannot be matched</span></span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Columns pair up <span class="d">by position</span>, not by name.</p></div></div>
+<p class="pn">162</p>
+
+</section>

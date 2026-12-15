@@ -1,0 +1,30 @@
+<section class="v2 f40" data-slide="l5-mystery" id="l5-mystery" style="gap:30px">
+<h2 class="res">Query 1: one row per rating, each aggregate on its own</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:530px;gap:8px"><p class="tl">Query 1</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rating, <span class="sq-f">MAX</span>(length),
+       <span class="sq-f">MIN</span>(rental_rate)
+<span class="sq-k">FROM</span> film <span class="sq-k">GROUP BY</span> rating
+<span class="sq-k">ORDER BY</span> rating;
+<span class="lv-out" data-out="1"> rating | max | min
+--------+-----+------
+ G      | 185 | 0.99
+ PG     | 185 | 0.99
+ PG-13  | 185 | 0.99
+ R      | 185 | 0.99
+ NC-17  | 184 | 0.99</span></pre></div>
+<div class="col" style="width:730px;gap:8px"><p class="tl w">The 185-minute G films</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> title, length, rental_rate
+<span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> rating = <span class="sq-s">'G'</span>
+  <span class="sq-k">AND</span> length = <span class="sq-n">185</span>;
+<span class="lv-out" data-out="2">     title      | length | rental_rate
+----------------+--------+-------------
+ CONTROL ANTHEM |    185 |        4.99
+ DARN FORRESTER |    185 |        4.99
+ MUSCLE BRIGHT  |    185 |        2.99</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Five rows: for each rating, the <span class="d">longest length</span> and the <span class="d">lowest rate</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>They <span class="w">may come from different films</span>: the 185-minute G films rent for $2.99 or $4.99, not $0.99.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> each aggregate looks at the whole group on its own.</p>
+<p class="pn">61</p>
+
+</section>

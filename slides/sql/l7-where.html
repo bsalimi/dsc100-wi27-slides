@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l7-where" id="l7-where" style="gap:34px">
+<h2>Where we are, and where we're going today</h2>
+<div class="pts"><div class="b"><div class="sq"></div><p>Last lecture: <span class="m">subqueries</span>, a query inside a query: IN, EXISTS, NOT EXISTS, and derived tables.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Today: combine two results with <span class="m">UNION, INTERSECT and EXCEPT</span>, and decide when repeats count.</p></div></div>
+<div class="box q"><p class="boxt">Opening question</p>
+<p>Pagila has 200 actors and 999 customers. This query counts actors and customers together and gets 1,179. Where did 20 go?</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> (
+  <span class="sq-k">SELECT</span> first_name, last_name <span class="sq-k">FROM</span> actor
+  <span class="sq-k">UNION</span>
+  <span class="sq-k">SELECT</span> first_name, last_name <span class="sq-k">FROM</span> customer
+) <span class="sq-k">AS</span> people;
+<span class="lv-out" data-out="1"> count
+-------
+  1179</span></pre></div>
+<p class="pn">153</p>
+
+</section>

@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l7-lost" id="l7-lost" style="gap:30px">
+<h2 class="res">Answer: July EXCEPT August, and the answer is no one</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id <span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date &gt;= <span class="sq-s">'2022-07-01'</span>
+  <span class="sq-k">AND</span> rental_date &lt;  <span class="sq-s">'2022-08-01'</span>
+<span class="sq-k">EXCEPT</span>
+<span class="sq-k">SELECT</span> customer_id <span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date &gt;= <span class="sq-s">'2022-08-01'</span>
+  <span class="sq-k">AND</span> rental_date &lt;  <span class="sq-s">'2022-09-01'</span>;
+<span class="lv-out" data-out="1"> customer_id
+-------------
+(0 rows)</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="r">0 rows</span>: every July customer rented again in August. An empty result can be the right answer.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Swapped, August EXCEPT July asks something else: who rented in August <span class="d">but not in July</span>?</p></div></div>
+<p class="pn">173</p>
+
+</section>

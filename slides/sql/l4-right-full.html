@@ -1,0 +1,23 @@
+<section class="v2 f40" data-slide="l4-right-full" id="l4-right-full" style="gap:40px">
+<h2>Back to film and inventory: RIGHT = JOIN, FULL = LEFT. Why?</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:630px;gap:8px"><p class="tl">RIGHT: 4,581 rows, like JOIN</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film f
+  <span class="sq-k">RIGHT</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id;
+<span class="lv-out" data-out="1"> count
+-------
+  4581</span></pre></div>
+<div class="col" style="width:630px;gap:8px"><p class="tl">FULL: 4,623 rows, like LEFT</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film f
+  <span class="sq-k">FULL</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id;
+<span class="lv-out" data-out="2"> count
+-------
+  4623</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>RIGHT keeps every copy, but <span class="d">every copy already has a film</span>: nothing to pad.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>inventory.film_id is a foreign key and never NULL, so only film's side can lack a match: <span class="r">FULL = LEFT here</span>.</p></div></div>
+<p class="pn">34</p>
+
+</section>

@@ -1,0 +1,9006 @@
+[
+ {
+  "deck": "main",
+  "slide": "c-sql",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title, rental_rate FROM film WHERE film_id = 611;",
+  "static": {
+   "cols": [
+    "title",
+    "rental_rate"
+   ],
+   "numCols": [
+    false,
+    true
+   ],
+   "rows": [
+    [
+     "MUSKETEERS WAIT",
+     "4.99"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "c-sql",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT first_name, last_name FROM customer WHERE customer_id = 291;",
+  "static": {
+   "cols": [
+    "first_name",
+    "last_name"
+   ],
+   "numCols": [
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "TONI",
+     "HOLT"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "c-dbms",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM rental\nWHERE customer_id = 291;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "64"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "c-dm-rental",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM rental WHERE customer_id = 291;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "64"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "c-dm-rental",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "INSERT INTO rental (rental_date,\n  inventory_id, customer_id, staff_id)\nVALUES ('2026-07-29', 2787, 291, 1);",
+  "printedOutput": "INSERT 0 1"
+ },
+ {
+  "deck": "main",
+  "slide": "c-models",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT actor_id, film_id\nFROM film_actor\nWHERE film_id = 1\nORDER BY actor_id LIMIT 5;",
+  "static": {
+   "cols": [
+    "actor_id",
+    "film_id"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "10",
+     "1"
+    ],
+    [
+     "20",
+     "1"
+    ],
+    [
+     "30",
+     "1"
+    ],
+    [
+     "40",
+     "1"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "c-json",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT jsonb_pretty(\n  jsonb_build_object(\n    'film_id', film_id,\n    'title', title,\n    'special_features',\n      special_features))\nFROM film WHERE film_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "c-iskey",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) AS films,\n       COUNT(DISTINCT title) AS titles,\n       COUNT(DISTINCT rating) AS ratings\nFROM film;",
+  "static": {
+   "cols": [
+    "films",
+    "titles",
+    "ratings"
+   ],
+   "numCols": [
+    true,
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "1000",
+     "1000",
+     "5"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-where",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT rental_id FROM rental\nWHERE rental_date = '2026-07-04';",
+  "static": {
+   "cols": [
+    "rental_id"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [],
+   "rowCls": [],
+   "footer": "(0 rows)"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-unordered",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT film_id, title FROM film\nLIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title"
+   ],
+   "numCols": [
+    true,
+    false
+   ],
+   "rows": [
+    [
+     "483",
+     "JERICHO MULAN"
+    ],
+    [
+     "310",
+     "FEVER EMPIRE"
+    ],
+    [
+     "349",
+     "GANGS PRIDE"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": [
+   "310",
+   "349",
+   "483"
+  ]
+ },
+ {
+  "deck": "main",
+  "slide": "l2-unordered",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT film_id, title FROM film\nORDER BY film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title"
+   ],
+   "numCols": [
+    true,
+    false
+   ],
+   "rows": [
+    [
+     "1",
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "2",
+     "ACE GOLDFINGER"
+    ],
+    [
+     "3",
+     "ADAPTATION HOLES"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-flat",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT film_id, special_features FROM film\nORDER BY film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id",
+    "special_features"
+   ],
+   "numCols": [
+    true,
+    false
+   ],
+   "rows": [
+    [
+     "1",
+     "{\"Deleted Scenes\",\"Behind the Scenes\"}"
+    ],
+    [
+     "2",
+     "{Trailers,\"Deleted Scenes\"}"
+    ],
+    [
+     "3",
+     "{Trailers,\"Deleted Scenes\"}"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-impl",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT film_id, title, rating\nFROM film\nORDER BY film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title",
+    "rating"
+   ],
+   "numCols": [
+    true,
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "1",
+     "ACADEMY DINOSAUR",
+     "PG"
+    ],
+    [
+     "2",
+     "ACE GOLDFINGER",
+     "G"
+    ],
+    [
+     "3",
+     "ADAPTATION HOLES",
+     "NC-17"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-impl2",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT film_id, title, rating\nFROM film\nORDER BY film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title",
+    "rating"
+   ],
+   "numCols": [
+    true,
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "1",
+     "ACADEMY DINOSAUR",
+     "PG"
+    ],
+    [
+     "2",
+     "ACE GOLDFINGER",
+     "G"
+    ],
+    [
+     "3",
+     "ADAPTATION HOLES",
+     "NC-17"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-pdi",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM payment;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "51061"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ldi",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "BEGIN;\nALTER TABLE film ADD COLUMN subtitle text;\nSELECT film_id, title, rating\nFROM film WHERE film_id = 1;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title",
+    "rating"
+   ],
+   "numCols": [
+    true,
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "1",
+     "ACADEMY DINOSAUR",
+     "PG"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ldi",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "ROLLBACK;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-declarative",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title FROM film\nWHERE rental_rate = 4.99;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-sfw",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s36",
+  "sql": "SELECT [DISTINCT] columns\nFROM   table\nWHERE  condition;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-sfw",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title FROM film WHERE film_id = 611;",
+  "static": {
+   "cols": [
+    "title"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "MUSKETEERS WAIT"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-order",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title FROM film WHERE rental_rate = 4.99;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-order",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM film;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "1000"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-order",
+  "k": 3,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM film WHERE rental_rate = 4.99;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "336"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-order",
+  "k": 4,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title FROM film\nWHERE rental_rate = 4.99 ORDER BY film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "title"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "ACE GOLDFINGER"
+    ],
+    [
+     "AIRPLANE SIERRA"
+    ],
+    [
+     "AIRPORT POLLOCK"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-proj",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title, rating FROM film\nORDER BY film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "title",
+    "rating"
+   ],
+   "numCols": [
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "ACADEMY DINOSAUR",
+     "PG"
+    ],
+    [
+     "ACE GOLDFINGER",
+     "G"
+    ],
+    [
+     "ADAPTATION HOLES",
+     "NC-17"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-expr",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s36",
+  "sql": "SELECT title, length,\n       ROUND(length / 60.0, 2) AS hours,\n       rental_rate * 2 AS two_nights\nFROM film\nWHERE film_id <= 3\nORDER BY film_id;",
+  "static": {
+   "cols": [
+    "title",
+    "length",
+    "hours",
+    "two_nights"
+   ],
+   "numCols": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "ACADEMY DINOSAUR",
+     "86",
+     "1.43",
+     "1.98"
+    ],
+    [
+     "ACE GOLDFINGER",
+     "48",
+     "0.80",
+     "9.98"
+    ],
+    [
+     "ADAPTATION HOLES",
+     "50",
+     "0.83",
+     "5.98"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-sel",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title, rental_rate FROM film\nWHERE rating = 'G' AND rental_rate = 0.99\nORDER BY film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "title",
+    "rental_rate"
+   ],
+   "numCols": [
+    false,
+    true
+   ],
+   "rows": [
+    [
+     "ALAMO VIDEOTAPE",
+     "0.99"
+    ],
+    [
+     "ANNIE IDENTITY",
+     "0.99"
+    ],
+    [
+     "ARMAGEDDON LOST",
+     "0.99"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ww0",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT film_id, title, rating, length\nFROM film\nWHERE film_id <= 6\nORDER BY film_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title",
+    "rating",
+    "length"
+   ],
+   "numCols": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "rows": [
+    [
+     "1",
+     "ACADEMY DINOSAUR",
+     "PG",
+     "86"
+    ],
+    [
+     "2",
+     "ACE GOLDFINGER",
+     "G",
+     "48"
+    ],
+    [
+     "3",
+     "ADAPTATION HOLES",
+     "NC-17",
+     "50"
+    ],
+    [
+     "4",
+     "AFFAIR PREJUDICE",
+     "G",
+     "117"
+    ],
+    [
+     "5",
+     "AFRICAN EGG",
+     "G",
+     "130"
+    ],
+    [
+     "6",
+     "AGENT TRUMAN",
+     "PG",
+     "169"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ww0",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title\nFROM film\nWHERE rating = 'G'\n  AND length > 100;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ww1",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title\nFROM film\nWHERE rating = 'G'\n  AND length > 100;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ww2",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title\nFROM film\nWHERE rating = 'G'\n  AND length > 100;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ww3",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title\nFROM film\nWHERE rating = 'G'\n  AND length > 100;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ww4",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title\nFROM film\nWHERE rating = 'G'\n  AND length > 100;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ww5",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title\nFROM film\nWHERE rating = 'G'\n  AND length > 100;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ww6",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title\nFROM film\nWHERE rating = 'G'\n  AND length > 100;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ww-res",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title\nFROM film\nWHERE rating = 'G'\n  AND length > 100\n  AND film_id <= 6\nORDER BY film_id;",
+  "static": {
+   "cols": [
+    "title"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "AFFAIR PREJUDICE"
+    ],
+    [
+     "AFRICAN EGG"
+    ]
+   ],
+   "rowCls": [
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-andor-q",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film\nWHERE rating = 'G' OR rating = 'PG'\n  AND length > 180;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "182"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-andor",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film\nWHERE rating = 'G'\n   OR (rating = 'PG'\n       AND length > 180);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "182"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-andor",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film\nWHERE (rating = 'G'\n    OR rating = 'PG')\n  AND length > 180;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "13"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-inb",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film\nWHERE rating IN ('G', 'PG');",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "372"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-inb",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film\nWHERE length BETWEEN 90 AND 100;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "70"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-inb",
+  "k": 3,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title, length\nFROM film\nWHERE length BETWEEN 90 AND 100\nORDER BY length, title LIMIT 2;",
+  "static": {
+   "cols": [
+    "title",
+    "length"
+   ],
+   "numCols": [
+    false,
+    true
+   ],
+   "rows": [
+    [
+     "BASIC EASY",
+     "90"
+    ],
+    [
+     "CIRCUS YOUTH",
+     "90"
+    ]
+   ],
+   "rowCls": [
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-like",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title\nFROM film\nWHERE title LIKE '%DINOSAUR%'\nORDER BY title;",
+  "static": {
+   "cols": [
+    "title"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "CENTER DINOSAUR"
+    ],
+    [
+     "DINOSAUR SECRETARY"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-like",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film\nWHERE title LIKE '%dinosaur%';",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "0"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-like",
+  "k": 3,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film\nWHERE title ILIKE '%dinosaur%';",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "3"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-like-q",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT description\nFROM film\nWHERE film_id IN (557, 891);",
+  "static": {
+   "cols": [
+    "description"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "A Stunning Tale of a Mad Cow And a Boy who must Battle a Boy in ."
+    ],
+    [
+     ".Berlin"
+    ],
+    [
+     "A Boring Display of a Man And a Dog who must Redeem a Girl in A ."
+    ],
+    [
+     ".U-Boat"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-like-ans",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film\nWHERE description LIKE '%Astronaut%';",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "78"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-like-ans",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title\nFROM film\nWHERE description LIKE '%Astronaut%'\nORDER BY title LIMIT 3;",
+  "static": {
+   "cols": [
+    "title"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "ALLEY EVOLUTION"
+    ],
+    [
+     "AMERICAN CIRCUS"
+    ],
+    [
+     "ANGELS LIFE"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-distinct",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT rating FROM film\nORDER BY film_id LIMIT 4;",
+  "static": {
+   "cols": [
+    "rating"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "PG"
+    ],
+    [
+     "G"
+    ],
+    [
+     "NC-17"
+    ],
+    [
+     "G"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "hl",
+    "",
+    "hl"
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-distinct",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT DISTINCT rating FROM film;",
+  "static": {
+   "cols": [
+    "rating"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "R"
+    ],
+    [
+     "PG-13"
+    ],
+    [
+     "PG"
+    ],
+    [
+     "NC-17"
+    ],
+    [
+     "G"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-orderby",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title, length FROM film\nORDER BY length DESC, title\nLIMIT 3;",
+  "static": {
+   "cols": [
+    "title",
+    "length"
+   ],
+   "numCols": [
+    false,
+    true
+   ],
+   "rows": [
+    [
+     "CHICAGO NORTH",
+     "185"
+    ],
+    [
+     "CONTROL ANTHEM",
+     "185"
+    ],
+    [
+     "DARN FORRESTER",
+     "185"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ex",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title, rating, length\nFROM film\nWHERE rating IN ('PG', 'PG-13')\n  AND description LIKE '%Dog%'\nORDER BY length\nLIMIT 3;",
+  "static": {
+   "cols": [
+    "title",
+    "rating",
+    "length"
+   ],
+   "numCols": [
+    false,
+    false,
+    true
+   ],
+   "rows": [
+    [
+     "CHAMPION FLATLINERS",
+     "PG",
+     "51"
+    ],
+    [
+     "GOODFELLAS SALUTE",
+     "PG",
+     "56"
+    ],
+    [
+     "VISION TORQUE",
+     "PG-13",
+     "59"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-df-types",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT pg_typeof(rating) AS rating,\n       pg_typeof(rental_rate) AS rate\nFROM film LIMIT 1;",
+  "static": {
+   "cols": [
+    "rating",
+    "rate"
+   ],
+   "numCols": [
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "mpaa_rating",
+     "numeric"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-pandas",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title, rental_rate\nFROM film\nWHERE rating = 'G'\n  AND rental_rate = 0.99\nLIMIT 2;",
+  "static": {
+   "cols": [
+    "title",
+    "rental_rate"
+   ],
+   "numCols": [
+    false,
+    true
+   ],
+   "rows": [
+    [
+     "JAPANESE RUN",
+     "0.99"
+    ],
+    [
+     "GLASS DYING",
+     "0.99"
+    ]
+   ],
+   "rowCls": [
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ai",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT rental_id, customer_id FROM rental\nWHERE rental_date = '2026-07-04';",
+  "static": {
+   "cols": [
+    "rental_id",
+    "customer_id"
+   ],
+   "numCols": [
+    false,
+    false
+   ],
+   "rows": [],
+   "rowCls": [],
+   "footer": "(0 rows)"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ai",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT rental_date\nFROM rental\nWHERE rental_id = 54;",
+  "static": {
+   "cols": [
+    "rental_date"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "2022-05-25 06:23:25+00"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-ai-ans",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT rental_id, rental_date FROM rental\nWHERE rental_date >= '2026-07-04'\n  AND rental_date <  '2026-07-05'\nORDER BY rental_date LIMIT 3;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "rental_date"
+   ],
+   "numCols": [
+    true,
+    false
+   ],
+   "rows": [
+    [
+     "86966",
+     "2026-07-04 01:04:38.71124+00"
+    ],
+    [
+     "86951",
+     "2026-07-04 01:09:10.118683+00"
+    ],
+    [
+     "86940",
+     "2026-07-04 01:35:31.933386+00"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-bridge",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT rental_id, inventory_id FROM rental\nWHERE customer_id = 291\nORDER BY rental_date LIMIT 3;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "inventory_id"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "54",
+     "2787"
+    ],
+    [
+     "747",
+     "1993"
+    ],
+    [
+     "1012",
+     "688"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": [
+   "2787"
+  ]
+ },
+ {
+  "deck": "main",
+  "slide": "l3-where",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT rental_id, inventory_id\nFROM rental\nWHERE customer_id = 291\nORDER BY rental_id LIMIT 2;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "inventory_id"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "54",
+     "2787"
+    ],
+    [
+     "747",
+     "1993"
+    ]
+   ],
+   "rowCls": [
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-fk",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT actor_id, film_id\nFROM film_actor\nWHERE actor_id = 1 LIMIT 3;",
+  "static": {
+   "cols": [
+    "actor_id",
+    "film_id"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "23"
+    ],
+    [
+     "1",
+     "25"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-without",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT film_id FROM film_actor\nWHERE actor_id = 1\nORDER BY film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "1"
+    ],
+    [
+     "23"
+    ],
+    [
+     "25"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-without",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title FROM film\nWHERE film_id IN (1, 23, 25);",
+  "static": {
+   "cols": [
+    "title"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "ANACONDA CONFESSIONS"
+    ],
+    [
+     "ANGELS LIFE"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-join",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1\nORDER BY f.film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title"
+   ],
+   "numCols": [
+    true,
+    false
+   ],
+   "rows": [
+    [
+     "1",
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "23",
+     "ANACONDA CONFESSIONS"
+    ],
+    [
+     "25",
+     "ANGELS LIFE"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-parts",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1\nORDER BY f.film_id LIMIT 3;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-ambig",
+  "k": 1,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "SELECT film_id\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;",
+  "printedOutput": "ERROR:  column reference \"film_id\" is ambiguous",
+  "static": {
+   "error": "ERROR:  column reference \"film_id\" is ambiguous"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-cross",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT * FROM film_actor, film;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-cross",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM film_actor, film;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "5462000"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-comma",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film_actor fa, film f\nWHERE fa.film_id = f.film_id;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "5462"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-comma",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film_actor fa JOIN film f\n  ON fa.film_id = f.film_id;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "5462"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sample",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT actor_id, film_id\nFROM film_actor\nWHERE film_id IN (1, 23, 25)\n  AND actor_id IN (1, 10)\nORDER BY film_id, actor_id;",
+  "static": {
+   "cols": [
+    "actor_id",
+    "film_id"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "10",
+     "1"
+    ],
+    [
+     "1",
+     "23"
+    ],
+    [
+     "1",
+     "25"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sample",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT film_id, title\nFROM film\nWHERE film_id IN (1, 2, 23)\nORDER BY film_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title"
+   ],
+   "numCols": [
+    true,
+    false
+   ],
+   "rows": [
+    [
+     "1",
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "2",
+     "ACE GOLDFINGER"
+    ],
+    [
+     "23",
+     "ANACONDA CONFESSIONS"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sample",
+  "k": 3,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w01",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w02",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w03",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w04",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w05",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w06",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w07",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w08",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w09",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w10",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w11",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-w12",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-trace-res",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1\n  AND fa.film_id IN (1, 23, 25)\n  AND f.film_id IN (1, 2, 23);",
+  "static": {
+   "cols": [
+    "title"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "ANACONDA CONFESSIONS"
+    ]
+   ],
+   "rowCls": [
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-wrongcol",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT f.title\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.actor_id\nWHERE fa.actor_id = 1\nLIMIT 3;",
+  "static": {
+   "cols": [
+    "title"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "ACADEMY DINOSAUR"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-using",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film_actor\nJOIN film USING (film_id);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "5462"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-using",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "5462"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-natural-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film NATURAL JOIN film_actor;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-natural",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film NATURAL JOIN film_actor;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "0"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-ex",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT c.first_name, c.last_name, r.rental_date::date\nFROM rental r\n  JOIN customer c ON c.customer_id = r.customer_id\nWHERE r.inventory_id = 2787\nORDER BY r.rental_date LIMIT 3;",
+  "static": {
+   "cols": [
+    "first_name",
+    "last_name",
+    "rental_date"
+   ],
+   "numCols": [
+    false,
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "TONI",
+     "HOLT",
+     "2022-05-25"
+    ],
+    [
+     "DAVID",
+     "ROYAL",
+     "2022-06-20"
+    ],
+    [
+     "MAURICE",
+     "CRAWLEY",
+     "2022-07-08"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": [
+   "TONI"
+  ]
+ },
+ {
+  "deck": "main",
+  "slide": "l3-build1",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT r.rental_id, r.inventory_id\nFROM rental r\nWHERE r.customer_id = 291\nORDER BY r.rental_date LIMIT 3;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "inventory_id"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "54",
+     "2787"
+    ],
+    [
+     "747",
+     "1993"
+    ],
+    [
+     "1012",
+     "688"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": [
+   "54"
+  ]
+ },
+ {
+  "deck": "main",
+  "slide": "l3-build2",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT r.rental_id, i.inventory_id, i.film_id\nFROM rental r\n  JOIN inventory i ON i.inventory_id = r.inventory_id\nWHERE r.customer_id = 291\nORDER BY r.rental_date LIMIT 3;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "inventory_id",
+    "film_id"
+   ],
+   "numCols": [
+    true,
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "54",
+     "2787",
+     "611"
+    ],
+    [
+     "747",
+     "1993",
+     "434"
+    ],
+    [
+     "1012",
+     "688",
+     "150"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": [
+   "2787"
+  ]
+ },
+ {
+  "deck": "main",
+  "slide": "l3-toni",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT r.rental_id, f.title\nFROM rental r\n  JOIN inventory i ON i.inventory_id = r.inventory_id\n  JOIN film f ON f.film_id = i.film_id\nWHERE r.customer_id = 291\nORDER BY r.rental_date LIMIT 3;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "title"
+   ],
+   "numCols": [
+    true,
+    false
+   ],
+   "rows": [
+    [
+     "54",
+     "MUSKETEERS WAIT"
+    ],
+    [
+     "747",
+     "HORROR REIGN"
+    ],
+    [
+     "1012",
+     "CIDER DESIRE"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": [
+   "MUSKETEERS WAIT"
+  ]
+ },
+ {
+  "deck": "main",
+  "slide": "l3-late-q",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT rental_date::date,\n       return_date::date\nFROM rental\nWHERE rental_id = 747;",
+  "static": {
+   "cols": [
+    "rental_date",
+    "return_date"
+   ],
+   "numCols": [
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "2022-05-29",
+     "2022-06-05"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-late-q",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title, rental_duration\nFROM film\nWHERE title = 'HORROR REIGN';",
+  "static": {
+   "cols": [
+    "title",
+    "rental_duration"
+   ],
+   "numCols": [
+    false,
+    true
+   ],
+   "rows": [
+    [
+     "HORROR REIGN",
+     "3"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-late",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT r.rental_id, f.title, f.rental_duration AS days,\n       r.rental_date::date AS rented,\n       r.return_date::date AS returned\nFROM rental r\nJOIN inventory i ON i.inventory_id = r.inventory_id\nJOIN film f ON f.film_id = i.film_id\nWHERE r.customer_id = 291\n  AND r.return_date > r.rental_date\n      + f.rental_duration * INTERVAL '1 day'\nORDER BY r.rental_date LIMIT 3;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "title",
+    "days",
+    "rented",
+    "returned"
+   ],
+   "numCols": [
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "747",
+     "HORROR REIGN",
+     "3",
+     "2022-05-29",
+     "2022-06-05"
+    ],
+    [
+     "3042",
+     "PIRATES ROXANNE",
+     "4",
+     "2022-06-20",
+     "2022-06-26"
+    ],
+    [
+     "3512",
+     "BLINDNESS GUN",
+     "6",
+     "2022-07-05",
+     "2022-07-12"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-late2",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM rental r\nJOIN inventory i ON i.inventory_id = r.inventory_id\nJOIN film f ON f.film_id = i.film_id\nWHERE r.customer_id = 291\n  AND r.return_date > r.rental_date\n        + f.rental_duration * INTERVAL '1 day';",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "40"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-whereB",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM film_actor\nWHERE film_id = 1 AND film_id = 9;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [],
+   "rowCls": [],
+   "footer": "(0 rows)"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-mm",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT c.name\nFROM film_category fc\n  JOIN category c ON c.category_id = fc.category_id\nWHERE fc.film_id = 1;",
+  "static": {
+   "cols": [
+    "name"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "Games"
+    ],
+    [
+     "New"
+    ],
+    [
+     "Travel"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-distinct",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT DISTINCT c.name\nFROM film_actor fa\n  JOIN film_category fc ON fc.film_id = fa.film_id\n  JOIN category c ON c.category_id = fc.category_id\nWHERE fa.actor_id = 1\nORDER BY c.name LIMIT 3;",
+  "static": {
+   "cols": [
+    "name"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "Action"
+    ],
+    [
+     "Animation"
+    ],
+    [
+     "Children"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-ex3",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT DISTINCT c.name\nFROM rental r\n  JOIN inventory i ON i.inventory_id = r.inventory_id\n  JOIN film_category fc ON fc.film_id = i.film_id\n  JOIN category c ON c.category_id = fc.category_id\nWHERE r.customer_id = 291\nORDER BY c.name LIMIT 3;",
+  "static": {
+   "cols": [
+    "name"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "Action"
+    ],
+    [
+     "Animation"
+    ],
+    [
+     "Children"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-self-q",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT actor_id\nFROM film_actor\nWHERE film_id = 1\n  AND film_id = 9;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [],
+   "rowCls": [],
+   "footer": "(0 rows)"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-self-q",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*), COUNT(DISTINCT actor_id)\nFROM film_actor\nWHERE film_id = 1 OR film_id = 9;",
+  "static": {
+   "cols": [
+    "count",
+    "count"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "19",
+     "16"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-self",
+  "k": 1,
+  "mode": "list",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM film_actor\nWHERE film_id = 1;",
+  "printedOutput": "1, 10, 20, 30, 40,\n53, 108, 162, 188, 198",
+  "static": {
+   "items": [
+    "1",
+    "10",
+    "20",
+    "30",
+    "40",
+    "53",
+    "108",
+    "162",
+    "188",
+    "198"
+   ],
+   "perLine": [
+    5,
+    5
+   ]
+  },
+  "hlTexts": [
+   "10",
+   "108",
+   "53"
+  ]
+ },
+ {
+  "deck": "main",
+  "slide": "l3-self",
+  "k": 2,
+  "mode": "list",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM film_actor\nWHERE film_id = 9;",
+  "printedOutput": "10, 22, 26, 53, 68,\n108, 130, 175, 194",
+  "static": {
+   "items": [
+    "10",
+    "22",
+    "26",
+    "53",
+    "68",
+    "108",
+    "130",
+    "175",
+    "194"
+   ],
+   "perLine": [
+    5,
+    4
+   ]
+  },
+  "hlTexts": [
+   "10",
+   "108",
+   "53"
+  ]
+ },
+ {
+  "deck": "main",
+  "slide": "l3-swalk",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT actor_id, film_id\nFROM film_actor\nWHERE actor_id IN (10, 20)\n  AND film_id IN (1, 9)\nORDER BY film_id, actor_id;",
+  "static": {
+   "cols": [
+    "actor_id",
+    "film_id"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "10",
+     "1"
+    ],
+    [
+     "20",
+     "1"
+    ],
+    [
+     "10",
+     "9"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-swalk",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sw01",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sw02",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sw03",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sw04",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sw05",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sw06",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sw07",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sw08",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-sw09",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-swalk-res",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9\n  AND a.actor_id IN (10, 20)\n  AND b.actor_id IN (10, 20);",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "10"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-both",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a\n  JOIN film_actor b ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9\nORDER BY a.actor_id;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "10"
+    ],
+    [
+     "53"
+    ],
+    [
+     "108"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-selfex-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.film_id\nFROM film_actor a\n  JOIN film_actor b\n    ON [what the two copies share]\nWHERE [which actor each copy is]\nORDER BY a.film_id;"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-selfex",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT a.film_id\nFROM film_actor a\n  JOIN film_actor b\n    ON b.film_id = a.film_id\nWHERE a.actor_id = 1\n  AND b.actor_id = 10\nORDER BY a.film_id;",
+  "static": {
+   "cols": [
+    "film_id"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "1"
+    ],
+    [
+     "980"
+    ]
+   ],
+   "rowCls": [
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-selfex",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT film_id, title\nFROM film\nWHERE film_id IN (1, 980)\nORDER BY film_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title"
+   ],
+   "numCols": [
+    true,
+    false
+   ],
+   "rows": [
+    [
+     "1",
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "980",
+     "WIZARD COLDBLOODED"
+    ]
+   ],
+   "rowCls": [
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-both2-q",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT fa.actor_id)\nFROM film_actor fa\n  JOIN film_category x ON x.film_id = fa.film_id\n  JOIN film_category y ON y.film_id = fa.film_id\nWHERE x.category_id = 5   -- Comedy\n  AND y.category_id = 11; -- Horror",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "78"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-both2",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT a.actor_id)\nFROM film_actor a\n  JOIN film_category x ON x.film_id = a.film_id\n  JOIN film_actor b ON b.actor_id = a.actor_id\n  JOIN film_category y ON y.film_id = b.film_id\nWHERE x.category_id = 5   -- Comedy\n  AND y.category_id = 11; -- Horror",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "194"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-cw0",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT fa.film_id, f.title, fc.category_id\nFROM film_actor fa\nJOIN film_category fc ON fc.film_id = fa.film_id\nJOIN film f ON f.film_id = fa.film_id\nWHERE fa.actor_id = 2\n  AND fc.category_id IN (5, 11)\nORDER BY fc.category_id, fa.film_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title",
+    "category_id"
+   ],
+   "numCols": [
+    true,
+    false,
+    true
+   ],
+   "rows": [
+    [
+     "47",
+     "BABY HALL",
+     "5"
+    ],
+    [
+     "357",
+     "GILBERT PELICAN",
+     "5"
+    ],
+    [
+     "811",
+     "SMILE EARRING",
+     "5"
+    ],
+    [
+     "226",
+     "DESTINY SATURDAY",
+     "11"
+    ],
+    [
+     "314",
+     "FIGHT JAWBREAKER",
+     "11"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-cw4",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT a.film_id AS comedy, b.film_id AS horror\nFROM film_actor a\nJOIN film_category x ON x.film_id = a.film_id\nJOIN film_actor b ON b.actor_id = a.actor_id\nJOIN film_category y ON y.film_id = b.film_id\nWHERE a.actor_id = 2\n  AND x.category_id = 5 AND y.category_id = 11;",
+  "static": {
+   "cols": [
+    "comedy",
+    "horror"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "47",
+     "226"
+    ],
+    [
+     "47",
+     "314"
+    ],
+    [
+     "357",
+     "226"
+    ],
+    [
+     "357",
+     "314"
+    ],
+    [
+     "811",
+     "226"
+    ],
+    [
+     "811",
+     "314"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-cw5",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT fa.film_id\nFROM film_actor fa\nJOIN film_category x ON x.film_id = fa.film_id\nJOIN film_category y ON y.film_id = fa.film_id\nWHERE fa.actor_id = 2\n  AND x.category_id = 5 AND y.category_id = 11;",
+  "static": {
+   "cols": [
+    "film_id"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [],
+   "rowCls": [],
+   "footer": "(0 rows)"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-self2",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT a1.first_name AS first1, a2.first_name AS first2,\n       a1.last_name\nFROM actor a1 JOIN actor a2\n  ON a1.last_name = a2.last_name\n AND a1.actor_id < a2.actor_id\nORDER BY a1.last_name, a1.actor_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "first1",
+    "first2",
+    "last_name"
+   ],
+   "numCols": [
+    false,
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "CHRISTIAN",
+     "KIRSTEN",
+     "AKROYD"
+    ],
+    [
+     "CHRISTIAN",
+     "DEBBIE",
+     "AKROYD"
+    ],
+    [
+     "KIRSTEN",
+     "DEBBIE",
+     "AKROYD"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-dwalk",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT actor_id AS id, first_name, last_name\nFROM actor\nWHERE last_name = 'DAVIS'\nORDER BY actor_id;",
+  "static": {
+   "cols": [
+    "id",
+    "first_name",
+    "last_name"
+   ],
+   "numCols": [
+    true,
+    false,
+    false
+   ],
+   "rows": [
+    [
+     "4",
+     "JENNIFER",
+     "DAVIS"
+    ],
+    [
+     "101",
+     "SUSAN",
+     "DAVIS"
+    ],
+    [
+     "110",
+     "SUSAN",
+     "DAVIS"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-dwalk",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a1.actor_id AS id1, a2.actor_id AS id2\nFROM actor a1 JOIN actor a2\n  ON a1.last_name = a2.last_name\n AND a1.actor_id < a2.actor_id\nWHERE a1.last_name = 'DAVIS';"
+ },
+ {
+  "deck": "main",
+  "slide": "l3-dwalk-res",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT a1.actor_id AS id1, a2.actor_id AS id2\nFROM actor a1 JOIN actor a2\n  ON a1.last_name = a2.last_name\n AND a1.actor_id < a2.actor_id\nWHERE a1.last_name = 'DAVIS'\nORDER BY id1, id2;",
+  "static": {
+   "cols": [
+    "id1",
+    "id2"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "4",
+     "101"
+    ],
+    [
+     "4",
+     "110"
+    ],
+    [
+     "101",
+     "110"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-twice-q",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) AS rentals,\n       COUNT(DISTINCT i.film_id) AS films\nFROM rental r\nJOIN inventory i ON i.inventory_id = r.inventory_id\nWHERE r.customer_id = 291;",
+  "static": {
+   "cols": [
+    "rentals",
+    "films"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "64",
+     "63"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-twice",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT i1.film_id, r2.rental_id AS first,\n       r1.rental_id AS second\nFROM rental r1\nJOIN inventory i1 ON i1.inventory_id = r1.inventory_id\nJOIN rental r2 ON r2.customer_id = r1.customer_id\n             AND r2.rental_id < r1.rental_id\nJOIN inventory i2 ON i2.inventory_id = r2.inventory_id\n                 AND i2.film_id = i1.film_id\nWHERE r1.customer_id = 291;",
+  "static": {
+   "cols": [
+    "film_id",
+    "first",
+    "second"
+   ],
+   "numCols": [
+    true,
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "81",
+     "3512",
+     "56524"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-ai",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT DISTINCT f.title\nFROM film_actor fa, film f\nWHERE fa.actor_id = 1\nORDER BY f.title LIMIT 3;",
+  "static": {
+   "cols": [
+    "title"
+   ],
+   "numCols": [
+    false
+   ],
+   "rows": [
+    [
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "ACE GOLDFINGER"
+    ],
+    [
+     "ADAPTATION HOLES"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-ai-ans",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT f.title)\nFROM film_actor fa, film f\nWHERE fa.actor_id = 1;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "1000"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l3-ai-ans",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT f.title)\nFROM film_actor fa\n  JOIN film f\n    ON f.film_id = fa.film_id\nWHERE fa.actor_id = 1;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "19"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-where",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM rental\nWHERE return_date = return_date;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "51564"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-null",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rental_id, rental_date::date, return_date::date\nFROM rental WHERE rental_id IN (54, 11496)\nORDER BY rental_id;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "rental_date",
+    "return_date"
+   ],
+   "rows": [
+    [
+     "54",
+     "2022-05-25",
+     "2022-06-01"
+    ],
+    [
+     "11496",
+     "2022-02-14",
+     "[NULL]"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-unknown",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rental_id,\n       return_date = return_date AS same\nFROM rental WHERE rental_id IN (54, 11496)\nORDER BY rental_id;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "same"
+   ],
+   "rows": [
+    [
+     "54",
+     "t"
+    ],
+    [
+     "11496",
+     "[NULL]"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-isnull",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rental_id\nFROM rental\nWHERE return_date = NULL;",
+  "static": {
+   "cols": [
+    "rental_id"
+   ],
+   "rows": [],
+   "footer": null,
+   "nullHl": false
+  }
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-isnull",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rental_id, customer_id\nFROM rental\nWHERE return_date IS NULL\nORDER BY rental_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "customer_id"
+   ],
+   "rows": [
+    [
+     "11496",
+     "155"
+    ],
+    [
+     "11541",
+     "335"
+    ],
+    [
+     "11563",
+     "83"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-isnull",
+  "k": 3,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT NULL = NULL AS eq, NULL IS NULL AS is_null;",
+  "static": {
+   "cols": [
+    "eq",
+    "is_null"
+   ],
+   "rows": [
+    [
+     "[NULL]",
+     "t"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-arith",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s36",
+  "sql": "SELECT rental_id,\n       return_date::date - rental_date::date AS days_out\nFROM rental\nWHERE rental_id IN (54, 11496)\nORDER BY rental_id;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "days_out"
+   ],
+   "rows": [
+    [
+     "54",
+     "7"
+    ],
+    [
+     "11496",
+     "[NULL]"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-cover-q",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM rental\nWHERE return_date\n   >= '2022-06-01';",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "51162"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-cover-q",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM rental\nWHERE NOT (return_date\n   >= '2022-06-01');"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-ex1",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT address_id, address FROM address\nWHERE address2 IS NULL ORDER BY address_id;",
+  "static": {
+   "cols": [
+    "address_id",
+    "address"
+   ],
+   "rows": [
+    [
+     "1",
+     "47 MySakila Drive"
+    ],
+    [
+     "2",
+     "28 MySQL Boulevard"
+    ],
+    [
+     "3",
+     "23 Workhaven Lane"
+    ],
+    [
+     "4",
+     "1411 Lillydale Drive"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-drop",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title, i.inventory_id\nFROM film f JOIN inventory i\n  ON i.film_id = f.film_id\nWHERE f.film_id IN (32, 33)\nORDER BY f.film_id, i.inventory_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title",
+    "inventory_id"
+   ],
+   "rows": [
+    [
+     "32",
+     "APOCALYPSE FLAMINGOS",
+     "154"
+    ],
+    [
+     "32",
+     "APOCALYPSE FLAMINGOS",
+     "155"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-left",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title, i.inventory_id\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id\nWHERE f.film_id IN (32, 33)\nORDER BY f.film_id, i.inventory_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title",
+    "inventory_id"
+   ],
+   "rows": [
+    [
+     "32",
+     "APOCALYPSE FLAMINGOS",
+     "154"
+    ],
+    [
+     "32",
+     "APOCALYPSE FLAMINGOS",
+     "155"
+    ],
+    [
+     "33",
+     "APOLLO TEEN",
+     "[NULL]"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-trace",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id, title\nFROM film\nWHERE film_id IN (32, 33)\nORDER BY film_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title"
+   ],
+   "rows": [
+    [
+     "32",
+     "APOCALYPSE FLAMINGOS"
+    ],
+    [
+     "33",
+     "APOLLO TEEN"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-trace",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT inventory_id, film_id\nFROM inventory\nWHERE inventory_id\n  IN (153, 154, 155)\nORDER BY inventory_id;",
+  "static": {
+   "cols": [
+    "inventory_id",
+    "film_id"
+   ],
+   "rows": [
+    [
+     "153",
+     "31"
+    ],
+    [
+     "154",
+     "32"
+    ],
+    [
+     "155",
+     "32"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-lw01",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, i.inventory_id\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-lw02",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, i.inventory_id\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-lw03",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, i.inventory_id\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-lwend32",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, i.inventory_id\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-lw04",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, i.inventory_id\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-lw05",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, i.inventory_id\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-lw06",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, i.inventory_id\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-lwend33",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, i.inventory_id\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-trace-res",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, i.inventory_id\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id\nWHERE f.film_id IN (32, 33)\nORDER BY f.film_id, i.inventory_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "inventory_id"
+   ],
+   "rows": [
+    [
+     "32",
+     "154"
+    ],
+    [
+     "32",
+     "155"
+    ],
+    [
+     "33",
+     "[NULL]"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-count",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT * FROM film f\n  LEFT JOIN inventory i ON i.film_id = f.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-count",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM film f\n  LEFT JOIN inventory i ON i.film_id = f.film_id;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "4623"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-anti",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id\nWHERE i.inventory_id IS NULL\nORDER BY f.film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title"
+   ],
+   "rows": [
+    [
+     "14",
+     "ALICE FANTASIA"
+    ],
+    [
+     "33",
+     "APOLLO TEEN"
+    ],
+    [
+     "36",
+     "ARGONAUTS TOWN"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "APOLLO TEEN"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-ex2",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id, c.first_name, c.last_name\nFROM customer c LEFT JOIN rental r\n  ON r.customer_id = c.customer_id\nWHERE r.rental_id IS NULL\nORDER BY c.customer_id;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "first_name",
+    "last_name"
+   ],
+   "rows": [
+    [
+     "647",
+     "JENNIFER",
+     "MITCHELL"
+    ],
+    [
+     "978",
+     "SOFIA",
+     "BAKER"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-chain-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT\n             f.film_id)\nFROM film f\nLEFT JOIN inventory i\n  ON i.film_id = f.film_id\nJOIN rental r\n  ON r.inventory_id\n   = i.inventory_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-chain",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT\n             f.film_id)\nFROM film f\nLEFT JOIN inventory i\n  ON i.film_id = f.film_id\nJOIN rental r\n  ON r.inventory_id\n   = i.inventory_id;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "958"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-chain",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT\n             f.film_id)\nFROM film f\nLEFT JOIN inventory i\n  ON i.film_id = f.film_id\nLEFT JOIN rental r\n  ON r.inventory_id\n   = i.inventory_id;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "1000"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-sample",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT actor_id AS id,\n       first_name, last_name\nFROM actor\nWHERE actor_id IN (7, 11)\nORDER BY actor_id;",
+  "static": {
+   "cols": [
+    "id",
+    "first_name",
+    "last_name"
+   ],
+   "rows": [
+    [
+     "7",
+     "GRACE",
+     "MOSTEL"
+    ],
+    [
+     "11",
+     "ZERO",
+     "CAGE"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-sample",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT customer_id AS id,\n       first_name, last_name\nFROM customer\nWHERE customer_id IN (2, 114)\nORDER BY customer_id;",
+  "static": {
+   "cols": [
+    "id",
+    "first_name",
+    "last_name"
+   ],
+   "rows": [
+    [
+     "2",
+     "PATRICIA",
+     "JOHNSON"
+    ],
+    [
+     "114",
+     "GRACE",
+     "ELLIS"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-pairs",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT a.id AS actor_id, a.first_name AS actor,\n       c.id AS customer_id, c.first_name AS customer,\n       c.first_name = a.first_name AS match\nFROM actor_s a, customer_s c\nORDER BY a.id, c.id;",
+  "static": {
+   "cols": [
+    "actor_id",
+    "actor",
+    "customer_id",
+    "customer",
+    "match"
+   ],
+   "rows": [
+    [
+     "7",
+     "GRACE",
+     "2",
+     "PATRICIA",
+     "f"
+    ],
+    [
+     "7",
+     "GRACE",
+     "114",
+     "GRACE",
+     "t"
+    ],
+    [
+     "11",
+     "ZERO",
+     "2",
+     "PATRICIA",
+     "f"
+    ],
+    [
+     "11",
+     "ZERO",
+     "114",
+     "GRACE",
+     "f"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-inner",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT a.first_name AS actor, a.last_name,\n       c.first_name AS customer, c.last_name AS c_last\nFROM actor_s a\nJOIN customer_s c\n  ON c.first_name = a.first_name;",
+  "static": {
+   "cols": [
+    "actor",
+    "last_name",
+    "customer",
+    "c_last"
+   ],
+   "rows": [
+    [
+     "GRACE",
+     "MOSTEL",
+     "GRACE",
+     "ELLIS"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-left",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT a.first_name AS actor, a.last_name,\n       c.first_name AS customer, c.last_name AS c_last\nFROM actor_s a\nLEFT JOIN customer_s c\n  ON c.first_name = a.first_name;",
+  "static": {
+   "cols": [
+    "actor",
+    "last_name",
+    "customer",
+    "c_last"
+   ],
+   "rows": [
+    [
+     "GRACE",
+     "MOSTEL",
+     "GRACE",
+     "ELLIS"
+    ],
+    [
+     "ZERO",
+     "CAGE",
+     "[NULL]",
+     "[NULL]"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-right",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT a.first_name AS actor, a.last_name,\n       c.first_name AS customer, c.last_name AS c_last\nFROM actor_s a\nRIGHT JOIN customer_s c\n  ON c.first_name = a.first_name;",
+  "static": {
+   "cols": [
+    "actor",
+    "last_name",
+    "customer",
+    "c_last"
+   ],
+   "rows": [
+    [
+     "[NULL]",
+     "[NULL]",
+     "PATRICIA",
+     "JOHNSON"
+    ],
+    [
+     "GRACE",
+     "MOSTEL",
+     "GRACE",
+     "ELLIS"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-full-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.first_name AS actor, a.last_name,\n       c.first_name AS customer, c.last_name AS c_last\nFROM actor_s a\nFULL JOIN customer_s c\n  ON c.first_name = a.first_name;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-full",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT a.first_name AS actor, a.last_name,\n       c.first_name AS customer, c.last_name AS c_last\nFROM actor_s a\nFULL JOIN customer_s c\n  ON c.first_name = a.first_name;",
+  "static": {
+   "cols": [
+    "actor",
+    "last_name",
+    "customer",
+    "c_last"
+   ],
+   "rows": [
+    [
+     "GRACE",
+     "MOSTEL",
+     "GRACE",
+     "ELLIS"
+    ],
+    [
+     "ZERO",
+     "CAGE",
+     "[NULL]",
+     "[NULL]"
+    ],
+    [
+     "[NULL]",
+     "[NULL]",
+     "PATRICIA",
+     "JOHNSON"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-counts",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM actor a\nJOIN customer c\nON c.first_name = a.first_name;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "230"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-counts",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM actor a\nLEFT JOIN customer c\nON c.first_name = a.first_name;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "318"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-counts",
+  "k": 3,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM actor a\nRIGHT JOIN customer c\nON c.first_name = a.first_name;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "1065"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-rf-counts",
+  "k": 4,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM actor a\nFULL JOIN customer c\nON c.first_name = a.first_name;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "1153"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-right-full",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film f\n  RIGHT JOIN inventory i\n  ON i.film_id = f.film_id;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "4581"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-right-full",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film f\n  FULL JOIN inventory i\n  ON i.film_id = f.film_id;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "4623"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-ai",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id, r.rental_id\nFROM customer c\n  LEFT JOIN rental r ON r.customer_id = c.customer_id\nWHERE r.rental_date >= '2026-07-04'\n  AND r.rental_date <  '2026-07-05'\nORDER BY c.customer_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "rental_id"
+   ],
+   "rows": [
+    [
+     "6",
+     "86966"
+    ],
+    [
+     "22",
+     "86956"
+    ],
+    [
+     "115",
+     "86958"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l4-ai-ans",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id, r.rental_id\nFROM customer c\n  LEFT JOIN rental r ON r.customer_id = c.customer_id\n   AND r.rental_date >= '2026-07-04'\n   AND r.rental_date <  '2026-07-05'\nORDER BY c.customer_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "rental_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "[NULL]"
+    ],
+    [
+     "2",
+     "[NULL]"
+    ],
+    [
+     "3",
+     "[NULL]"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-where",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "1000"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-where",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film f JOIN film_category fc\n  ON fc.film_id = f.film_id;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "2367"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-agg",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*), SUM(amount), AVG(amount),\n       MIN(amount), MAX(amount)\nFROM payment;",
+  "static": {
+   "cols": [
+    "count",
+    "sum",
+    "avg",
+    "min",
+    "max"
+   ],
+   "rows": [
+    [
+     "51061",
+     "170962.39",
+     "3.3481990168621844",
+     "0.00",
+     "11.99"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-agg",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*), SUM(amount)\nFROM payment\nWHERE customer_id = 291;",
+  "static": {
+   "cols": [
+    "count",
+    "sum"
+   ],
+   "rows": [
+    [
+     "63",
+     "229.37"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-count",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*), COUNT(return_date),\n       COUNT(DISTINCT customer_id)\nFROM rental;",
+  "static": {
+   "cols": [
+    "count",
+    "count",
+    "count"
+   ],
+   "rows": [
+    [
+     "51805",
+     "51564",
+     "997"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-nwalk-q",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rental_id, return_date::date\nFROM rental\nWHERE rental_id IN (11033, 11496, 11951,\n                    12352, 14324)\nORDER BY rental_id;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "return_date"
+   ],
+   "rows": [
+    [
+     "11033",
+     "2022-08-09"
+    ],
+    [
+     "11496",
+     "[NULL]"
+    ],
+    [
+     "11951",
+     "2022-08-26"
+    ],
+    [
+     "12352",
+     "[NULL]"
+    ],
+    [
+     "14324",
+     "2022-08-30"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-nwalk",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*), COUNT(return_date),\n       MAX(return_date)::date\nFROM rental\nWHERE rental_id IN (11033, 11496, 11951,\n                    12352, 14324);",
+  "static": {
+   "cols": [
+    "count",
+    "count",
+    "max"
+   ],
+   "rows": [
+    [
+     "5",
+     "3",
+     "2022-08-30"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-null",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*), COUNT(original_language_id),\n       MAX(original_language_id)\nFROM film;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-group",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rating, COUNT(*) AS films\nFROM film\nGROUP BY rating\nORDER BY rating;",
+  "static": {
+   "cols": [
+    "rating",
+    "films"
+   ],
+   "rows": [
+    [
+     "G",
+     "178"
+    ],
+    [
+     "PG",
+     "194"
+    ],
+    [
+     "PG-13",
+     "223"
+    ],
+    [
+     "R",
+     "195"
+    ],
+    [
+     "NC-17",
+     "210"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-steps",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id, rental_rate, length\nFROM film WHERE film_id <= 5\nORDER BY rental_rate;",
+  "static": {
+   "cols": [
+    "film_id",
+    "rental_rate",
+    "length"
+   ],
+   "rows": [
+    [
+     "1",
+     "0.99",
+     "86"
+    ],
+    [
+     "3",
+     "2.99",
+     "50"
+    ],
+    [
+     "4",
+     "2.99",
+     "117"
+    ],
+    [
+     "5",
+     "2.99",
+     "130"
+    ],
+    [
+     "2",
+     "4.99",
+     "48"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "2.99"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-steps2",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id, length\nFROM film\nWHERE film_id <= 5\n  AND rental_rate = 2.99;",
+  "static": {
+   "cols": [
+    "film_id",
+    "length"
+   ],
+   "rows": [
+    [
+     "3",
+     "50"
+    ],
+    [
+     "4",
+     "117"
+    ],
+    [
+     "5",
+     "130"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-steps3",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rental_rate, COUNT(*),\n       SUM(length)\nFROM film WHERE film_id <= 5\nGROUP BY rental_rate\nORDER BY rental_rate;",
+  "static": {
+   "cols": [
+    "rental_rate",
+    "count",
+    "sum"
+   ],
+   "rows": [
+    [
+     "0.99",
+     "1",
+     "86"
+    ],
+    [
+     "2.99",
+     "3",
+     "297"
+    ],
+    [
+     "4.99",
+     "1",
+     "48"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "2.99"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-gw0",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id, rating, length\nFROM film\nWHERE film_id <= 10\nORDER BY film_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "rating",
+    "length"
+   ],
+   "rows": [
+    [
+     "1",
+     "PG",
+     "86"
+    ],
+    [
+     "2",
+     "G",
+     "48"
+    ],
+    [
+     "3",
+     "NC-17",
+     "50"
+    ],
+    [
+     "4",
+     "G",
+     "117"
+    ],
+    [
+     "5",
+     "G",
+     "130"
+    ],
+    [
+     "6",
+     "PG",
+     "169"
+    ],
+    [
+     "7",
+     "PG-13",
+     "62"
+    ],
+    [
+     "8",
+     "R",
+     "54"
+    ],
+    [
+     "9",
+     "PG-13",
+     "114"
+    ],
+    [
+     "10",
+     "NC-17",
+     "63"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-gw0",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rating, COUNT(*) AS films,\n       SUM(length) AS total\nFROM film\nWHERE film_id <= 10 AND length > 60\nGROUP BY rating\nORDER BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-gw1",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rating, COUNT(*) AS films,\n       SUM(length) AS total\nFROM film\nWHERE film_id <= 10 AND length > 60\nGROUP BY rating\nORDER BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-gw2",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rating, COUNT(*) AS films,\n       SUM(length) AS total\nFROM film\nWHERE film_id <= 10 AND length > 60\nGROUP BY rating\nORDER BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-gw3",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rating, COUNT(*) AS films,\n       SUM(length) AS total\nFROM film\nWHERE film_id <= 10 AND length > 60\nGROUP BY rating\nORDER BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-gw4",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rating, COUNT(*) AS films,\n       SUM(length) AS total\nFROM film\nWHERE film_id <= 10 AND length > 60\nGROUP BY rating\nORDER BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-gw5",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rating, COUNT(*) AS films,\n       SUM(length) AS total\nFROM film\nWHERE film_id <= 10 AND length > 60\nGROUP BY rating\nORDER BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-gw6",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rating, COUNT(*) AS films,\n       SUM(length) AS total\nFROM film\nWHERE film_id <= 10 AND length > 60\nGROUP BY rating\nORDER BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-gw-res",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rating, COUNT(*) AS films,\n       SUM(length) AS total\nFROM film\nWHERE film_id <= 10 AND length > 60\nGROUP BY rating\nORDER BY rating;",
+  "static": {
+   "cols": [
+    "rating",
+    "films",
+    "total"
+   ],
+   "rows": [
+    [
+     "G",
+     "2",
+     "247"
+    ],
+    [
+     "PG",
+     "2",
+     "255"
+    ],
+    [
+     "PG-13",
+     "2",
+     "176"
+    ],
+    [
+     "NC-17",
+     "1",
+     "63"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-two",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rating, rental_rate, COUNT(*) AS films\nFROM film\nGROUP BY rating, rental_rate\nORDER BY rating, rental_rate\nLIMIT 4;",
+  "static": {
+   "cols": [
+    "rating",
+    "rental_rate",
+    "films"
+   ],
+   "rows": [
+    [
+     "G",
+     "0.99",
+     "64"
+    ],
+    [
+     "G",
+     "2.99",
+     "59"
+    ],
+    [
+     "G",
+     "4.99",
+     "55"
+    ],
+    [
+     "PG",
+     "0.99",
+     "62"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-rule",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rating, title, COUNT(*)\nFROM film GROUP BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-rule",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rating, MIN(title), COUNT(*)\nFROM film GROUP BY rating ORDER BY rating LIMIT 2;",
+  "static": {
+   "cols": [
+    "rating",
+    "min",
+    "count"
+   ],
+   "rows": [
+    [
+     "G",
+     "ACE GOLDFINGER",
+     "178"
+    ],
+    [
+     "PG",
+     "ACADEMY DINOSAUR",
+     "194"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-arith",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rating, COUNT(*) AS films,\n  MAX(length) - MIN(length) AS spread,\n  ROUND(AVG(length) / 60.0, 2) AS avg_hours\nFROM film\nGROUP BY rating\nORDER BY rating;",
+  "static": {
+   "cols": [
+    "rating",
+    "films",
+    "spread",
+    "avg_hours"
+   ],
+   "rows": [
+    [
+     "G",
+     "178",
+     "138",
+     "1.85"
+    ],
+    [
+     "PG",
+     "194",
+     "139",
+     "1.87"
+    ],
+    [
+     "PG-13",
+     "223",
+     "139",
+     "2.01"
+    ],
+    [
+     "R",
+     "195",
+     "136",
+     "1.98"
+    ],
+    [
+     "NC-17",
+     "210",
+     "138",
+     "1.89"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-mystery-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rating, MAX(length), MIN(rental_rate)\nFROM film GROUP BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-mystery-q",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rating\nFROM film GROUP BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-mystery-q",
+  "k": 3,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film GROUP BY rating;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-mystery",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rating, MAX(length),\n       MIN(rental_rate)\nFROM film GROUP BY rating\nORDER BY rating;",
+  "static": {
+   "cols": [
+    "rating",
+    "max",
+    "min"
+   ],
+   "rows": [
+    [
+     "G",
+     "185",
+     "0.99"
+    ],
+    [
+     "PG",
+     "185",
+     "0.99"
+    ],
+    [
+     "PG-13",
+     "185",
+     "0.99"
+    ],
+    [
+     "R",
+     "185",
+     "0.99"
+    ],
+    [
+     "NC-17",
+     "184",
+     "0.99"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-mystery",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT title, length, rental_rate\nFROM film\nWHERE rating = 'G'\n  AND length = 185;",
+  "static": {
+   "cols": [
+    "title",
+    "length",
+    "rental_rate"
+   ],
+   "rows": [
+    [
+     "CONTROL ANTHEM",
+     "185",
+     "4.99"
+    ],
+    [
+     "DARN FORRESTER",
+     "185",
+     "4.99"
+    ],
+    [
+     "MUSCLE BRIGHT",
+     "185",
+     "2.99"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-mystery2",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rating\nFROM film GROUP BY rating\nORDER BY rating;",
+  "static": {
+   "cols": [
+    "rating"
+   ],
+   "rows": [
+    [
+     "G"
+    ],
+    [
+     "PG"
+    ],
+    [
+     "PG-13"
+    ],
+    [
+     "R"
+    ],
+    [
+     "NC-17"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-mystery2",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film GROUP BY rating\nORDER BY rating;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "178"
+    ],
+    [
+     "194"
+    ],
+    [
+     "223"
+    ],
+    [
+     "195"
+    ],
+    [
+     "210"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-having-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT customer_id, COUNT(*)\nFROM rental\nWHERE COUNT(*) > 90\nGROUP BY customer_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-having",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT customer_id, COUNT(*) AS rentals\nFROM rental\nGROUP BY customer_id\nHAVING COUNT(*) > 90\nORDER BY rentals DESC;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "380",
+     "97"
+    ],
+    [
+     "442",
+     "95"
+    ],
+    [
+     "468",
+     "94"
+    ],
+    [
+     "410",
+     "91"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "380"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-order",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT customer_id, COUNT(*) AS rentals -- 5\nFROM rental                             -- 1\nWHERE rental_date >= '2026-01-01'       -- 2\nGROUP BY customer_id                    -- 3\nHAVING COUNT(*) >= 10                   -- 4\nORDER BY rentals DESC, customer_id      -- 6\nLIMIT 3;                                -- 7\n customer_id | rentals\n-------------+---------\n         288 |      14\n         351 |      13\n         380 |      13"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-sem1",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM rental;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "51805"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-sem1",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM rental\nWHERE rental_date >= '2026-01-01';",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "5293"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-sem1",
+  "k": 3,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rental_id, customer_id, rental_date::date\nFROM rental\nWHERE rental_date >= '2026-01-01'\nORDER BY rental_id LIMIT 2;",
+  "static": {
+   "cols": [
+    "rental_id",
+    "customer_id",
+    "rental_date"
+   ],
+   "rows": [
+    [
+     "82267",
+     "562",
+     "2026-01-01"
+    ],
+    [
+     "82268",
+     "414",
+     "2026-01-01"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-sem2",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT customer_id, COUNT(*) AS rentals\nFROM rental\nWHERE rental_date >= '2026-01-01'\nGROUP BY customer_id\nORDER BY customer_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "1",
+     "3"
+    ],
+    [
+     "2",
+     "4"
+    ],
+    [
+     "3",
+     "8"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-sem2",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT customer_id)\nFROM rental\nWHERE rental_date >= '2026-01-01';",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "994"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-sem3",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT customer_id, COUNT(*) AS rentals\nFROM rental\nWHERE rental_date >= '2026-01-01'\nGROUP BY customer_id\nHAVING COUNT(*) >= 10\nORDER BY customer_id;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "22",
+     "11"
+    ],
+    [
+     "23",
+     "10"
+    ],
+    [
+     "31",
+     "10"
+    ],
+    [
+     "\u2026",
+     "\u2026"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  }
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-sem4",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT customer_id, COUNT(*) AS rentals\nFROM rental\nWHERE rental_date >= '2026-01-01'\nGROUP BY customer_id\nHAVING COUNT(*) >= 10\nORDER BY rentals DESC, customer_id\nLIMIT 3;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "288",
+     "14"
+    ],
+    [
+     "351",
+     "13"
+    ],
+    [
+     "380",
+     "13"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-wh",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT customer_id,\n       COUNT(*) AS still_out\nFROM rental\nWHERE return_date IS NULL\nGROUP BY customer_id\nHAVING COUNT(*) > 2;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "still_out"
+   ],
+   "rows": [
+    [
+     "75",
+     "3"
+    ],
+    [
+     "175",
+     "3"
+    ],
+    [
+     "284",
+     "3"
+    ],
+    [
+     "448",
+     "3"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-join",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT i.store_id, COUNT(*) AS payments,\n       SUM(p.amount) AS revenue\nFROM payment p\n  JOIN rental r ON r.rental_id = p.rental_id\n  JOIN inventory i ON i.inventory_id = r.inventory_id\nGROUP BY i.store_id\nORDER BY i.store_id;",
+  "static": {
+   "cols": [
+    "store_id",
+    "payments",
+    "revenue"
+   ],
+   "rows": [
+    [
+     "1",
+     "25398",
+     "85765.04"
+    ],
+    [
+     "2",
+     "25663",
+     "85197.35"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-ew0",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT customer_id, rental_id\nFROM rental\nWHERE customer_id IN (6, 486, 647)\n  AND rental_date >= '2026-07-04'\n  AND rental_date <  '2026-07-05'\nORDER BY customer_id, rental_id;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "rental_id"
+   ],
+   "rows": [
+    [
+     "6",
+     "86966"
+    ],
+    [
+     "486",
+     "86954"
+    ],
+    [
+     "486",
+     "86963"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-ew1",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id, COUNT(*) AS rentals\nFROM customer c\nJOIN rental r ON r.customer_id = c.customer_id\n AND r.rental_date >= '2026-07-04'\n AND r.rental_date <  '2026-07-05'\nWHERE c.customer_id IN (6, 486, 647)\nGROUP BY c.customer_id\nORDER BY c.customer_id;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "6",
+     "1"
+    ],
+    [
+     "486",
+     "2"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-ew2",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id, r.rental_id\nFROM customer c\nLEFT JOIN rental r ON r.customer_id = c.customer_id\n AND r.rental_date >= '2026-07-04'\n AND r.rental_date <  '2026-07-05'\nWHERE c.customer_id IN (6, 486, 647)\nORDER BY c.customer_id, r.rental_id;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "rental_id"
+   ],
+   "rows": [
+    [
+     "6",
+     "86966"
+    ],
+    [
+     "486",
+     "86954"
+    ],
+    [
+     "486",
+     "86963"
+    ],
+    [
+     "647",
+     "[NULL]"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-ew3",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id, COUNT(*) AS count_star,\n       COUNT(r.rental_id) AS rentals\nFROM customer c\nLEFT JOIN rental r ON r.customer_id = c.customer_id\n AND r.rental_date >= '2026-07-04'\n AND r.rental_date <  '2026-07-05'\nWHERE c.customer_id IN (6, 486, 647)\nGROUP BY c.customer_id\nORDER BY c.customer_id;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "count_star",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "6",
+     "1",
+     "1"
+    ],
+    [
+     "486",
+     "2",
+     "2"
+    ],
+    [
+     "647",
+     "1",
+     "0"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-ew4",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id, COUNT(p.payment_id) AS payments,\n       SUM(p.amount) AS total\nFROM customer c\nLEFT JOIN payment p ON p.customer_id = c.customer_id\nWHERE c.customer_id IN (646, 647, 648)\nGROUP BY c.customer_id\nORDER BY c.customer_id;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "payments",
+    "total"
+   ],
+   "rows": [
+    [
+     "646",
+     "19",
+     "46.81"
+    ],
+    [
+     "647",
+     "0",
+     "[NULL]"
+    ],
+    [
+     "648",
+     "9",
+     "22.91"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "[NULL]"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-top-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT ___, ___, COUNT(*) AS rentals\nFROM rental r\n  ___\nGROUP BY ___\nORDER BY ___\nLIMIT 3;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-top",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT i.film_id, f.title, COUNT(*) AS rentals\nFROM rental r\nJOIN inventory i ON i.inventory_id = r.inventory_id\nJOIN film f ON f.film_id = i.film_id\nGROUP BY i.film_id, f.title\nORDER BY rentals DESC\nLIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "127",
+     "CAT CONEHEADS",
+     "123"
+    ],
+    [
+     "220",
+     "DEER VIRGINIAN",
+     "112"
+    ],
+    [
+     "609",
+     "MUSCLE BRIGHT",
+     "107"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-big-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT customer_id, SUM(amount) AS total\nFROM payment\n___\nORDER BY total DESC;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-big-q",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT MIN(amount), MAX(amount)\nFROM payment;",
+  "static": {
+   "cols": [
+    "min",
+    "max"
+   ],
+   "rows": [
+    [
+     "0.00",
+     "11.99"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-big",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT customer_id, SUM(amount) AS total\nFROM payment\nGROUP BY customer_id\nHAVING SUM(amount) > 320\nORDER BY total DESC;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "total"
+   ],
+   "rows": [
+    [
+     "526",
+     "358.12"
+    ],
+    [
+     "468",
+     "344.06"
+    ],
+    [
+     "380",
+     "324.04"
+    ],
+    [
+     "368",
+     "323.17"
+    ],
+    [
+     "295",
+     "322.12"
+    ],
+    [
+     "22",
+     "320.17"
+    ],
+    [
+     "553",
+     "320.11"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-ex-ans",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title,\n       COUNT(r.rental_id) AS rentals\nFROM film f\n  LEFT JOIN inventory i\n    ON i.film_id = f.film_id\n  LEFT JOIN rental r\n    ON r.inventory_id = i.inventory_id\nWHERE f.film_id BETWEEN 31 AND 35\nGROUP BY f.film_id, f.title\nORDER BY f.film_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "31",
+     "APACHE DIVINE",
+     "94"
+    ],
+    [
+     "32",
+     "APOCALYPSE FLAMINGOS",
+     "20"
+    ],
+    [
+     "33",
+     "APOLLO TEEN",
+     "0"
+    ],
+    [
+     "34",
+     "ARABIA DOGMA",
+     "47"
+    ],
+    [
+     "35",
+     "ARACHNOPHOBIA ROLLERCOASTER",
+     "80"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "APOLLO TEEN"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-ai",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM rental r\n  JOIN inventory i ON i.inventory_id = r.inventory_id\n  JOIN film_category fc ON fc.film_id = i.film_id\n  JOIN category c ON c.category_id = fc.category_id\nWHERE c.name IN ('Children', 'Family');",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "15392"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-ai-ans",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) AS join_rows,\n       COUNT(DISTINCT r.rental_id) AS rentals\nFROM rental r\n  JOIN inventory i ON i.inventory_id = r.inventory_id\n  JOIN film_category fc ON fc.film_id = i.film_id\n  JOIN category c ON c.category_id = fc.category_id\nWHERE c.name IN ('Children', 'Family');",
+  "static": {
+   "cols": [
+    "join_rows",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "15392",
+     "14470"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-jb-q",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id, category_id\nFROM film_category\nWHERE film_id = 1;",
+  "static": {
+   "cols": [
+    "film_id",
+    "category_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "10"
+    ],
+    [
+     "1",
+     "13"
+    ],
+    [
+     "1",
+     "16"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-jb1",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM rental r\nJOIN inventory i ON i.inventory_id = r.inventory_id\nJOIN film_category fc ON fc.film_id = i.film_id;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "122666"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-jb1",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM rental;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "51805"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-jb2",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.name, COUNT(*) AS rentals\nFROM rental r\nJOIN inventory i ON i.inventory_id = r.inventory_id\nJOIN film_category fc ON fc.film_id = i.film_id\nJOIN category c ON c.category_id = fc.category_id\nWHERE r.rental_date >= '2022-01-01'\n  AND r.rental_date <  '2023-01-01'\nGROUP BY c.name\nORDER BY c.name LIMIT 3;",
+  "static": {
+   "cols": [
+    "name",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "Action",
+     "2809"
+    ],
+    [
+     "Animation",
+     "2832"
+    ],
+    [
+     "Children",
+     "2888"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l5-jb3",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.name, COUNT(*) AS rentals\nFROM rental r\nJOIN inventory i ON i.inventory_id = r.inventory_id\nJOIN film_category fc ON fc.film_id = i.film_id\nJOIN category c ON c.category_id = fc.category_id\nWHERE r.rental_date >= '2022-01-01'\n  AND r.rental_date <  '2023-01-01'\nGROUP BY c.name\nHAVING COUNT(*) > 2900\nORDER BY rentals DESC;",
+  "static": {
+   "cols": [
+    "name",
+    "rentals"
+   ],
+   "rows": [
+    [
+     "New",
+     "2978"
+    ],
+    [
+     "Sci-Fi",
+     "2975"
+    ],
+    [
+     "Documentary",
+     "2948"
+    ],
+    [
+     "Music",
+     "2923"
+    ],
+    [
+     "Foreign",
+     "2919"
+    ],
+    [
+     "Family",
+     "2905"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-where",
+  "k": 1,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "SELECT title FROM film\nWHERE length > AVG(length);",
+  "printedOutput": "ERROR:  aggregate functions are not allowed in WHERE",
+  "static": {
+   "error": "ERROR:  aggregate functions are not allowed in WHERE"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-scalar",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT AVG(length)\nFROM film;",
+  "static": {
+   "cols": [
+    "avg"
+   ],
+   "rows": [
+    [
+     "115.2720000000000000"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-scalar",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT title, length FROM film\nWHERE length >\n  (SELECT AVG(length) FROM film)\nORDER BY film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "title",
+    "length"
+   ],
+   "rows": [
+    [
+     "AFFAIR PREJUDICE",
+     "117"
+    ],
+    [
+     "AFRICAN EGG",
+     "130"
+    ],
+    [
+     "AGENT TRUMAN",
+     "169"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-kinds",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.title,\n  (SELECT ...) AS x     -- one value per row\nFROM film f,\n  (SELECT ...) AS t     -- a table\nWHERE f.film_id IN\n  (SELECT ...);         -- a test",
+  "norun": true
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-one",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT first_name, last_name FROM actor\nWHERE actor_id =\n  (SELECT actor_id FROM film_actor\n   WHERE film_id = 1);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-in",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT first_name, last_name FROM actor\nWHERE actor_id IN\n  (SELECT actor_id FROM film_actor\n   WHERE film_id = 1)\nORDER BY actor_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "first_name",
+    "last_name"
+   ],
+   "rows": [
+    [
+     "PENELOPE",
+     "GUINESS"
+    ],
+    [
+     "CHRISTIAN",
+     "GABLE"
+    ],
+    [
+     "LUCILLE",
+     "TRACY"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-join",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film f\nJOIN inventory i\n  ON i.film_id = f.film_id\nJOIN rental r\n  ON r.inventory_id\n   = i.inventory_id\nWHERE r.customer_id = 291;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "64"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-join",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM film\nWHERE film_id IN\n (SELECT i.film_id\n  FROM rental r JOIN inventory i\n   ON i.inventory_id\n    = r.inventory_id\n  WHERE r.customer_id = 291);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "63"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ex1",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT first_name, last_name FROM customer\nWHERE customer_id IN\n  (SELECT r.customer_id FROM rental r\n     JOIN inventory i ON i.inventory_id = r.inventory_id\n   WHERE i.film_id = 611)\nORDER BY last_name, first_name LIMIT 3;",
+  "static": {
+   "cols": [
+    "first_name",
+    "last_name"
+   ],
+   "rows": [
+    [
+     "MICHELLE",
+     "ADAMS"
+    ],
+    [
+     "OSCAR",
+     "AQUINO"
+    ],
+    [
+     "MARTIN",
+     "BALES"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-corr",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.title, f.rating, f.length\nFROM film f\nWHERE f.length >\n  (SELECT AVG(f2.length) FROM film f2\n   WHERE f2.rating = f.rating)\nORDER BY f.length, f.title LIMIT 3;",
+  "static": {
+   "cols": [
+    "title",
+    "rating",
+    "length"
+   ],
+   "rows": [
+    [
+     "CAT CONEHEADS",
+     "G",
+     "112"
+    ],
+    [
+     "JAWS HARRY",
+     "G",
+     "112"
+    ],
+    [
+     "WATERSHIP FRONTIER",
+     "G",
+     "112"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw0",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id, rating, length\nFROM film\nWHERE film_id <= 4\nORDER BY film_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "rating",
+    "length"
+   ],
+   "rows": [
+    [
+     "1",
+     "PG",
+     "86"
+    ],
+    [
+     "2",
+     "G",
+     "48"
+    ],
+    [
+     "3",
+     "NC-17",
+     "50"
+    ],
+    [
+     "4",
+     "G",
+     "117"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw0",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title\nFROM film f\nWHERE f.length >\n  (SELECT AVG(f2.length)\n   FROM film f2\n   WHERE f2.rating = f.rating);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw1",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title\nFROM film f\nWHERE f.length >\n  (SELECT AVG(f2.length)\n   FROM film f2\n   WHERE f2.rating = f.rating);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw1",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT ROUND(AVG(f2.length), 1)\nFROM film f2\nWHERE f2.rating = 'PG';"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw2",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title\nFROM film f\nWHERE f.length >\n  (SELECT AVG(f2.length)\n   FROM film f2\n   WHERE f2.rating = f.rating);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw2",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT ROUND(AVG(f2.length), 1)\nFROM film f2\nWHERE f2.rating = 'G';"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw3",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title\nFROM film f\nWHERE f.length >\n  (SELECT AVG(f2.length)\n   FROM film f2\n   WHERE f2.rating = f.rating);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw3",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT ROUND(AVG(f2.length), 1)\nFROM film f2\nWHERE f2.rating = 'NC-17';"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw4",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title\nFROM film f\nWHERE f.length >\n  (SELECT AVG(f2.length)\n   FROM film f2\n   WHERE f2.rating = f.rating);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw4",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT ROUND(AVG(f2.length), 1)\nFROM film f2\nWHERE f2.rating = 'G';"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-cw-res",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title\nFROM film f\nWHERE f.length >\n  (SELECT AVG(f2.length)\n   FROM film f2\n   WHERE f2.rating = f.rating)\n  AND f.film_id <= 4\nORDER BY f.film_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title"
+   ],
+   "rows": [
+    [
+     "4",
+     "AFFAIR PREJUDICE"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-rows",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.rating, f.length,\n  (SELECT ROUND(AVG(f2.length), 1)\n   FROM film f2\n   WHERE f2.rating = f.rating) AS rating_avg\nFROM film f\nORDER BY f.film_id LIMIT 4;",
+  "static": {
+   "cols": [
+    "film_id",
+    "rating",
+    "length",
+    "rating_avg"
+   ],
+   "rows": [
+    [
+     "1",
+     "PG",
+     "86",
+     "112.0"
+    ],
+    [
+     "2",
+     "G",
+     "48",
+     "111.1"
+    ],
+    [
+     "3",
+     "NC-17",
+     "50",
+     "113.2"
+    ],
+    [
+     "4",
+     "G",
+     "117",
+     "111.1"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-sel",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title,\n  (SELECT COUNT(*) FROM inventory i\n   WHERE i.film_id = f.film_id) AS copies\nFROM film f\nWHERE f.film_id >= 12\nORDER BY f.film_id LIMIT 4;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title",
+    "copies"
+   ],
+   "rows": [
+    [
+     "12",
+     "ALASKA PHANTOM",
+     "7"
+    ],
+    [
+     "13",
+     "ALI FOREVER",
+     "4"
+    ],
+    [
+     "14",
+     "ALICE FANTASIA",
+     "0"
+    ],
+    [
+     "15",
+     "ALIEN CENTER",
+     "6"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "ALICE FANTASIA"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-sel-err",
+  "k": 1,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "SELECT title,\n  (SELECT category_id\n   FROM film_category fc\n   WHERE fc.film_id = f.film_id)\n  AS cat\nFROM film f WHERE film_id = 1;",
+  "printedOutput": "ERROR:  more than one row returned by a subquery used as an expression",
+  "static": {
+   "error": "ERROR:  more than one row returned by a subquery used as an expression"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-sel-err",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.title, fc.category_id\nFROM film f\nJOIN film_category fc\n  ON fc.film_id = f.film_id\nWHERE f.film_id = 1\nORDER BY fc.category_id;",
+  "static": {
+   "cols": [
+    "title",
+    "category_id"
+   ],
+   "rows": [
+    [
+     "ACADEMY DINOSAUR",
+     "10"
+    ],
+    [
+     "ACADEMY DINOSAUR",
+     "13"
+    ],
+    [
+     "ACADEMY DINOSAUR",
+     "16"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-unnest-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id,\n  (SELECT COUNT(*) FROM inventory i\n   WHERE i.film_id = f.film_id) AS copies\nFROM film f;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-unnest-q",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, COUNT(*) AS copies\nFROM film f JOIN inventory i\n  ON i.film_id = f.film_id\nGROUP BY f.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-unnest",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, COUNT(*) AS copies\nFROM film f JOIN inventory i\n  ON i.film_id = f.film_id\nWHERE f.film_id >= 12\nGROUP BY f.film_id\nORDER BY f.film_id LIMIT 4;",
+  "static": {
+   "cols": [
+    "film_id",
+    "copies"
+   ],
+   "rows": [
+    [
+     "12",
+     "7"
+    ],
+    [
+     "13",
+     "4"
+    ],
+    [
+     "15",
+     "6"
+    ],
+    [
+     "16",
+     "4"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-unnest-fix",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, COUNT(i.inventory_id) AS copies\nFROM film f LEFT JOIN inventory i\n  ON i.film_id = f.film_id\nWHERE f.film_id >= 12\nGROUP BY f.film_id ORDER BY f.film_id LIMIT 4;",
+  "static": {
+   "cols": [
+    "film_id",
+    "copies"
+   ],
+   "rows": [
+    [
+     "12",
+     "7"
+    ],
+    [
+     "13",
+     "4"
+    ],
+    [
+     "14",
+     "0"
+    ],
+    [
+     "15",
+     "6"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [],
+  "lineCls": {
+   "14 0": "mk-hl-row"
+  }
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ex-sel-ans",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id,\n  (SELECT COUNT(*) FROM payment p\n   WHERE p.customer_id\n       = c.customer_id) AS n\nFROM customer c\nWHERE c.customer_id\n      IN (291, 647, 978)\nORDER BY c.customer_id;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "n"
+   ],
+   "rows": [
+    [
+     "291",
+     "63"
+    ],
+    [
+     "647",
+     "0"
+    ],
+    [
+     "978",
+     "0"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ex-sel-ans",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id,\n  COUNT(p.payment_id) AS n\nFROM customer c\nLEFT JOIN payment p\n  ON p.customer_id\n   = c.customer_id\nWHERE c.customer_id\n      IN (291, 647, 978)\nGROUP BY c.customer_id\nORDER BY c.customer_id;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "n"
+   ],
+   "rows": [
+    [
+     "291",
+     "63"
+    ],
+    [
+     "647",
+     "0"
+    ],
+    [
+     "978",
+     "0"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-perf",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id,\n  (SELECT COUNT(*) FROM rental r\n   WHERE r.customer_id = c.customer_id) AS n\nFROM customer c\nORDER BY n DESC, c.customer_id LIMIT 3;",
+  "printedOutput": "Time: 379 ms"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-perf",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id, COUNT(r.rental_id) AS n\nFROM customer c LEFT JOIN rental r\n  ON r.customer_id = c.customer_id\nGROUP BY c.customer_id\nORDER BY n DESC, c.customer_id LIMIT 3;",
+  "printedOutput": "Time: 7.3 ms"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-exists",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id, c.first_name, c.last_name\nFROM customer c\nWHERE NOT EXISTS\n  (SELECT 1 FROM rental r\n   WHERE r.customer_id = c.customer_id)\nORDER BY c.customer_id;",
+  "static": {
+   "cols": [
+    "customer_id",
+    "first_name",
+    "last_name"
+   ],
+   "rows": [
+    [
+     "647",
+     "JENNIFER",
+     "MITCHELL"
+    ],
+    [
+     "978",
+     "SOFIA",
+     "BAKER"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew0",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT customer_id\nFROM customer\nWHERE customer_id <= 4\nORDER BY customer_id;",
+  "static": {
+   "cols": [
+    "customer_id"
+   ],
+   "rows": [
+    [
+     "1"
+    ],
+    [
+     "2"
+    ],
+    [
+     "3"
+    ],
+    [
+     "4"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew0",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id\nFROM customer c\nWHERE EXISTS\n  (SELECT 1 FROM payment p\n   WHERE p.customer_id = c.customer_id\n     AND p.amount > 10);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew1",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id\nFROM customer c\nWHERE EXISTS\n  (SELECT 1 FROM payment p\n   WHERE p.customer_id = c.customer_id\n     AND p.amount > 10);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew1",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT payment_id, amount\nFROM payment\nWHERE customer_id = 1\n  AND amount > 10;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew2",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id\nFROM customer c\nWHERE EXISTS\n  (SELECT 1 FROM payment p\n   WHERE p.customer_id = c.customer_id\n     AND p.amount > 10);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew2",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT payment_id, amount\nFROM payment\nWHERE customer_id = 2\n  AND amount > 10;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew3",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id\nFROM customer c\nWHERE EXISTS\n  (SELECT 1 FROM payment p\n   WHERE p.customer_id = c.customer_id\n     AND p.amount > 10);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew3",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT payment_id, amount\nFROM payment\nWHERE customer_id = 3\n  AND amount > 10;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew4",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id\nFROM customer c\nWHERE EXISTS\n  (SELECT 1 FROM payment p\n   WHERE p.customer_id = c.customer_id\n     AND p.amount > 10);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew4",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT payment_id, amount\nFROM payment\nWHERE customer_id = 4\n  AND amount > 10;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ew-res",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT c.customer_id\nFROM customer c\nWHERE EXISTS\n  (SELECT 1 FROM payment p\n   WHERE p.customer_id = c.customer_id\n     AND p.amount > 10)\n  AND c.customer_id <= 4\nORDER BY c.customer_id;",
+  "static": {
+   "cols": [
+    "customer_id"
+   ],
+   "rows": [
+    [
+     "2"
+    ],
+    [
+     "3"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-some",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM actor a\nWHERE EXISTS\n (SELECT 1\n  FROM film_actor fa\n  JOIN film_category fc\n    ON fc.film_id = fa.film_id\n  WHERE fa.actor_id = a.actor_id\n    AND fc.category_id = 14);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "194"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-some",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM actor\nWHERE actor_id IN\n (SELECT fa.actor_id\n  FROM film_actor fa\n  JOIN film_category fc\n    ON fc.film_id = fa.film_id\n  WHERE fc.category_id = 14);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "194"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-some-join",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film_actor fa\nJOIN film_category fc\n  ON fc.film_id = fa.film_id\nWHERE fc.category_id = 14;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "782"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-some-join",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT fa.actor_id)\nFROM film_actor fa\nJOIN film_category fc\n  ON fc.film_id = fa.film_id\nWHERE fc.category_id = 14;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "194"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-every-steps",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT film_id)\nFROM inventory\nWHERE store_id <> 1;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "762"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-every-steps",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM film\nWHERE film_id NOT IN\n (SELECT film_id\n  FROM inventory\n  WHERE store_id <> 1);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "238"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-every",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM film f\nWHERE NOT EXISTS\n  (SELECT 1 FROM inventory i\n   WHERE i.film_id = f.film_id\n     AND i.store_id <> 1);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "238"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-every",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM film f\nWHERE NOT EXISTS\n  (SELECT 1 FROM inventory i\n   WHERE i.film_id = f.film_id);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "42"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-nw0",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id, title\nFROM film\nWHERE film_id IN (1, 14, 20)\nORDER BY film_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title"
+   ],
+   "rows": [
+    [
+     "1",
+     "ACADEMY DINOSAUR"
+    ],
+    [
+     "14",
+     "ALICE FANTASIA"
+    ],
+    [
+     "20",
+     "AMELIE HELLFIGHTERS"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-nw0",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id\nFROM film f\nWHERE NOT EXISTS\n  (SELECT 1 FROM inventory i\n   WHERE i.film_id = f.film_id\n     AND i.store_id <> 1);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-nw-copies",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id, store_id, COUNT(*) AS copies\nFROM inventory\nWHERE film_id IN (1, 14, 20)\nGROUP BY film_id, store_id\nORDER BY film_id, store_id;",
+  "static": {
+   "cols": [
+    "film_id",
+    "store_id",
+    "copies"
+   ],
+   "rows": [
+    [
+     "1",
+     "1",
+     "4"
+    ],
+    [
+     "1",
+     "2",
+     "4"
+    ],
+    [
+     "20",
+     "1",
+     "3"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-nw1",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id\nFROM film f\nWHERE NOT EXISTS\n  (SELECT 1 FROM inventory i\n   WHERE i.film_id = f.film_id\n     AND i.store_id <> 1);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-nw1",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT inventory_id, store_id\nFROM inventory\nWHERE film_id = 1\n  AND store_id <> 1;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-nw2",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id\nFROM film f\nWHERE NOT EXISTS\n  (SELECT 1 FROM inventory i\n   WHERE i.film_id = f.film_id\n     AND i.store_id <> 1);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-nw2",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT inventory_id, store_id\nFROM inventory\nWHERE film_id = 14\n  AND store_id <> 1;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-nw3",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id\nFROM film f\nWHERE NOT EXISTS\n  (SELECT 1 FROM inventory i\n   WHERE i.film_id = f.film_id\n     AND i.store_id <> 1);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-nw3",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT inventory_id, store_id\nFROM inventory\nWHERE film_id = 20\n  AND store_id <> 1;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-nw-res",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id\nFROM film f\nWHERE NOT EXISTS\n  (SELECT 1 FROM inventory i\n   WHERE i.film_id = f.film_id\n     AND i.store_id <> 1)\n  AND f.film_id IN (1, 14, 20)\nORDER BY f.film_id;",
+  "static": {
+   "cols": [
+    "film_id"
+   ],
+   "rows": [
+    [
+     "14"
+    ],
+    [
+     "20"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-all",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s32",
+  "sql": "SELECT COUNT(*) FROM film f\nWHERE 1 = ALL\n  (SELECT i.store_id\n   FROM inventory i\n   WHERE i.film_id = f.film_id);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "238"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-every-group",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id FROM inventory\nGROUP BY film_id\nHAVING MIN(store_id) = 1\n   AND MAX(store_id) = 1\nORDER BY film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id"
+   ],
+   "rows": [
+    [
+     "20"
+    ],
+    [
+     "24"
+    ],
+    [
+     "27"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ex2",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.film_id, f.title FROM film f\nWHERE NOT EXISTS\n  (SELECT 1 FROM inventory i JOIN rental r\n     ON r.inventory_id = i.inventory_id\n   WHERE i.film_id = f.film_id\n     AND r.rental_date >= '2025-01-01'\n     AND r.rental_date <  '2026-01-01')\nORDER BY f.film_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "film_id",
+    "title"
+   ],
+   "rows": [
+    [
+     "14",
+     "ALICE FANTASIA"
+    ],
+    [
+     "33",
+     "APOLLO TEEN"
+    ],
+    [
+     "36",
+     "ARGONAUTS TOWN"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-atmost-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id FROM actor a\nWHERE 2 >=\n (SELECT COUNT(*)\n  FROM film_actor fa\n  JOIN film_category fc\n    ON fc.film_id = fa.film_id\n  WHERE fa.actor_id = a.actor_id\n    AND fc.category_id = 1);"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-atmost-q",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT fa.actor_id\nFROM film_actor fa\nJOIN film_category fc\n  ON fc.film_id = fa.film_id\nWHERE fc.category_id = 1\nGROUP BY fa.actor_id\nHAVING COUNT(*) <= 2;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-atmost",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id, a.first_name,\n       a.last_name\nFROM actor a WHERE NOT EXISTS\n (SELECT 1 FROM film_actor fa\n  JOIN film_category fc\n    ON fc.film_id = fa.film_id\n  WHERE fa.actor_id = a.actor_id\n    AND fc.category_id = 1);",
+  "static": {
+   "cols": [
+    "actor_id",
+    "first_name",
+    "last_name"
+   ],
+   "rows": [
+    [
+     "63",
+     "CAMERON",
+     "WRAY"
+    ],
+    [
+     "74",
+     "MILLA",
+     "KEITEL"
+    ],
+    [
+     "118",
+     "CUBA",
+     "ALLEN"
+    ],
+    [
+     "127",
+     "KEVIN",
+     "GARLAND"
+    ],
+    [
+     "142",
+     "JADA",
+     "RYDER"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-mono",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "BEGIN;\nINSERT INTO inventory VALUES\n  (99999, 20, 2, now());\nSELECT COUNT(*) FROM film f\nWHERE 1 = ALL\n (SELECT i.store_id\n  FROM inventory i\n  WHERE i.film_id = f.film_id);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "237"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  }
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-mono",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "BEGIN;\nINSERT INTO film_actor VALUES\n  (1, 2, now());\nSELECT COUNT(DISTINCT fa.actor_id)\nFROM film_actor fa\nJOIN film_category fc\n  ON fc.film_id = fa.film_id\nWHERE fc.category_id = 14;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "195"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  }
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-from",
+  "k": 1,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "SELECT AVG(COUNT(*)) FROM rental\nGROUP BY customer_id;",
+  "printedOutput": "ERROR:  aggregate function calls cannot be nested",
+  "static": {
+   "error": "ERROR:  aggregate function calls cannot be nested"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-from",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT AVG(n)\nFROM (SELECT customer_id, COUNT(*) AS n\n      FROM rental\n      GROUP BY customer_id) AS t;",
+  "static": {
+   "cols": [
+    "avg"
+   ],
+   "rows": [
+    [
+     "51.9608826479438315"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-with",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "WITH per_customer AS\n (SELECT customer_id, COUNT(*) AS n\n  FROM rental\n  GROUP BY customer_id)\nSELECT AVG(n) FROM per_customer;",
+  "static": {
+   "cols": [
+    "avg"
+   ],
+   "rows": [
+    [
+     "51.9608826479438315"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-wit-q",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT rating, MAX(length)\nFROM film\nGROUP BY rating\nORDER BY rating;",
+  "static": {
+   "cols": [
+    "rating",
+    "max"
+   ],
+   "rows": [
+    [
+     "G",
+     "185"
+    ],
+    [
+     "PG",
+     "185"
+    ],
+    [
+     "PG-13",
+     "185"
+    ],
+    [
+     "R",
+     "185"
+    ],
+    [
+     "NC-17",
+     "184"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-wit-q",
+  "k": 2,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "SELECT rating, title, MAX(length)\nFROM film\nGROUP BY rating;",
+  "printedOutput": "ERROR:  column \"film.title\" must appear in the GROUP BY clause or be used in an aggregate function",
+  "static": {
+   "error": "ERROR:  column \"film.title\" must appear in the GROUP BY clause or be used in an aggregate function"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-wit-with",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "WITH m AS\n (SELECT rating, MAX(length) AS maxlen\n  FROM film GROUP BY rating)\nSELECT f.rating, f.title, f.length\nFROM film f JOIN m\n  ON m.rating = f.rating\n AND f.length = m.maxlen\nORDER BY f.rating, f.title LIMIT 4;",
+  "static": {
+   "cols": [
+    "rating",
+    "title",
+    "length"
+   ],
+   "rows": [
+    [
+     "G",
+     "CONTROL ANTHEM",
+     "185"
+    ],
+    [
+     "G",
+     "DARN FORRESTER",
+     "185"
+    ],
+    [
+     "G",
+     "MUSCLE BRIGHT",
+     "185"
+    ],
+    [
+     "PG",
+     "WORST BANGER",
+     "185"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-wit-all",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.rating, f.title, f.length\nFROM film f\nWHERE f.length >= ALL\n (SELECT f2.length FROM film f2\n  WHERE f2.rating = f.rating)\nORDER BY f.rating, f.title LIMIT 4;",
+  "static": {
+   "cols": [
+    "rating",
+    "title",
+    "length"
+   ],
+   "rows": [
+    [
+     "G",
+     "CONTROL ANTHEM",
+     "185"
+    ],
+    [
+     "G",
+     "DARN FORRESTER",
+     "185"
+    ],
+    [
+     "G",
+     "MUSCLE BRIGHT",
+     "185"
+    ],
+    [
+     "PG",
+     "WORST BANGER",
+     "185"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-wit-self",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT f.rating, f.title, f.length\nFROM film f JOIN film f2\n  ON f2.rating = f.rating\nGROUP BY f.film_id, f.rating, f.title, f.length\nHAVING f.length = MAX(f2.length)\nORDER BY f.rating, f.title LIMIT 4;",
+  "static": {
+   "cols": [
+    "rating",
+    "title",
+    "length"
+   ],
+   "rows": [
+    [
+     "G",
+     "CONTROL ANTHEM",
+     "185"
+    ],
+    [
+     "G",
+     "DARN FORRESTER",
+     "185"
+    ],
+    [
+     "G",
+     "MUSCLE BRIGHT",
+     "185"
+    ],
+    [
+     "PG",
+     "WORST BANGER",
+     "185"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ai",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT DISTINCT rental_date::date AS day\nFROM rental\nWHERE rental_date::date NOT IN\n  (SELECT return_date::date FROM rental);",
+  "static": {
+   "cols": [
+    "day"
+   ],
+   "rows": [],
+   "footer": null,
+   "nullHl": false
+  }
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ai-why",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM rental\nWHERE return_date IS NULL;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "241"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ai-why",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT\n  3 NOT IN (1, 2) AS no_null,\n  3 NOT IN (1, 2, NULL) AS with_null;",
+  "static": {
+   "cols": [
+    "no_null",
+    "with_null"
+   ],
+   "rows": [
+    [
+     "t",
+     "[NULL]"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l6-ai-ans",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT DISTINCT r.rental_date::date AS day\nFROM rental r\nWHERE NOT EXISTS\n  (SELECT 1 FROM rental r2\n   WHERE r2.return_date::date = r.rental_date::date)\nORDER BY day LIMIT 3;",
+  "static": {
+   "cols": [
+    "day"
+   ],
+   "rows": [
+    [
+     "2022-02-14"
+    ],
+    [
+     "2022-05-24"
+    ],
+    [
+     "2022-06-14"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-where",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM (\n  SELECT first_name, last_name FROM actor\n  UNION\n  SELECT first_name, last_name FROM customer\n) AS people;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "1179"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-setops",
+  "k": 1,
+  "mode": "list",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM film_actor\nWHERE film_id = 1;",
+  "printedOutput": "1, 10, 20, 30, 40, 53,\n108, 162, 188, 198",
+  "static": {
+   "items": [
+    "1",
+    "10",
+    "20",
+    "30",
+    "40",
+    "53",
+    "108",
+    "162",
+    "188",
+    "198"
+   ],
+   "perLine": [
+    6,
+    4
+   ]
+  },
+  "hlTexts": [
+   "10",
+   "108",
+   "53"
+  ]
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-setops",
+  "k": 2,
+  "mode": "list",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM film_actor\nWHERE film_id = 9;",
+  "printedOutput": "10, 22, 26, 53, 68, 108,\n130, 175, 194",
+  "static": {
+   "items": [
+    "10",
+    "22",
+    "26",
+    "53",
+    "68",
+    "108",
+    "130",
+    "175",
+    "194"
+   ],
+   "perLine": [
+    6,
+    3
+   ]
+  },
+  "hlTexts": [
+   "10",
+   "108",
+   "53"
+  ]
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-tw0",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT name\nFROM film_category\n  JOIN category\n  USING (category_id)\nWHERE film_id = 1;",
+  "static": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Games"
+    ],
+    [
+     "New"
+    ],
+    [
+     "Travel"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-tw0",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT name\nFROM film_category\n  JOIN category\n  USING (category_id)\nWHERE film_id = 9;",
+  "static": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Children"
+    ],
+    [
+     "Horror"
+    ],
+    [
+     "Travel"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-tw1",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT name FROM f1_cats\nUNION ALL\nSELECT name FROM f9_cats;",
+  "static": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Games"
+    ],
+    [
+     "New"
+    ],
+    [
+     "Travel"
+    ],
+    [
+     "Children"
+    ],
+    [
+     "Horror"
+    ],
+    [
+     "Travel"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-tw2",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT name FROM f1_cats\nUNION\nSELECT name FROM f9_cats\nORDER BY name;",
+  "static": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Children"
+    ],
+    [
+     "Games"
+    ],
+    [
+     "Horror"
+    ],
+    [
+     "New"
+    ],
+    [
+     "Travel"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-tw3",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT name FROM f1_cats\nINTERSECT\nSELECT name FROM f9_cats;",
+  "static": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Travel"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-tw4",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT name FROM f9_cats;",
+  "static": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Children"
+    ],
+    [
+     "Horror"
+    ],
+    [
+     "Travel"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {
+   "Children": "dim",
+   "Horror": "dim",
+   "Travel": "dim"
+  }
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-tw4",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT name FROM f1_cats\nEXCEPT\nSELECT name FROM f9_cats\nORDER BY name;",
+  "static": {
+   "cols": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Games"
+    ],
+    [
+     "New"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-compat",
+  "k": 1,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "SELECT actor_id, first_name FROM actor\nUNION\nSELECT customer_id FROM customer;",
+  "printedOutput": "ERROR:  each UNION query must have the same number of columns",
+  "static": {
+   "error": "ERROR:  each UNION query must have the same number of columns"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-compat",
+  "k": 2,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "SELECT first_name FROM actor\nUNION\nSELECT customer_id FROM customer;",
+  "printedOutput": "ERROR:  UNION types text and integer cannot be matched",
+  "static": {
+   "error": "ERROR:  UNION types text and integer cannot be matched"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-compat-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title, film_id FROM film\nWHERE film_id = 1\nUNION\nSELECT first_name, actor_id FROM actor\nWHERE actor_id = 1;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-intersect",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM film_actor\nWHERE film_id = 1\nINTERSECT\nSELECT actor_id FROM film_actor\nWHERE film_id = 9;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "rows": [
+    [
+     "10"
+    ],
+    [
+     "108"
+    ],
+    [
+     "53"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-intersect",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a\n  JOIN film_actor b\n  ON a.actor_id = b.actor_id\nWHERE a.film_id = 1\n  AND b.film_id = 9;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "rows": [
+    [
+     "10"
+    ],
+    [
+     "53"
+    ],
+    [
+     "108"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-except",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM film_actor\nWHERE film_id = 1\nEXCEPT\nSELECT actor_id FROM film_actor\nWHERE film_id = 9\nORDER BY actor_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "rows": [
+    [
+     "1"
+    ],
+    [
+     "20"
+    ],
+    [
+     "30"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-except",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT a.actor_id\nFROM film_actor a\nWHERE a.film_id = 1\n  AND NOT EXISTS (\n    SELECT 1 FROM film_actor b\n    WHERE b.actor_id = a.actor_id\n      AND b.film_id = 9)\nORDER BY a.actor_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "rows": [
+    [
+     "1"
+    ],
+    [
+     "20"
+    ],
+    [
+     "30"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-swap",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM film_actor WHERE film_id = 9\nEXCEPT\nSELECT actor_id FROM film_actor WHERE film_id = 1\nORDER BY actor_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "rows": [
+    [
+     "22"
+    ],
+    [
+     "26"
+    ],
+    [
+     "68"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-actorcat",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "CREATE TEMP TABLE actor_cat AS\nSELECT DISTINCT fa.actor_id,\n       fc.category_id\nFROM film_actor fa\n  JOIN film_category fc\n    ON fc.film_id = fa.film_id;"
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-actorcat",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT actor_id, category_id\nFROM actor_cat\nWHERE actor_id = 1\nORDER BY category_id LIMIT 4;",
+  "static": {
+   "cols": [
+    "actor_id",
+    "category_id"
+   ],
+   "rows": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "2"
+    ],
+    [
+     "1",
+     "3"
+    ],
+    [
+     "1",
+     "4"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-or",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s36",
+  "sql": "SELECT COUNT(*) FROM (\nSELECT actor_id FROM actor_cat\n  WHERE category_id = 5\nUNION\nSELECT actor_id FROM actor_cat\n  WHERE category_id = 11) AS t;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "199"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-both",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM (\nSELECT actor_id FROM actor_cat\n  WHERE category_id = 5\nINTERSECT\nSELECT actor_id FROM actor_cat\n  WHERE category_id = 11) AS t;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "194"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-butnot",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM actor_cat\n  WHERE category_id = 1\nEXCEPT\nSELECT actor_id FROM actor_cat\n  WHERE category_id = 7\nORDER BY actor_id;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "rows": [
+    [
+     "6"
+    ],
+    [
+     "109"
+    ],
+    [
+     "199"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-halves",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT fa.actor_id FROM film_actor fa\nJOIN film_category fc USING (film_id)\nWHERE fc.category_id = 5\nGROUP BY fa.actor_id HAVING COUNT(*) >= 3\nINTERSECT\nSELECT fa.actor_id FROM film_actor fa\nJOIN film_category fc USING (film_id)\nWHERE fc.category_id = 11\nGROUP BY fa.actor_id HAVING COUNT(*) >= 3\nORDER BY actor_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "rows": [
+    [
+     "4"
+    ],
+    [
+     "5"
+    ],
+    [
+     "7"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-lost-q",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT customer_id)\nFROM rental\nWHERE rental_date >= '2022-07-01'\n  AND rental_date <  '2022-08-01';",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "599"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-lost",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT customer_id FROM rental\nWHERE rental_date >= '2022-07-01'\n  AND rental_date <  '2022-08-01'\nEXCEPT\nSELECT customer_id FROM rental\nWHERE rental_date >= '2022-08-01'\n  AND rental_date <  '2022-09-01';",
+  "static": {
+   "cols": [
+    "customer_id"
+   ],
+   "rows": [],
+   "footer": null,
+   "nullHl": false
+  }
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-new-q",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(DISTINCT customer_id)\nFROM rental\nWHERE rental_date >= '2022-10-01'\n  AND rental_date <  '2022-11-01';",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "437"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-new",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT customer_id FROM rental\nWHERE rental_date >= '2022-10-01'\n  AND rental_date <  '2022-11-01'\nEXCEPT\nSELECT customer_id FROM rental\nWHERE rental_date < '2022-10-01'\nORDER BY customer_id LIMIT 3;",
+  "static": {
+   "cols": [
+    "customer_id"
+   ],
+   "rows": [
+    [
+     "603"
+    ],
+    [
+     "623"
+    ],
+    [
+     "632"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-bag",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM (\n  SELECT actor_id FROM film_actor\n  WHERE film_id = 1\n  UNION\n  SELECT actor_id FROM film_actor\n  WHERE film_id = 9) AS t;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "16"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-bag",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM (\n  SELECT actor_id FROM film_actor\n  WHERE film_id = 1\n  UNION ALL\n  SELECT actor_id FROM film_actor\n  WHERE film_id = 9) AS t;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "19"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-bagall",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id FROM inventory\nWHERE film_id = 9\n  AND store_id = 1\nINTERSECT ALL\nSELECT film_id FROM inventory\nWHERE film_id = 9\n  AND store_id = 2;",
+  "static": {
+   "cols": [
+    "film_id"
+   ],
+   "rows": [
+    [
+     "9"
+    ],
+    [
+     "9"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-bagall",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT film_id FROM inventory\nWHERE film_id = 9\n  AND store_id = 1\nEXCEPT ALL\nSELECT film_id FROM inventory\nWHERE film_id = 9\n  AND store_id = 2;",
+  "static": {
+   "cols": [
+    "film_id"
+   ],
+   "rows": [
+    [
+     "9"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-order",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM film_actor WHERE film_id = 1\nUNION\nSELECT actor_id FROM film_actor WHERE film_id = 9\nORDER BY actor_id DESC LIMIT 3;",
+  "static": {
+   "cols": [
+    "actor_id"
+   ],
+   "rows": [
+    [
+     "198"
+    ],
+    [
+     "194"
+    ],
+    [
+     "188"
+    ]
+   ],
+   "footer": null,
+   "nullHl": true
+  },
+  "hlTexts": [
+   "194"
+  ],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-order",
+  "k": 2,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "SELECT actor_id FROM film_actor WHERE film_id = 1\nORDER BY actor_id\nUNION\nSELECT actor_id FROM film_actor WHERE film_id = 9;",
+  "printedOutput": "ERROR:  syntax error at or near \"UNION\"",
+  "static": {
+   "error": "ERROR:  syntax error at or near \"UNION\""
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-every",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM\n (SELECT film_id FROM film\n  EXCEPT\n  SELECT film_id FROM inventory\n  WHERE store_id <> 1) AS t;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "238"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-every-bug-q",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM film f\nWHERE NOT EXISTS\n (SELECT 1 FROM inventory i, film f\n  WHERE i.film_id = f.film_id\n    AND i.store_id <> 1);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "0"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-every-bug",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM film f\nWHERE NOT EXISTS\n (SELECT 1 FROM inventory i\n  WHERE i.film_id = f.film_id\n    AND i.store_id <> 1);",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "238"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-ex",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM (\n  SELECT customer_id FROM customer\n  EXCEPT\n  SELECT customer_id FROM rental\n  WHERE return_date IS NULL) AS t;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "798"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-ex2",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM (\n  SELECT customer_id FROM customer\n  EXCEPT\n  SELECT customer_id FROM payment\n  WHERE amount < 0.99) AS t;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "976"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-ai",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM (\n  SELECT first_name, last_name FROM actor\n  UNION\n  SELECT first_name, last_name FROM customer\n) AS people;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "1179"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-ai-ans",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) FROM (\n  SELECT first_name, last_name\n  FROM actor\n  UNION ALL\n  SELECT first_name, last_name\n  FROM customer) AS people;",
+  "static": {
+   "cols": [
+    "count"
+   ],
+   "rows": [
+    [
+     "1199"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-ai-ans",
+  "k": 2,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT first_name, last_name\nFROM actor\nINTERSECT\nSELECT first_name, last_name\nFROM customer;",
+  "static": {
+   "cols": [
+    "first_name",
+    "last_name"
+   ],
+   "rows": [
+    [
+     "JENNIFER",
+     "DAVIS"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ },
+ {
+  "deck": "sql",
+  "slide": "l7-pad",
+  "k": 1,
+  "mode": "psql",
+  "cls": "code s30",
+  "sql": "SELECT 'actor' AS role, actor_id AS id,\n       first_name, NULL AS email\nFROM actor WHERE last_name = 'DAVIS'\nUNION ALL\nSELECT 'customer', customer_id,\n       first_name, email\nFROM customer WHERE last_name = 'DAVIS'\n  AND first_name = 'JENNIFER'\nORDER BY first_name, role;",
+  "static": {
+   "cols": [
+    "role",
+    "id",
+    "first_name",
+    "email"
+   ],
+   "rows": [
+    [
+     "actor",
+     "4",
+     "JENNIFER",
+     "[NULL]"
+    ],
+    [
+     "customer",
+     "6",
+     "JENNIFER",
+     "JENNIFER.DAVIS@sakilacustomer.org"
+    ],
+    [
+     "actor",
+     "101",
+     "SUSAN",
+     "[NULL]"
+    ],
+    [
+     "actor",
+     "110",
+     "SUSAN",
+     "[NULL]"
+    ]
+   ],
+   "footer": null,
+   "nullHl": false
+  },
+  "hlTexts": [],
+  "lineCls": {}
+ }
+]

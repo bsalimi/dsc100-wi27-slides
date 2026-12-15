@@ -1,0 +1,15 @@
+<section class="v2 f40" data-slide="l5-having-q" id="l5-having-q" style="gap:32px">
+<h2 class="q">Question: who rented more than 90 times?</h2>
+<div class="box q"><p class="boxt">Think for 30 seconds: why does PostgreSQL refuse?</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id, <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> <span class="sq-f">COUNT</span>(*) &gt; <span class="sq-n">90</span>
+<span class="sq-k">GROUP BY</span> customer_id;</pre>
+<pre class="code s30" style="white-space:pre-wrap"><span class="sq-e">ERROR:  aggregate functions are not allowed in WHERE</span>
+LINE 3: WHERE COUNT(*) &gt; 90
+              ^</pre></div>
+<div class="box res" data-click="1"><p class="boxt">Answer</p>
+<p><span class="m">WHERE</span> checks <span class="d">one row at a time</span>: FROM, WHERE, and only then GROUP BY. When WHERE runs, no group exists, and one rental has no count. A condition on a group needs <span class="m">HAVING</span>.</p></div>
+<p class="pn">63</p>
+
+</section>

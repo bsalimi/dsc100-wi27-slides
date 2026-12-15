@@ -1,0 +1,33 @@
+<section class="v2 f40" data-slide="l6-mono" id="l6-mono" style="gap:24px">
+<h2 class="res">Answer: "some" is monotone, "every" is not</h2>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:600px;gap:8px"><p class="tl w">(b) A copy of film 20 at store 2</p>
+<pre class="code s30" data-q="1"><span class="sq-k">BEGIN</span>;
+<span class="sq-k">INSERT INTO</span> inventory <span class="sq-k">VALUES</span>
+  (<span class="sq-n">99999</span>, <span class="sq-n">20</span>, <span class="sq-n">2</span>, <span class="sq-f">now</span>());
+<span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> film f
+<span class="sq-k">WHERE</span> <span class="sq-n">1</span> = <span class="sq-k">ALL</span>
+ (<span class="sq-k">SELECT</span> i.store_id
+  <span class="sq-k">FROM</span> inventory i
+  <span class="sq-k">WHERE</span> i.film_id = f.film_id);
+<span class="lv-out" data-out="1"> count
+-------
+   237
+<span class="sq-k">ROLLBACK</span>;</span></pre></div>
+<div class="col" style="width:672px;gap:8px"><p class="tl r">(a) Actor 1 in film 2, a Sci-Fi film</p>
+<pre class="code s30" data-q="2"><span class="sq-k">BEGIN</span>;
+<span class="sq-k">INSERT INTO</span> film_actor <span class="sq-k">VALUES</span>
+  (<span class="sq-n">1</span>, <span class="sq-n">2</span>, <span class="sq-f">now</span>());
+<span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> fa.actor_id)
+<span class="sq-k">FROM</span> film_actor fa
+<span class="sq-k">JOIN</span> film_category fc
+  <span class="sq-k">ON</span> fc.film_id = fa.film_id
+<span class="sq-k">WHERE</span> fc.category_id = <span class="sq-n">14</span>;
+<span class="lv-out" data-out="2"> count
+-------
+   195
+<span class="sq-k">ROLLBACK</span>;</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>(b) drops from 238 to <span class="w">237</span>: film 20 has a copy elsewhere. (a) grows from 194 to <span class="r">195</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Instructor demo, inside <span class="m">BEGIN</span> … <span class="m">ROLLBACK</span>: don't change the shared class database.</p></div></div>
+<p class="pn">140</p>
+
+</section>

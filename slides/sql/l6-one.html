@@ -1,0 +1,14 @@
+<section class="v2 f40" data-quiz='{"type": "poll", "options": ["a", "b", "c"], "id": "sql/l6-one"}' data-slide="l6-one" id="l6-one" style="gap:40px">
+<h2 class="q">Question: what if the subquery returns ten values?</h2>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<p>Film 1, ACADEMY DINOSAUR, has 10 actors. What does this return? (a) 10 names, (b) one name, (c) an error.</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> first_name, last_name <span class="sq-k">FROM</span> actor
+<span class="sq-k">WHERE</span> actor_id =
+  (<span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> film_actor
+   <span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>);</pre></div>
+<div class="box res" data-click="1"><p class="boxt">Answer: (c)</p>
+<pre class="code s30" style="white-space:pre-wrap"><span class="sq-e">ERROR:  more than one row returned by a subquery used as an expression</span></pre>
+<p>= compares with <span class="d">one value</span>, and this subquery returns 10. To ask "is it in the list?", use <span class="m">IN</span>.</p></div>
+<p class="pn">94</p>
+
+</section>

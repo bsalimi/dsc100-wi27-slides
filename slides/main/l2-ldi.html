@@ -1,0 +1,13 @@
+<section class="v2 f40" data-slide="l2-ldi" id="l2-ldi" style="gap:12px">
+<h2>Queries also survive changes to the tables themselves</h2>
+<div class="box know"><p><span class="d">Logical data independence</span>: the tables can change, for example by gaining a column, without breaking the queries and programs that use them.</p></div>
+<p class="tl m">Instructor demo: add a column to film, run an existing query, then undo it all</p>
+<div class="outblk" style="gap:6px"><pre class="code s30" data-q="1"><span class="sq-k">BEGIN</span>;
+<span class="sq-k">ALTER TABLE</span> film <span class="sq-k">ADD COLUMN</span> subtitle text;
+<span class="sq-k">SELECT</span> film_id, title, rating
+<span class="sq-k">FROM</span> film <span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">film_id</th><th>title</th><th>rating</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td><td>PG</td></tr></table><pre class="code s30" data-q="2"><span class="sq-k">ROLLBACK</span>;</pre></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>The query names its columns, so a new column doesn't change its answer.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="m">ROLLBACK</span> undoes everything since BEGIN. Demo only: don't change the shared class database.</p></div></div>
+<p class="pn">61</p>
+
+</section>

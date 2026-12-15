@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l5-nwalk-q" id="l5-nwalk-q" style="gap:34px">
+<h2 class="q">Question: five rentals, two still out. What do the aggregates say?</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rental_id, return_date::date
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_id <span class="sq-k">IN</span> (<span class="sq-n">11033</span>, <span class="sq-n">11496</span>, <span class="sq-n">11951</span>,
+                    <span class="sq-n">12352</span>, <span class="sq-n">14324</span>)
+<span class="sq-k">ORDER BY</span> rental_id;
+<span class="lv-out" data-out="1"> rental_id | return_date
+-----------+-------------
+     11033 | 2022-08-09
+     11496 | <span class="mk-hl">[NULL]</span>
+     11951 | 2022-08-26
+     12352 | <span class="mk-hl">[NULL]</span>
+     14324 | 2022-08-30</span></pre>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<p>On these 5 rows: <span class="m">COUNT(*)</span>, <span class="m">COUNT(return_date)</span> and <span class="m">MAX(return_date)</span>. What are the three answers?</p></div>
+<p class="pn">42</p>
+
+</section>

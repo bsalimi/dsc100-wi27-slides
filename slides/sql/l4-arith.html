@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l4-arith" id="l4-arith" style="gap:34px">
+<h2>Arithmetic with NULL gives NULL</h2>
+<pre class="code s36" data-q="1"><span class="sq-k">SELECT</span> rental_id,
+       return_date::date - rental_date::date <span class="sq-k">AS</span> days_out
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_id <span class="sq-k">IN</span> (<span class="sq-n">54</span>, <span class="sq-n">11496</span>)
+<span class="sq-k">ORDER BY</span> rental_id;
+<span class="lv-out" data-out="1"> rental_id | days_out
+-----------+----------
+        54 |        7
+     11496 |   <span class="mk-hl">[NULL]</span></span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Rental 54 came back: out for <span class="r">7 days</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Rental 11496 is still out: days_out is <span class="w">NULL</span>, not 0.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Any arithmetic with NULL gives NULL: a missing date gives a missing answer.</p></div></div>
+<p class="pn">6</p>
+
+</section>

@@ -1,0 +1,33 @@
+<section class="v2 f40" data-slide="l7-except" id="l7-except" style="gap:32px">
+<h2 class="how">EXCEPT: the rows in the first result but not the second</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:600px;gap:8px"><p class="tl m">EXCEPT</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> film_actor
+<span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>
+<span class="sq-k">EXCEPT</span>
+<span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> film_actor
+<span class="sq-k">WHERE</span> film_id = <span class="sq-n">9</span>
+<span class="sq-k">ORDER BY</span> actor_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> actor_id
+----------
+        1
+       20
+       30</span></pre></div>
+<div class="col" style="width:660px;gap:8px"><p class="tl">Lecture 6: NOT EXISTS</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> a.actor_id
+<span class="sq-k">FROM</span> film_actor a
+<span class="sq-k">WHERE</span> a.film_id = <span class="sq-n">1</span>
+  <span class="sq-k">AND</span> <span class="sq-k">NOT</span> <span class="sq-k">EXISTS</span> (
+    <span class="sq-k">SELECT</span> <span class="sq-n">1</span> <span class="sq-k">FROM</span> film_actor b
+    <span class="sq-k">WHERE</span> b.actor_id = a.actor_id
+      <span class="sq-k">AND</span> b.film_id = <span class="sq-n">9</span>)
+<span class="sq-k">ORDER BY</span> a.actor_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="2"> actor_id
+----------
+        1
+       20
+       30</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Film 1's 10 actors minus the 3 also in film 9: <span class="r">7 actors</span>. NOT EXISTS returns the same 7.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Some systems, such as Oracle, spell EXCEPT as <span class="m">MINUS</span>.</p></div></div>
+<p class="pn">165</p>
+
+</section>

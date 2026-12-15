@@ -1,0 +1,26 @@
+<section class="v2 f40" data-slide="l7-tw1" id="l7-tw1" style="gap:22px">
+<h2 class="res">UNION ALL stacks the two results: 3 + 3 = 6 rows</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:500px;gap:12px"><p class="tl">The two inputs</p>
+<div class="codebox"><pre class="code s30 seg"><span class="sq-k">SELECT</span> name <span class="sq-k">FROM</span> f1_cats;
+  name
+--------</pre><pre class="code s30 seg row-ok"> Games</pre><pre class="code s30 seg row-ok"> New</pre><pre class="code s30 seg row-ok"> Travel</pre></div>
+<div class="codebox"><pre class="code s30 seg"><span class="sq-k">SELECT</span> name <span class="sq-k">FROM</span> f9_cats;
+   name
+----------</pre><pre class="code s30 seg row-ok"> Children</pre><pre class="code s30 seg row-ok"> Horror</pre><pre class="code s30 seg row-ok"> Travel</pre></div></div>
+<div class="col" style="width:760px;gap:8px"><p class="tl r">The query and its output</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> name <span class="sq-k">FROM</span> f1_cats
+<span class="sq-k">UNION ALL</span>
+<span class="sq-k">SELECT</span> name <span class="sq-k">FROM</span> f9_cats;
+<span class="lv-out" data-out="1">   name
+----------
+ Games
+ New
+ Travel
+ Children
+ Horror
+ Travel</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Every input row comes out: here, f1_cats first, then f9_cats below it.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="d">Travel</span> comes out <span class="d">twice</span>: once from each film.</p></div></div>
+<p class="pn">158</p>
+
+</section>

@@ -1,0 +1,23 @@
+<section class="v2 f40" data-slide="c-models" id="c-models" style="gap:18px">
+<h2>The same facts in two data models</h2>
+<div class="row" style="gap:48px;align-items:flex-start">
+<div class="col" style="width:700px;gap:8px">
+<p class="tl">As a graph: nodes and edges</p>
+<svg height="484" viewbox="-75 20 810 560" width="700" xmlns="http://www.w3.org/2000/svg"><line stroke="#9AA1AD" stroke-width="2" x1="330" x2="330" y1="300" y2="60"></line><line stroke="#9AA1AD" stroke-width="2" x1="330" x2="590" y1="300" y2="170"></line><line stroke="#9AA1AD" stroke-width="2" x1="330" x2="590" y1="300" y2="430"></line><line stroke="#9AA1AD" stroke-width="2" x1="330" x2="330" y1="300" y2="540"></line><line stroke="#9AA1AD" stroke-width="2" x1="330" x2="80" y1="300" y2="430"></line><line stroke="#9AA1AD" stroke-width="2" x1="330" x2="80" y1="300" y2="170"></line><rect fill="#FFFFFF" height="56" rx="12" stroke="#9AA1AD" stroke-width="2" width="270" x="195.0" y="32"></rect><text fill="#172033" font-family="Inter, Arial" font-size="24" font-weight="400" text-anchor="middle" x="330" y="69">1 PENELOPE GUINESS</text><rect fill="#FFFFFF" height="56" rx="12" stroke="#9AA1AD" stroke-width="2" width="270" x="455.0" y="142"></rect><text fill="#172033" font-family="Inter, Arial" font-size="24" font-weight="400" text-anchor="middle" x="590" y="179">10 CHRISTIAN GABLE</text><rect fill="#FFFFFF" height="56" rx="12" stroke="#9AA1AD" stroke-width="2" width="270" x="455.0" y="402"></rect><text fill="#172033" font-family="Inter, Arial" font-size="24" font-weight="400" text-anchor="middle" x="590" y="439">20 LUCILLE TRACY</text><rect fill="#FFFFFF" height="56" rx="12" stroke="#9AA1AD" stroke-width="2" width="270" x="195.0" y="512"></rect><text fill="#172033" font-family="Inter, Arial" font-size="24" font-weight="400" text-anchor="middle" x="330" y="549">30 SANDRA PECK</text><rect fill="#FFFFFF" height="56" rx="12" stroke="#9AA1AD" stroke-width="2" width="270" x="-55.0" y="402"></rect><text fill="#172033" font-family="Inter, Arial" font-size="24" font-weight="400" text-anchor="middle" x="80" y="439">40 JOHNNY CAGE</text><rect fill="#FFFFFF" height="56" rx="12" stroke="#9AA1AD" stroke-width="2" width="230" x="-35.0" y="142"></rect><text fill="#172033" font-family="Inter, Arial" font-size="24" font-weight="400" text-anchor="middle" x="80" y="179">+ 5 more actors</text><rect fill="#EFF4FF" height="56" rx="12" stroke="#1D4ED8" stroke-width="2" width="320" x="170.0" y="272"></rect><text fill="#1D4ED8" font-family="Inter, Arial" font-size="24" font-weight="600" text-anchor="middle" x="330" y="309">1 ACADEMY DINOSAUR</text></svg>
+</div>
+<div class="col" style="width:548px;gap:8px">
+<p class="tl">As a relation: rows in a table</p>
+<p class="ql">In plain English: which actors are in film 1?</p>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> actor_id, film_id
+<span class="sq-k">FROM</span> film_actor
+<span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>
+<span class="sq-k">ORDER BY</span> actor_id <span class="sq-k">LIMIT</span> <span class="sq-n">5</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">actor_id</th><th class="n">film_id</th></tr><tr><td class="n">1</td><td class="n">1</td></tr><tr><td class="n">10</td><td class="n">1</td></tr><tr><td class="n">20</td><td class="n">1</td></tr><tr><td class="n">30</td><td class="n">1</td></tr><tr><td class="n">40</td><td class="n">1</td></tr></table></div>
+</div>
+</div>
+<div class="pts">
+<div class="b"><div class="sq"></div><p>The <span class="d">graph model</span>: nodes (things) and edges (links between them). Neo4j; social networks, fraud detection.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>This quarter: the <span class="d">relational model</span>. <span class="d">Vectors</span> (week 8) and <span class="d">JSON</span> (week 10) come back later.</p></div>
+</div>
+<p class="pn">33</p>
+
+</section>

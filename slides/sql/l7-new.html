@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l7-new" id="l7-new" style="gap:30px">
+<h2 class="res">Answer: 16 new customers in October 2022</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id <span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date &gt;= <span class="sq-s">'2022-10-01'</span>
+  <span class="sq-k">AND</span> rental_date &lt;  <span class="sq-s">'2022-11-01'</span>
+<span class="sq-k">EXCEPT</span>
+<span class="sq-k">SELECT</span> customer_id <span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date &lt; <span class="sq-s">'2022-10-01'</span>
+<span class="sq-k">ORDER BY</span> customer_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> customer_id
+-------------
+         603
+         623
+         632</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="r">16 customers</span> rented for the first time in October 2022; here are the first 3 by id.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>October EXCEPT September gives <span class="w">128</span>: it also counts customers who rented before September, skipped it, and came back.</p></div></div>
+<p class="pn">175</p>
+
+</section>

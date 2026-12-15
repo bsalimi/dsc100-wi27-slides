@@ -1,0 +1,29 @@
+<section class="v2 f40" data-slide="l5-mystery2" id="l5-mystery2" style="gap:32px">
+<h2 class="res">Queries 2 and 3: groups without aggregates, aggregates without groups shown</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:520px;gap:8px"><p class="tl">Query 2</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rating
+<span class="sq-k">FROM</span> film <span class="sq-k">GROUP BY</span> rating
+<span class="sq-k">ORDER BY</span> rating;
+<span class="lv-out" data-out="1"> rating
+--------
+ G
+ PG
+ PG-13
+ R
+ NC-17</span></pre></div>
+<div class="col" style="width:520px;gap:8px"><p class="tl">Query 3</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film <span class="sq-k">GROUP BY</span> rating
+<span class="sq-k">ORDER BY</span> rating;
+<span class="lv-out" data-out="2"> count
+-------
+   178
+   194
+   223
+   195
+   210</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>2: GROUP BY with no aggregate just lists the groups: the same as <span class="m">SELECT DISTINCT rating</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>3: five counts, but <span class="w">which is which?</span> Keep the grouping column in SELECT.</p></div></div>
+<p class="pn">62</p>
+
+</section>

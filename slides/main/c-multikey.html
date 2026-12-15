@@ -1,0 +1,23 @@
+<section class="v2 f40" data-slide="c-multikey" id="c-multikey">
+<h2>A key can be two columns together</h2>
+<pre class="code s30">film_actor_pkey  <span class="sq-k">PRIMARY KEY</span> (actor_id, film_id)</pre>
+<div class="row" style="gap:24px">
+<div class="col" style="width:416px;gap:8px">
+<p class="tl">Actor 1's first 4 films</p>
+<div class="outblk"><table class="res s30"><tr><th class="n">actor_id</th><th class="n">film_id</th></tr><tr><td class="n">1</td><td class="n">1</td></tr><tr><td class="n">1</td><td class="n">23</td></tr><tr><td class="n">1</td><td class="n">25</td></tr><tr><td class="n">1</td><td class="n">106</td></tr></table><p class="tfoot">(4 rows)</p></div>
+</div>
+<div class="col" style="width:416px;gap:8px">
+<p class="tl">Film 1's first 5 actors</p>
+<div class="outblk"><table class="res s30"><tr><th class="n">actor_id</th><th class="n">film_id</th></tr><tr><td class="n">1</td><td class="n">1</td></tr><tr><td class="n">10</td><td class="n">1</td></tr><tr><td class="n">20</td><td class="n">1</td></tr><tr><td class="n">30</td><td class="n">1</td></tr><tr><td class="n">40</td><td class="n">1</td></tr></table><p class="tfoot">(5 rows)</p></div>
+</div>
+<div class="col" style="width:416px;gap:8px">
+<p class="tl">All rows vs. distinct pairs</p>
+<div class="outblk"><table class="res s30"><tr><th class="n">rows</th><th class="n">pairs</th></tr><tr><td class="n">5462</td><td class="n">5462</td></tr></table><p class="tfoot">(1 row)</p></div>
+</div>
+</div>
+<div class="box res" data-click="1"><p>An actor is in many films and a film has many actors, but <span class="r">each (actor, film) pair appears once.</span></p>
+<pre class="code s30" style="white-space:pre-wrap"><span class="sq-e">ERROR:  duplicate key value violates unique constraint "film_actor_pkey"</span>
+DETAIL:  Key (actor_id, film_id)=(1, 1) already exists.</pre></div>
+<p class="pn">46</p>
+
+</section>

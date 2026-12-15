@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l4-rf-full-q" id="l4-rf-full-q" style="gap:26px">
+<h2 class="q">Question: what does the FULL JOIN return?</h2>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<p>A <span class="d">FULL OUTER JOIN</span> keeps every row of <span class="d">both</span> tables. On our 2 actors and 2 customers: <span class="d">1, 2, 3 or 4 rows</span>? Which ones are padded?</p></div>
+<div class="row" style="gap:32px;align-items:flex-start"><div class="col" style="width:640px;gap:8px"><p class="tl">actor_s</p>
+<div class="codebox"><pre class="code s30 seg"> id | first_name | last_name
+----+------------+-----------</pre><pre class="code s30 seg row-ok">  7 | GRACE      | MOSTEL</pre><pre class="code s30 seg"> 11 | ZERO       | CAGE</pre></div></div>
+<div class="col" style="width:640px;gap:8px"><p class="tl">customer_s</p>
+<div class="codebox"><pre class="code s30 seg"> id  | first_name | last_name
+-----+------------+-----------
+   2 | PATRICIA   | JOHNSON</pre><pre class="code s30 seg row-ok"> 114 | GRACE      | ELLIS</pre></div></div></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> a.first_name <span class="sq-k">AS</span> actor, a.last_name,
+       c.first_name <span class="sq-k">AS</span> customer, c.last_name <span class="sq-k">AS</span> c_last
+<span class="sq-k">FROM</span> actor_s a
+<span class="sq-k">FULL</span> <span class="sq-k">JOIN</span> customer_s c
+  <span class="sq-k">ON</span> c.first_name = a.first_name;</pre>
+<p class="pn">31</p>
+
+</section>

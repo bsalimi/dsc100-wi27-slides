@@ -1,0 +1,22 @@
+<section class="v2 f40" data-slide="l5-agg" id="l5-agg" style="gap:30px">
+<h2>An aggregate turns a column into one value</h2>
+<div class="box know"><p>An <span class="d">aggregate function</span> computes one value from a column of values: <span class="d">COUNT</span> how many, <span class="d">SUM</span> the total, <span class="d">AVG</span> the mean, <span class="d">MIN</span> the smallest, <span class="d">MAX</span> the largest.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*), <span class="sq-f">SUM</span>(amount), <span class="sq-f">AVG</span>(amount),
+       <span class="sq-f">MIN</span>(amount), <span class="sq-f">MAX</span>(amount)
+<span class="sq-k">FROM</span> payment;
+<span class="lv-out" data-out="1"> count |    sum    |        avg         | min  |  max
+-------+-----------+--------------------+------+-------
+ 51061 | 170962.39 | 3.3481990168621844 | 0.00 | 11.99</span></pre>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:560px;gap:8px"><p class="tl m">WHERE first, then aggregate</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*), <span class="sq-f">SUM</span>(amount)
+<span class="sq-k">FROM</span> payment
+<span class="sq-k">WHERE</span> customer_id = <span class="sq-n">291</span>;
+<span class="lv-out" data-out="2"> count |  sum
+-------+--------
+    63 | 229.37</span></pre></div>
+<div class="pts" style="width:700px"><div class="b"><div class="sq"></div><p>51,061 payments in, <span class="r">one row out</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>AVG is SUM ÷ COUNT(amount), the non-NULL values: about <span class="r">$3.35</span>.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Toni Holt (291) paid <span class="r">$229.37</span> in 63 payments.</p></div></div></div>
+<p class="pn">40</p>
+
+</section>

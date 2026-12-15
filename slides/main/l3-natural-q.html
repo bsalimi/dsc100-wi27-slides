@@ -1,0 +1,10 @@
+<section class="v2 f40" data-quiz='{"type": "poll", "options": ["a", "b", "c"], "id": "main/l3-natural-q"}' data-slide="l3-natural-q" id="l3-natural-q" style="gap:40px">
+<h2 class="q">NATURAL JOIN matches by name: how many rows?</h2>
+<div class="box know"><p><span class="m">NATURAL JOIN</span> joins on <span class="d">every column the two tables share by name</span>, with no ON at all.</p></div>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p><p>The ON version returns 5,462 rows. This one returns: (a) 5,462, (b) 5,462,000, or (c) something else?</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film <span class="sq-k">NATURAL</span> <span class="sq-k">JOIN</span> film_actor;</pre>
+<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint: film_actor's columns are <span class="m">actor_id, film_id, last_update</span>. film's include <span class="m">film_id</span>, title, … and <span class="m">last_update</span>.</p></div></div>
+<p class="pn">120</p>
+
+</section>

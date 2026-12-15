@@ -1,0 +1,13 @@
+<section class="v2 f40" data-slide="c-sql" id="c-sql" style="gap:36px">
+<h2 class="how">SQL is the language we use to ask a database</h2>
+<div class="pts">
+<div class="b"><div class="sq"></div><p><span class="d">SQL</span> (Structured Query Language) came out of IBM research; first published as SEQUEL in 1974.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Answers come back as <span class="d">tables</span>: named columns, one row per item. You write SQL from next lecture.</p></div>
+</div>
+<p class="ql">In plain English: the title and rental rate of film 611.</p>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> title, rental_rate <span class="sq-k">FROM</span> film <span class="sq-k">WHERE</span> film_id = <span class="sq-n">611</span>;</pre><table class="res s30" data-out="1"><tr><th>title</th><th class="n">rental_rate</th></tr><tr><td>MUSKETEERS WAIT</td><td class="n">4.99</td></tr></table></div>
+<p class="ql">In plain English: the name of customer 291.</p>
+<div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> first_name, last_name <span class="sq-k">FROM</span> customer <span class="sq-k">WHERE</span> customer_id = <span class="sq-n">291</span>;</pre><table class="res s30" data-out="2"><tr><th>first_name</th><th>last_name</th></tr><tr><td>TONI</td><td>HOLT</td></tr></table></div>
+<p class="pn">26</p>
+
+</section>

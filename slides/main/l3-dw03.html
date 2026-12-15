@@ -1,0 +1,16 @@
+<section class="v2 f40" data-slide="l3-dw03" id="l3-dw03" style="gap:40px">
+<div class="titlerow"><h2 class="how">&lt; drops self pairs and mirror pairs</h2><p class="step">Pair 3 of 9</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:644px;gap:8px"><p class="tl">a1</p>
+<div class="outblk"><table class="res s32"><tr><th class="n">id</th><th>first_name</th><th>last_name</th></tr><tr class="hl"><td class="n">4</td><td>JENNIFER</td><td>DAVIS</td></tr><tr><td class="n">101</td><td>SUSAN</td><td>DAVIS</td></tr><tr><td class="n">110</td><td>SUSAN</td><td>DAVIS</td></tr></table></div></div>
+<div class="col" style="width:644px;gap:8px"><p class="tl">a2</p>
+<div class="outblk"><table class="res s32"><tr><th class="n">id</th><th>first_name</th><th>last_name</th></tr><tr><td class="n">4</td><td>JENNIFER</td><td>DAVIS</td></tr><tr><td class="n">101</td><td>SUSAN</td><td>DAVIS</td></tr><tr class="hl2"><td class="n">110</td><td>SUSAN</td><td>DAVIS</td></tr></table></div></div></div>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:752px;gap:8px"><pre class="code s30">for each row a1 in actor:
+  for each row a2 in actor:
+    if a1.last_name = a2.last_name
+      and a1.actor_id &lt; a2.actor_id:
+      output (a1.actor_id,
+              a2.actor_id)</pre></div>
+<div class="col" data-click="1" style="width:536px;gap:12px"><p class="chk">Same last name: true. 4 &lt; 110: <span class="r">true</span>. <span class="r">Keep</span> (4, 110).</p><p class="tl r">Output so far</p><div style="min-height:230px"><div class="outblk"><table class="res s32"><tr><th class="n">id1</th><th class="n">id2</th></tr><tr><td class="n">4</td><td class="n">101</td></tr><tr class="ok"><td class="n">4</td><td class="n">110</td></tr></table></div></div></div></div>
+<p class="pn">164</p>
+
+</section>

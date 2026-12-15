@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l5-ai" id="l5-ai" style="gap:28px">
+<h2 class="q">Check the query: rentals of family films</h2>
+<div class="box q"><p class="boxt">The request</p>
+<p>How many rentals were of Children or Family films?</p></div>
+<p class="tl">The kind of query AI tools write, and its output</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> rental r
+  <span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.inventory_id = r.inventory_id
+  <span class="sq-k">JOIN</span> film_category fc <span class="sq-k">ON</span> fc.film_id = i.film_id
+  <span class="sq-k">JOIN</span> category c <span class="sq-k">ON</span> c.category_id = fc.category_id
+<span class="sq-k">WHERE</span> c.name <span class="sq-k">IN</span> (<span class="sq-s">'Children'</span>, <span class="sq-s">'Family'</span>);
+<span class="lv-out" data-out="1"> count
+-------
+ 15392</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>It runs, and 15,392 looks believable. Think for a minute, then tell your neighbor: <span class="w">what's wrong?</span></p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Hint: how many categories can one film have?</p></div></div>
+<p class="pn">83</p>
+
+</section>

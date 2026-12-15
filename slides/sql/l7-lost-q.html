@@ -1,0 +1,17 @@
+<section class="v2 f40" data-quiz='{"type": "sql", "id": "sql/l7-lost-q"}' data-slide="l7-lost-q" id="l7-lost-q" style="gap:26px">
+<h2 class="q">Question: did we lose any July customers in August?</h2>
+<div class="box q"><p class="boxt">Write it with a set operation (2 minutes)</p>
+<p>List the customers who rented in July 2022 but not in August 2022. Which operator, and which query goes first?</p></div>
+<p class="tl">A month is a date range: from the 1st, up to but not including the next 1st</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> customer_id)
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date &gt;= <span class="sq-s">'2022-07-01'</span>
+  <span class="sq-k">AND</span> rental_date &lt;  <span class="sq-s">'2022-08-01'</span>;
+<span class="lv-out" data-out="1"> count
+-------
+   599</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Change the two dates, and the same query counts August's customers.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>A customer id appears in rental once per rental. A set operation keeps each id <span class="d">once</span>.</p></div></div>
+<p class="pn">172</p>
+
+</section>

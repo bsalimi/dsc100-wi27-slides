@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l5-steps3" id="l5-steps3" style="gap:34px">
+<h2 class="how">Step 3: aggregates run once per group, one row per group</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rental_rate, <span class="sq-f">COUNT</span>(*),
+       <span class="sq-f">SUM</span>(length)
+<span class="sq-k">FROM</span> film <span class="sq-k">WHERE</span> film_id &lt;= <span class="sq-n">5</span>
+<span class="sq-k">GROUP BY</span> rental_rate
+<span class="sq-k">ORDER BY</span> rental_rate;
+<span class="lv-out" data-out="1"> rental_rate | count | sum
+-------------+-------+-----
+        0.99 |     1 |  86
+        <span class="mk-hl">2.99</span> |     3 | 297
+        4.99 |     1 |  48</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Films 3, 4 and 5: COUNT = <span class="r">3</span>, SUM = 50 + 117 + 130 = <span class="r">297</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>On all 1,000 films: 341, 323 and 336 films per rate.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> each output row summarizes one group, and only that group.</p>
+<p class="pn">48</p>
+
+</section>

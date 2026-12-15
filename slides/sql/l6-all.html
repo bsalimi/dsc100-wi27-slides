@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l6-all" id="l6-all" style="gap:44px">
+<h2>ALL compares one value with every value a subquery returns</h2>
+<div class="box know"><p><span class="m">x = ALL (subquery)</span> is TRUE when x = v for <span class="d">every</span> value v the subquery returns, and TRUE when it returns none. Any comparison works: &lt;, &gt;, &lt;&gt;, …</p></div>
+<div class="row" style="gap:40px;align-items:flex-start"><div class="col" style="width:640px;gap:8px"><p class="tl m">Every copy at store 1, with ALL</p>
+<pre class="code s32" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> film f
+<span class="sq-k">WHERE</span> <span class="sq-n">1</span> = <span class="sq-k">ALL</span>
+  (<span class="sq-k">SELECT</span> i.store_id
+   <span class="sq-k">FROM</span> inventory i
+   <span class="sq-k">WHERE</span> i.film_id = f.film_id);
+<span class="lv-out" data-out="1"> count
+-------
+   238</span></pre></div>
+<div class="pts" style="width:620px"><div class="b"><div class="sq"></div><p><span class="r">238</span> again, including the 42 films with no copies: with no values, ALL is TRUE.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Its partner <span class="m">ANY</span> means at least one value; read it as SOME.</p></div></div></div>
+<p class="pn">134</p>
+
+</section>

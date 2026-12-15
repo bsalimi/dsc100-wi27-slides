@@ -1,0 +1,16 @@
+<section class="v2 f40" data-slide="l2-order" id="l2-order" style="gap:22px">
+<h2 class="how">Read a query in this order: FROM, WHERE, SELECT</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> title <span class="sq-k">FROM</span> film <span class="sq-k">WHERE</span> rental_rate = <span class="sq-n">4.99</span>;</pre>
+<div class="row" style="gap:28px;align-items:center"><div class="col" style="width:260px;gap:4px"><p class="tl m">1. FROM</p>
+<p class="ts">start with every row</p></div>
+<div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> film;</pre><table class="res s30" data-out="2"><tr><th class="n">count</th></tr><tr><td class="n">1000</td></tr></table></div></div>
+<div class="row" style="gap:28px;align-items:center"><div class="col" style="width:260px;gap:4px"><p class="tl m">2. WHERE</p>
+<p class="ts">keep rows that pass</p></div>
+<div class="outblk"><pre class="code s30" data-q="3"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> film <span class="sq-k">WHERE</span> rental_rate = <span class="sq-n">4.99</span>;</pre><table class="res s30" data-out="3"><tr><th class="n">count</th></tr><tr><td class="n">336</td></tr></table></div></div>
+<div class="row" style="gap:28px;align-items:center"><div class="col" style="width:260px;gap:4px"><p class="tl m">3. SELECT</p>
+<p class="ts">keep only the title column</p></div>
+<div class="outblk"><pre class="code s30" data-q="4"><span class="sq-k">SELECT</span> title <span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> rental_rate = <span class="sq-n">4.99</span> <span class="sq-k">ORDER BY</span> film_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="4"><tr><th>title</th></tr><tr><td>ACE GOLDFINGER</td></tr><tr><td>AIRPLANE SIERRA</td></tr><tr><td>AIRPORT POLLOCK</td></tr></table></div></div>
+<p class="pn">64</p>
+
+</section>

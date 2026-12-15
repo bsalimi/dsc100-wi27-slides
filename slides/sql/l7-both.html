@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l7-both" id="l7-both" style="gap:20px">
+<h2 class="how">INTERSECT is "and": Lecture 3's Comedy and Horror question</h2>
+<p class="ql">In plain English: how many actors appeared in a Comedy film and in a Horror film?</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> (
+<span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> actor_cat
+  <span class="sq-k">WHERE</span> category_id = <span class="sq-n">5</span>
+<span class="sq-k">INTERSECT</span>
+<span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> actor_cat
+  <span class="sq-k">WHERE</span> category_id = <span class="sq-n">11</span>) <span class="sq-k">AS</span> t;
+<span class="lv-out" data-out="1"> count
+-------
+   194</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="r">194</span>: the same as Lecture 3's join with <span class="d">two copies</span> of film_actor.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>One copy gave <span class="w">78</span>: films that are both. Here each half asks its own question.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> "in both", across two films: INTERSECT is the simpler query.</p>
+<p class="pn">169</p>
+
+</section>

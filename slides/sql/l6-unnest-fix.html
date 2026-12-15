@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l6-unnest-fix" id="l6-unnest-fix" style="gap:30px">
+<h2 class="how">The flat version that matches: LEFT JOIN, and count the key</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, <span class="sq-f">COUNT</span>(i.inventory_id) <span class="sq-k">AS</span> copies
+<span class="sq-k">FROM</span> film f <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">WHERE</span> f.film_id &gt;= <span class="sq-n">12</span>
+<span class="sq-k">GROUP BY</span> f.film_id <span class="sq-k">ORDER BY</span> f.film_id <span class="sq-k">LIMIT</span> <span class="sq-n">4</span>;
+<span class="lv-out" data-out="1"> film_id | copies
+---------+--------
+      12 |      7
+      13 |      4
+      <span class="mk-hl">14 |      0</span>
+      15 |      6</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">LEFT JOIN</span> keeps film 14 with NULLs; <span class="m">COUNT(i.inventory_id)</span> skips them: <span class="r">0</span>. COUNT(*) would say <span class="w">1</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Without WHERE and LIMIT: <span class="r">1,000 rows</span>, the same as A.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> before you unnest, ask what happens to rows with no match.</p>
+<p class="pn">110</p>
+
+</section>

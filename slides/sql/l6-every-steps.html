@@ -1,0 +1,25 @@
+<section class="v2 f40" data-slide="l6-every-steps" id="l6-every-steps" style="gap:30px">
+<h2 class="how">"Every" in two steps: find the counterexamples, keep the rest</h2>
+<p class="ql">In plain English: which films have every copy at store 1?</p>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:600px;gap:8px"><p class="tl w">Step 1: films with a copy elsewhere</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> film_id)
+<span class="sq-k">FROM</span> inventory
+<span class="sq-k">WHERE</span> store_id &lt;&gt; <span class="sq-n">1</span>;
+<span class="lv-out" data-out="1"> count
+-------
+   762</span></pre></div>
+<div class="col" style="width:660px;gap:8px"><p class="tl m">Step 2: all the other films</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> film_id <span class="sq-k">NOT</span> <span class="sq-k">IN</span>
+ (<span class="sq-k">SELECT</span> film_id
+  <span class="sq-k">FROM</span> inventory
+  <span class="sq-k">WHERE</span> store_id &lt;&gt; <span class="sq-n">1</span>);
+<span class="lv-out" data-out="2"> count
+-------
+   238</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Step 1: the <span class="d">counterexamples</span>, films with a copy <span class="w">not</span> at store 1: <span class="w">762</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Step 2 keeps the rest: 1,000 − 762 = <span class="r">238</span> films.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>NOT IN is safe here: film_id is <span class="d">never NULL</span>. Remember that condition.</p></div></div>
+<p class="pn">126</p>
+
+</section>

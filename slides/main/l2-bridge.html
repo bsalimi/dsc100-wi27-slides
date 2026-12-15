@@ -1,0 +1,11 @@
+<section class="v2 f40" data-slide="l2-bridge" id="l2-bridge" style="gap:40px">
+<h2 class="q">Titles are two tables away: we need a join</h2>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rental_id, inventory_id <span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> customer_id = <span class="sq-n">291</span>
+<span class="sq-k">ORDER BY</span> rental_date <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">rental_id</th><th class="n">inventory_id</th></tr><tr><td class="n">54</td><td class="n"><span class="mk-hl">2787</span></td></tr><tr><td class="n">747</td><td class="n">1993</td></tr><tr><td class="n">1012</td><td class="n">688</td></tr></table></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>rental gives <span class="d">copy numbers</span>, not titles. Titles live in film, two tables away.</p></div>
+<div class="b"><div class="sq"></div><p>By hand: copy 2787 is film 611, MUSKETEERS WAIT. Now repeat that for 64 rentals.</p></div>
+<div class="b"><div class="sq"></div><p>One query can follow the foreign keys for us: a <span class="m">join</span>. That's next lecture.</p></div></div>
+<p class="pn">91</p>
+
+</section>

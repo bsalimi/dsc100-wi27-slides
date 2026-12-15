@@ -1,0 +1,20 @@
+<section class="v2 f40" data-slide="l5-big" id="l5-big" style="gap:30px">
+<h2 class="res">Answer: 7 customers. The test is on a sum, so HAVING</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id, <span class="sq-f">SUM</span>(amount) <span class="sq-k">AS</span> total
+<span class="sq-k">FROM</span> payment
+<span class="sq-k">GROUP BY</span> customer_id
+<span class="sq-k">HAVING</span> <span class="sq-f">SUM</span>(amount) &gt; <span class="sq-n">320</span>
+<span class="sq-k">ORDER BY</span> total <span class="sq-k">DESC</span>;
+<span class="lv-out" data-out="1"> customer_id | total
+-------------+--------
+         526 | 358.12
+         468 | 344.06
+         380 | 324.04
+         368 | 323.17
+         295 | 322.12
+          22 | 320.17
+         553 | 320.11</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">WHERE amount &gt; 320</span> tests single payments, all at most $11.99: <span class="w">no rows</span>.</p></div></div>
+<p class="pn">80</p>
+
+</section>

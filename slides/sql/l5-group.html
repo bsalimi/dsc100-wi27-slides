@@ -1,0 +1,21 @@
+<section class="v2 f40" data-slide="l5-group" id="l5-group" style="gap:40px">
+<h2>GROUP BY: one answer per group</h2>
+<div class="box know"><p><span class="m">GROUP BY</span> splits the rows into <span class="d">groups</span>, one for each value of the grouping columns. Each aggregate then runs <span class="d">once per group</span>, and each group gives one output row.</p></div>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:640px;gap:8px"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rating, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> films
+<span class="sq-k">FROM</span> film
+<span class="sq-k">GROUP BY</span> rating
+<span class="sq-k">ORDER BY</span> rating;
+<span class="lv-out" data-out="1"> rating | films
+--------+-------
+ G      |   178
+ PG     |   194
+ PG-13  |   223
+ R      |   195
+ NC-17  |   210</span></pre></div>
+<div class="pts" style="width:620px"><div class="b"><div class="sq"></div><p>5 ratings: 5 groups, so <span class="r">5 rows</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>The counts add up to 1,000: each film is in exactly one group.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p><span class="m">AS films</span> names the count column.</p></div></div></div>
+<p class="take" data-click="3"><span class="r">Takeaway:</span> without GROUP BY, one row for the table; with it, one row per group.</p>
+<p class="pn">45</p>
+
+</section>

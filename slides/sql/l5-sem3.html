@@ -1,0 +1,20 @@
+<section class="v2 f40" data-slide="l5-sem3" id="l5-sem3" style="gap:30px">
+<h2 class="how">Step 4, HAVING COUNT(*) &gt;= 10: 49 groups pass</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> rentals
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date &gt;= <span class="sq-s">'2026-01-01'</span>
+<span class="sq-k">GROUP BY</span> customer_id
+<span class="sq-k">HAVING</span> <span class="sq-f">COUNT</span>(*) &gt;= <span class="sq-n">10</span>
+<span class="sq-k">ORDER BY</span> customer_id;
+<span class="lv-out" data-out="1"> customer_id | rentals
+-------------+---------
+          22 |      11
+          23 |      10
+          31 |      10
+     …   |    …
+(49 rows)</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>HAVING checks each <span class="d">group</span>: 994 groups in, <span class="r">49</span> out (the footer counts them; middle rows cut).</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Customers 1, 2 and 3 are <span class="w">gone</span>: fewer than 10 rentals in 2026. The first left are 22, 23 and 31.</p></div></div>
+<p class="pn">68</p>
+
+</section>

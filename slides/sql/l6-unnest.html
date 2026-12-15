@@ -1,0 +1,20 @@
+<section class="v2 f40" data-slide="l6-unnest" id="l6-unnest" style="gap:30px">
+<h2 class="res">Answer: different. The join drops films with no copies</h2>
+<p class="tl">B, on films 12 and up</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> copies
+<span class="sq-k">FROM</span> film f <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">WHERE</span> f.film_id &gt;= <span class="sq-n">12</span>
+<span class="sq-k">GROUP BY</span> f.film_id
+<span class="sq-k">ORDER BY</span> f.film_id <span class="sq-k">LIMIT</span> <span class="sq-n">4</span>;
+<span class="lv-out" data-out="1"> film_id | copies
+---------+--------
+      12 |      7
+      13 |      4
+      15 |      6
+      16 |      4</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Film 14, ALICE FANTASIA, is <span class="w">missing</span>: no copies, so no pair in the join, so no group.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>In all, A gives <span class="d">1,000 rows</span> and B <span class="w">958</span>: the 42 films with no copies are gone. A said 0; B never sees them.</p></div></div>
+<p class="pn">109</p>
+
+</section>

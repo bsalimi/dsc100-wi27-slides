@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="c-iskey" id="c-iskey" style="gap:28px">
+<h2 class="q">Is a column with unique values a key?</h2>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<p class="ql">In plain English: how many films, titles and ratings?</p>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> films,
+       <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> title) <span class="sq-k">AS</span> titles,
+       <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> rating) <span class="sq-k">AS</span> ratings
+<span class="sq-k">FROM</span> film;</pre><table class="res s30" data-out="1"><tr><th class="n">films</th><th class="n">titles</th><th class="n">ratings</th></tr><tr><td class="n">1000</td><td class="n">1000</td><td class="n">5</td></tr></table></div>
+</div>
+<div class="box res" data-click="1"><p class="boxt">Answer</p>
+<div class="pts">
+<div class="b"><div class="sq"></div><p><span class="d">rating:</span> <span class="w">not a key.</span> 1,000 films share only 5 ratings.</p></div>
+<div class="b"><div class="sq"></div><p><span class="d">title:</span> <span class="w">not a key</span>, even though all 1,000 titles differ today. The store can add a second film with an existing title, so title is not unique for every possible row.</p></div>
+</div>
+</div>
+<p class="pn">45</p>
+
+</section>

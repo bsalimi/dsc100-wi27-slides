@@ -1,0 +1,11 @@
+<section class="v2 f40" data-slide="l2-proj" id="l2-proj" style="gap:40px">
+<h2>Projection keeps some columns and every row</h2>
+<div class="box know"><p><span class="d">Projection</span> keeps only some of a table's columns. In SQL, it is the list after <span class="m">SELECT</span>.</p></div>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> title, rating <span class="sq-k">FROM</span> film
+<span class="sq-k">ORDER BY</span> film_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="1"><tr><th>title</th><th>rating</th></tr><tr><td>ACADEMY DINOSAUR</td><td>PG</td></tr><tr><td>ACE GOLDFINGER</td><td>G</td></tr><tr><td>ADAPTATION HOLES</td><td>NC-17</td></tr></table></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Every film is still there; only <span class="d">title</span> and <span class="d">rating</span> come back.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="m">SELECT *</span> keeps every column.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Projection changes the columns, never the number of rows, unless you add DISTINCT.</p></div></div>
+<p class="pn">65</p>
+
+</section>

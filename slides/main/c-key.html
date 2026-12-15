@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="c-key" id="c-key" style="gap:40px">
+<h2>A key identifies each row</h2>
+<div class="box know"><p>A <span class="d">primary key</span> is a column, or group of columns, that identifies each row: its values are <span class="d">unique</span> and <span class="d">never empty</span>.</p></div>
+<div class="row" style="gap:36px;align-items:flex-start">
+<div class="col" style="width:720px;gap:12px">
+<div class="outblk"><table class="res s30"><tr><th class="n">film_id</th><th>title</th><th>rating</th></tr><tr><td class="n"><span class="mk-hl">1</span></td><td>ACADEMY DINOSAUR</td><td>PG</td></tr><tr><td class="n"><span class="mk-hl">2</span></td><td>ACE GOLDFINGER</td><td>G</td></tr><tr><td class="n"><span class="mk-hl">3</span></td><td>ADAPTATION HOLES</td><td>NC-17</td></tr></table><p class="tfoot">(3 rows)</p></div>
+<pre class="code s30">film_pkey  <span class="sq-k">PRIMARY KEY</span> (film_id)</pre>
+</div>
+<div class="pts" style="width:540px">
+<div class="b"><div class="sq"></div><p><span class="d">film_id</span> is the primary key of film.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>A key must stay unique for <span class="d">every row the table could ever hold</span>.</p></div>
+</div>
+</div>
+<p class="ql">We try to add a second film with film_id 1. <span class="e">PostgreSQL rejects it:</span></p>
+<pre class="code s30" style="white-space:pre-wrap"><span class="sq-e">ERROR:  duplicate key value violates unique constraint "film_pkey"</span>
+DETAIL:  Key (film_id)=(1) already exists.</pre>
+<p class="pn">44</p>
+
+</section>

@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l6-rows" id="l6-rows" style="gap:34px">
+<h2 class="how">The same four films, with each subquery's value as a column</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, f.rating, f.length,
+  (<span class="sq-k">SELECT</span> <span class="sq-f">ROUND</span>(<span class="sq-f">AVG</span>(f2.length), <span class="sq-n">1</span>)
+   <span class="sq-k">FROM</span> film f2
+   <span class="sq-k">WHERE</span> f2.rating = f.rating) <span class="sq-k">AS</span> rating_avg
+<span class="sq-k">FROM</span> film f
+<span class="sq-k">ORDER BY</span> f.film_id <span class="sq-k">LIMIT</span> <span class="sq-n">4</span>;
+<span class="lv-out" data-out="1"> film_id | rating | length | rating_avg
+---------+--------+--------+------------
+       1 | PG     |     86 |      112.0
+       2 | G      |     48 |      111.1
+       3 | NC-17  |     50 |      113.2
+       4 | G      |    117 |      111.1</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>A subquery can also sit in <span class="m">SELECT</span>: one value per output row, here a column named rating_avg.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>The walk is the <span class="d">meaning</span>; PostgreSQL may compute it differently, and faster.</p></div></div>
+<p class="pn">105</p>
+
+</section>

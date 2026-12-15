@@ -1,0 +1,16 @@
+<section class="v2 f40" data-slide="l3-late" id="l3-late" style="gap:16px">
+<h2 class="res">Join along the path, then compare across tables</h2>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> r.rental_id, f.title, f.rental_duration <span class="sq-k">AS</span> days,
+       r.rental_date::date <span class="sq-k">AS</span> rented,
+       r.return_date::date <span class="sq-k">AS</span> returned
+<span class="sq-k">FROM</span> rental r
+<span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.inventory_id = r.inventory_id
+<span class="sq-k">JOIN</span> film f <span class="sq-k">ON</span> f.film_id = i.film_id
+<span class="sq-k">WHERE</span> r.customer_id = <span class="sq-n">291</span>
+  <span class="sq-k">AND</span> r.return_date &gt; r.rental_date
+      + f.rental_duration * <span class="sq-k">INTERVAL</span> <span class="sq-s">'1 day'</span>
+<span class="sq-k">ORDER BY</span> r.rental_date <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">rental_id</th><th>title</th><th class="n">days</th><th>rented</th><th>returned</th></tr><tr><td class="n">747</td><td>HORROR REIGN</td><td class="n">3</td><td>2022-05-29</td><td>2022-06-05</td></tr><tr><td class="n">3042</td><td>PIRATES ROXANNE</td><td class="n">4</td><td>2022-06-20</td><td>2022-06-26</td></tr><tr><td class="n">3512</td><td>BLINDNESS GUN</td><td class="n">6</td><td>2022-07-05</td><td>2022-07-12</td></tr></table></div>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">INTERVAL '1 day'</span> is a length of time; times rental_duration, it is the <span class="d">days allowed</span>.</p></div></div>
+<p class="pn">128</p>
+
+</section>

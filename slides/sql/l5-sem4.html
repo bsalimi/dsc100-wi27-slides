@@ -1,0 +1,20 @@
+<section class="v2 f40" data-slide="l5-sem4" id="l5-sem4" style="gap:30px">
+<h2 class="res">Steps 5 to 7: SELECT, then ORDER BY, then LIMIT</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> rentals
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date &gt;= <span class="sq-s">'2026-01-01'</span>
+<span class="sq-k">GROUP BY</span> customer_id
+<span class="sq-k">HAVING</span> <span class="sq-f">COUNT</span>(*) &gt;= <span class="sq-n">10</span>
+<span class="sq-k">ORDER BY</span> rentals <span class="sq-k">DESC</span>, customer_id
+<span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> customer_id | rentals
+-------------+---------
+         288 |      14
+         351 |      13
+         380 |      13</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>5. <span class="m">SELECT</span>: one row per surviving group, with its count named rentals.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>6. <span class="m">ORDER BY</span> rentals, largest first; 7. <span class="m">LIMIT 3</span> keeps the top three.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Rows: 51,805 → 5,293 → 994 groups → 49 → <span class="r">3</span>.</p></div></div>
+<p class="pn">69</p>
+
+</section>

@@ -1,0 +1,21 @@
+<section class="v2 f40" data-quiz='{"type": "sql", "id": "sql/l6-ex1"}' data-slide="l6-ex1" id="l6-ex1" style="gap:32px">
+<h2 class="q">Your turn: who rented MUSKETEERS WAIT?</h2>
+<div class="box q"><p class="boxt">Write it in the class environment (5 minutes, ungraded)</p>
+<p>Use IN: the names of the customers who rented MUSKETEERS WAIT (film 611). How many rows? With a join?</p></div>
+<div class="col" data-click="1" style="gap:16px">
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> first_name, last_name <span class="sq-k">FROM</span> customer
+<span class="sq-k">WHERE</span> customer_id <span class="sq-k">IN</span>
+  (<span class="sq-k">SELECT</span> r.customer_id <span class="sq-k">FROM</span> rental r
+     <span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.inventory_id = r.inventory_id
+   <span class="sq-k">WHERE</span> i.film_id = <span class="sq-n">611</span>)
+<span class="sq-k">ORDER BY</span> last_name, first_name <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> first_name | last_name
+------------+-----------
+ MICHELLE   | ADAMS
+ OSCAR      | AQUINO
+ MARTIN     | BALES</span></pre>
+<div class="box res"><p>IN: 62 customers. A join: 65 rows, since 3 rented it twice.</p></div>
+</div>
+<p class="pn">97</p>
+
+</section>

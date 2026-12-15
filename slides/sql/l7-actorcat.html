@@ -1,0 +1,25 @@
+<section class="v2 f40" data-slide="l7-actorcat" id="l7-actorcat" style="gap:34px">
+<h2 class="how">A helper table: the categories each actor has played in</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:660px;gap:8px"><p class="tl m">Built once, from Lecture 3's join</p>
+<pre class="code s30" data-q="1"><span class="sq-k">CREATE TEMP TABLE</span> actor_cat <span class="sq-k">AS</span>
+<span class="sq-k">SELECT</span> <span class="sq-k">DISTINCT</span> fa.actor_id,
+       fc.category_id
+<span class="sq-k">FROM</span> film_actor fa
+  <span class="sq-k">JOIN</span> film_category fc
+    <span class="sq-k">ON</span> fc.film_id = fa.film_id;</pre></div>
+<div class="col" style="width:600px;gap:8px"><p class="tl m">Actor 1's first 4 rows</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> actor_id, category_id
+<span class="sq-k">FROM</span> actor_cat
+<span class="sq-k">WHERE</span> actor_id = <span class="sq-n">1</span>
+<span class="sq-k">ORDER BY</span> category_id <span class="sq-k">LIMIT</span> <span class="sq-n">4</span>;
+<span class="lv-out" data-out="2"> actor_id | category_id
+----------+-------------
+        1 |           1
+        1 |           2
+        1 |           3
+        1 |           4</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>One row per <span class="d">(actor, category)</span> pair: 3,149 rows. DISTINCT keeps each pair once, however many films.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="m">TEMP</span>: it lasts for your session only and changes nothing in the class database. The demo file creates it at the top.</p></div></div>
+<p class="pn">167</p>
+
+</section>

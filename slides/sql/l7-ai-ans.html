@@ -1,0 +1,27 @@
+<section class="v2 f40" data-slide="l7-ai-ans" id="l7-ai-ans" style="gap:20px">
+<h2 class="res">The fix: UNION ALL, because every person counts</h2>
+<div class="box res"><p>UNION removed repeated rows, even inside one table. Two people with the same name are <span class="w">one repeated row</span>: the smallest case is one actor and one customer, both JENNIFER DAVIS.</p></div>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:620px;gap:8px"><p class="tl r">UNION ALL keeps everyone</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> (
+  <span class="sq-k">SELECT</span> first_name, last_name
+  <span class="sq-k">FROM</span> actor
+  <span class="sq-k">UNION ALL</span>
+  <span class="sq-k">SELECT</span> first_name, last_name
+  <span class="sq-k">FROM</span> customer) <span class="sq-k">AS</span> people;
+<span class="lv-out" data-out="1"> count
+-------
+  1199</span></pre></div>
+<div class="col" style="width:640px;gap:8px"><p class="tl">INTERSECT finds a shared name</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> first_name, last_name
+<span class="sq-k">FROM</span> actor
+<span class="sq-k">INTERSECT</span>
+<span class="sq-k">SELECT</span> first_name, last_name
+<span class="sq-k">FROM</span> customer;
+<span class="lv-out" data-out="2"> first_name | last_name
+------------+-----------
+ JENNIFER   | DAVIS</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>The 20: one extra SUSAN DAVIS, 18 extra copies of 16 shared customer names, and JENNIFER DAVIS in both tables.</p></div></div>
+<p class="take" data-click="1"><span class="r">Takeaway:</span> UNION ALL when every row counts; UNION for each value once.</p>
+<p class="pn">185</p>
+
+</section>

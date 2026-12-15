@@ -1,0 +1,16 @@
+<section class="v2 f40" data-slide="l4-count" id="l4-count" style="gap:32px">
+<h2 class="q">Question: how many rows does this LEFT JOIN return?</h2>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> * <span class="sq-k">FROM</span> film f
+  <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.film_id = f.film_id;</pre>
+<p>With JOIN it returns 4,581 rows, one per copy. 42 films have no copies. How many rows now?</p></div>
+<div class="box res" data-click="1"><p class="boxt">Answer</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> film f
+  <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.film_id = f.film_id;
+<span class="lv-out" data-out="2"> count
+-------
+  4623</span></pre>
+<p>4,581 matched pairs, plus <span class="r">one row for each of the 42 films</span> with no copy: 4,623.</p></div>
+<p class="pn">21</p>
+
+</section>

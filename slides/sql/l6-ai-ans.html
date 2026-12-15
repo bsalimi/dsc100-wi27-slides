@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l6-ai-ans" id="l6-ai-ans" style="gap:34px">
+<h2 class="res">The fix: NOT EXISTS, or keep NULL out of the list</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-k">DISTINCT</span> r.rental_date::date <span class="sq-k">AS</span> day
+<span class="sq-k">FROM</span> rental r
+<span class="sq-k">WHERE</span> <span class="sq-k">NOT</span> <span class="sq-k">EXISTS</span>
+  (<span class="sq-k">SELECT</span> <span class="sq-n">1</span> <span class="sq-k">FROM</span> rental r2
+   <span class="sq-k">WHERE</span> r2.return_date::date = r.rental_date::date)
+<span class="sq-k">ORDER BY</span> day <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1">    day
+------------
+ 2022-02-14
+ 2022-05-24
+ 2022-06-14</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="r">6 days</span> in all. The first, 2022-02-14, is the first day in the data: nothing was out yet.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Or keep NOT IN and add <span class="m">WHERE return_date IS NOT NULL</span> inside: the same 6 days.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> one NULL in a NOT IN list empties the result; use NOT EXISTS.</p>
+<p class="pn">150</p>
+
+</section>

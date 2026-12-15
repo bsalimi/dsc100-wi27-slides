@@ -1,0 +1,21 @@
+<section class="v2 f40" data-slide="l5-where" id="l5-where" style="gap:40px">
+<h2>Where we are, and where we're going today</h2>
+<div class="pts"><div class="b"><div class="sq"></div><p>Last lecture: <span class="d">NULL</span>, <span class="m">IS NULL</span>, and outer joins that keep rows with no match.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Today: <span class="m">COUNT, SUM, AVG, MIN, MAX</span>, one answer per group with <span class="m">GROUP BY</span>, and <span class="m">HAVING</span>.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>By the end: "how many" and "how much", per customer or store.</p></div></div>
+<div class="box q"><p class="boxt">Opening question</p>
+<p>Pagila has <span class="d">1,000 films</span>. A query that counts the films with a category says <span class="w">2,367</span>. How?</p>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:440px;gap:8px"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film;
+<span class="lv-out" data-out="1"> count
+-------
+  1000</span></pre></div>
+<div class="col" style="width:768px;gap:8px"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film f <span class="sq-k">JOIN</span> film_category fc
+  <span class="sq-k">ON</span> fc.film_id = f.film_id;
+<span class="lv-out" data-out="2"> count
+-------
+  2367</span></pre></div></div></div>
+<p class="pn">39</p>
+
+</section>

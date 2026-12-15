@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l6-ai" id="l6-ai" style="gap:32px">
+<h2 class="q">Check the query: days with no returns</h2>
+<div class="box q"><p class="boxt">The request</p>
+<p>List the days when copies went out but none came back.</p></div>
+<p class="tl">The kind of query AI tools write, and its output</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-k">DISTINCT</span> rental_date::date <span class="sq-k">AS</span> day
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date::date <span class="sq-k">NOT</span> <span class="sq-k">IN</span>
+  (<span class="sq-k">SELECT</span> return_date::date <span class="sq-k">FROM</span> rental);
+<span class="lv-out" data-out="1"> day
+-----
+(0 rows)</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>It runs, with no error, and finds no such day.</p></div>
+<div class="b"><div class="sq"></div><p>Think for a minute, then tell your neighbor: <span class="w">what's wrong?</span></p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: what is return_date for a copy that is still out?</p></div></div>
+<p class="pn">148</p>
+
+</section>

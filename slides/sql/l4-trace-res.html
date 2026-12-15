@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l4-trace-res" id="l4-trace-res" style="gap:20px">
+<h2 class="res">Result: the LEFT JOIN on the sample, 3 rows</h2>
+<p class="tl r">The real LEFT JOIN on the same rows</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, i.inventory_id
+<span class="sq-k">FROM</span> film f <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">WHERE</span> f.film_id <span class="sq-k">IN</span> (<span class="sq-n">32</span>, <span class="sq-n">33</span>)
+<span class="sq-k">ORDER BY</span> f.film_id, i.inventory_id;
+<span class="lv-out" data-out="1"> film_id | inventory_id
+---------+--------------
+      32 |          154
+      32 |          155
+      33 |       <span class="mk-hl">[NULL]</span></span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Same 3 rows as our walk: films 32 and 33 have no other copies.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Copy 153 matched no film here, and it's on the <span class="w">right</span>: a LEFT JOIN drops it.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>LEFT JOIN = the inner join's rows + each unmatched <span class="d">left</span> row once, padded.</p></div></div>
+<p class="pn">20</p>
+
+</section>

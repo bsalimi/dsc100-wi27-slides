@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l6-with" id="l6-with" style="gap:34px">
+<h2>WITH names a subquery before the query that uses it</h2>
+<div class="box know"><p><span class="m">WITH name AS (subquery)</span> defines a <span class="d">common table expression</span> (CTE): a named result that the query after it reads like a table.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">WITH</span> per_customer <span class="sq-k">AS</span>
+ (<span class="sq-k">SELECT</span> customer_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> n
+  <span class="sq-k">FROM</span> rental
+  <span class="sq-k">GROUP BY</span> customer_id)
+<span class="sq-k">SELECT</span> <span class="sq-f">AVG</span>(n) <span class="sq-k">FROM</span> per_customer;
+<span class="lv-out" data-out="1">         avg
+---------------------
+ 51.9608826479438315</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>The same derived table as the last slide, now with a name, and <span class="r">the same answer</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>It reads top to bottom: first the counts, then the average.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>The query after WITH can use the name <span class="d">more than once</span>.</p></div></div>
+<p class="pn">143</p>
+
+</section>

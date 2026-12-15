@@ -1,0 +1,25 @@
+<section class="v2 f40" data-slide="l5-wh" id="l5-wh" style="gap:32px">
+<h2 class="q">Question: WHERE or HAVING?</h2>
+<div class="box q"><p class="boxt">Think for a minute, then vote on each condition</p>
+<p>Which customers have <span class="d">more than two rentals still out</span>? Condition A: the rental is still out. Condition B: the customer has more than two such rentals.</p></div>
+<div class="col" data-click="1" style="gap:16px">
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:560px;gap:8px"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id,
+       <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> still_out
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> return_date <span class="sq-k">IS</span> <span class="sq-k">NULL</span>
+<span class="sq-k">GROUP BY</span> customer_id
+<span class="sq-k">HAVING</span> <span class="sq-f">COUNT</span>(*) &gt; <span class="sq-n">2</span>;
+<span class="lv-out" data-out="1"> customer_id | still_out
+-------------+-----------
+          75 |         3
+         175 |         3
+         284 |         3
+         448 |         3</span></pre></div>
+<div class="box res" style="width:700px"><p class="boxt">Answer</p><div class="pts"><div class="b"><div class="sq"></div><p>A: <span class="m">WHERE</span>, one rental at a time.</p></div>
+<div class="b"><div class="sq"></div><p>B: <span class="m">HAVING</span>, it needs a group's count.</p></div>
+<div class="b"><div class="sq"></div><p>201 customers have a rental out; <span class="r">4</span> have more than two.</p></div>
+<div class="b"><div class="sq"></div><p>A in HAVING: <span class="e">rejected</span>, return_date is not grouped.</p></div></div></div></div>
+</div>
+<p class="pn">70</p>
+
+</section>

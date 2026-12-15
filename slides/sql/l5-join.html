@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l5-join" id="l5-join" style="gap:34px">
+<h2 class="how">Group after a join: revenue per store</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> i.store_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> payments,
+       <span class="sq-f">SUM</span>(p.amount) <span class="sq-k">AS</span> revenue
+<span class="sq-k">FROM</span> payment p
+  <span class="sq-k">JOIN</span> rental r <span class="sq-k">ON</span> r.rental_id = p.rental_id
+  <span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.inventory_id = r.inventory_id
+<span class="sq-k">GROUP BY</span> i.store_id
+<span class="sq-k">ORDER BY</span> i.store_id;
+<span class="lv-out" data-out="1"> store_id | payments | revenue
+----------+----------+----------
+        1 |    25398 | 85765.04
+        2 |    25663 | 85197.35</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">Join first</span>: each payment gets the store that holds the rented copy. <span class="m">Then group</span> by store.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Check: 25,398 + 25,663 = <span class="r">51,061</span>, every payment counted once.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Why once? Each payment has <span class="d">one rental</span>, each rental <span class="d">one copy</span>.</p></div></div>
+<p class="pn">71</p>
+
+</section>

@@ -1,0 +1,29 @@
+<section class="v2 f40" data-slide="l4-lwend33" id="l4-lwend33" style="gap:30px">
+<h2 class="how">End of film 33: no match, so pad it with NULL</h2>
+<div class="row" style="gap:32px;align-items:flex-start"><div class="col" style="width:680px;gap:8px"><p class="tl">film</p>
+<div class="codebox"><pre class="code s30 seg"> film_id |        title
+---------+----------------------
+      32 | APOCALYPSE FLAMINGOS</pre><pre class="code s30 seg row-hl">      33 | APOLLO TEEN</pre></div></div>
+<div class="col" style="width:600px;gap:8px"><p class="tl">inventory</p>
+<pre class="code s30"> inventory_id | film_id
+--------------+---------
+          153 |      31
+          154 |      32
+          155 |      32</pre></div></div>
+<div class="row" style="gap:32px;align-items:flex-start"><div class="col" style="width:704px;gap:12px"><p class="tl m">The query, and its loops</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, i.inventory_id
+<span class="sq-k">FROM</span> film f <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id;</pre>
+<pre class="code s30">for each row f in film:
+  matched = false
+  for each row i in inventory:
+    if i.film_id = f.film_id:
+      output (f, i); matched = true
+  if not matched: output (f, NULLs)</pre></div>
+<div class="col" data-click="1" style="width:576px;gap:10px"><p class="chk">matched = <span class="w">false</span>. <span class="r">Output (33, [NULL])</span>: film 33, padded.</p><p class="tl r">Output so far</p><div style="min-height:230px"><div class="codebox"><pre class="code s30 seg"> film_id | inventory_id
+---------+--------------
+      32 |          154
+      32 |          155</pre><pre class="code s30 seg row-ok">      33 |       [NULL]</pre></div></div></div></div>
+<p class="pn">19</p>
+
+</section>

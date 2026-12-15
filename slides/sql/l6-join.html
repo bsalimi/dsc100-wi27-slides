@@ -1,0 +1,31 @@
+<section class="v2 f40" data-slide="l6-join" id="l6-join" style="gap:22px">
+<h2>Join or IN: how many films did Toni Holt rent?</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:590px;gap:8px"><p class="tl m">With a join</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film f
+<span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">JOIN</span> rental r
+  <span class="sq-k">ON</span> r.inventory_id
+   = i.inventory_id
+<span class="sq-k">WHERE</span> r.customer_id = <span class="sq-n">291</span>;
+<span class="lv-out" data-out="1"> count
+-------
+    64</span></pre></div>
+<div class="col" style="width:670px;gap:8px"><p class="tl m">With IN</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> film_id <span class="sq-k">IN</span>
+ (<span class="sq-k">SELECT</span> i.film_id
+  <span class="sq-k">FROM</span> rental r <span class="sq-k">JOIN</span> inventory i
+   <span class="sq-k">ON</span> i.inventory_id
+    = r.inventory_id
+  <span class="sq-k">WHERE</span> r.customer_id = <span class="sq-n">291</span>);
+<span class="lv-out" data-out="2"> count
+-------
+    63</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Which one counts films? Think for 30 seconds.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>She rented <span class="d">BLINDNESS GUN twice</span>, copies 370 and 371. A join keeps <span class="w">one row per matching pair</span>; IN keeps each film once.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>They agree when each row matches once, like film 1's 10 actors.</p></div></div>
+<p class="pn">96</p>
+
+</section>

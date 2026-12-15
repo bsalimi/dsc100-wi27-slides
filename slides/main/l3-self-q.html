@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l3-self-q" id="l3-self-q" style="gap:90px">
+<h2 class="lim">One row can’t be in two films at once</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:440px;gap:8px"><p class="tl w">AND: <span class="e">0 rows</span></p>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> actor_id
+<span class="sq-k">FROM</span> film_actor
+<span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>
+  <span class="sq-k">AND</span> film_id = <span class="sq-n">9</span>;</pre><table class="res s30" data-out="1"><tr><th>actor_id</th></tr></table><p class="tfoot" data-outfoot="1">(0 rows)</p></div></div>
+<div class="col" style="width:820px;gap:8px"><p class="tl w">OR: actors in <span class="w">either</span> film</p>
+<div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*), <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> actor_id)
+<span class="sq-k">FROM</span> film_actor
+<span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span> <span class="sq-k">OR</span> film_id = <span class="sq-n">9</span>;</pre><table class="res s30" data-out="2"><tr><th class="n">count</th><th class="n">count</th></tr><tr><td class="n">19</td><td class="n">16</td></tr></table></div></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>AND asks one row to have film_id 1 <span class="w">and</span> 9 at once. No row can.</p></div>
+<div class="b"><div class="sq"></div><p>OR returns 16 actors in film 1 <span class="w">or</span> film 9: not what we asked.</p></div>
+<div class="b"><div class="sq"></div><p>We need <span class="d">two rows at once</span>: one for film 1, one for film 9, same actor.</p></div></div>
+<p class="pn">135</p>
+
+</section>

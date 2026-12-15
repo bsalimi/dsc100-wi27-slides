@@ -1,0 +1,12 @@
+<section class="v2 f40" data-slide="l2-pdi" id="l2-pdi" style="gap:36px">
+<h2>Queries don't depend on how data is stored</h2>
+<div class="box know"><p><span class="d">Physical data independence:</span> the logical definition of the data stays the same when the way it is stored changes.</p></div>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:560px;gap:8px"><p class="tl">Stored as: 55 monthly pieces</p>
+<div class="outblk"><table class="res s30"><tr><th>piece</th></tr><tr><td>payment_p2022_01</td></tr><tr><td>payment_p2022_02</td></tr><tr><td>payment_p2022_03</td></tr><tr><td>... 52 more</td></tr></table></div></div>
+<div class="col" style="width:700px;gap:8px"><p class="tl m">Queried as: one table</p>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> payment;</pre><table class="res s30" data-out="1"><tr><th class="n">count</th></tr><tr><td class="n">51061</td></tr></table></div></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Pagila stores payment as <span class="d">55 monthly pieces</span>; the query never mentions them.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Storage can change, with new pieces or a new disk, and <span class="r">every query still works</span>.</p></div></div>
+<p class="pn">60</p>
+
+</section>

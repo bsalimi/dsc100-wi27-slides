@@ -1,0 +1,12 @@
+<section class="v2 f40" data-slide="l2-where" id="l2-where" style="gap:40px">
+<h2>Last time: tables and keys. Today: first queries</h2>
+<div class="pts"><div class="b"><div class="sq"></div><p>Last lecture: Pagila's tables, their <span class="d">keys</span>, and the <span class="d">foreign keys</span> that link them.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Today: what a table promises, then <span class="m">SELECT, FROM and WHERE</span>, the core of every query.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>By the end you can write a one-table query and predict its result.</p></div></div>
+<div class="box q"><p class="boxt">Opening question</p>
+<p>How many rentals happened on July 4, 2026? A query like the ones AI tools write says: <span class="w">none</span>. Keep it in mind; we come back to it at the end.</p>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rental_id <span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date = <span class="sq-s">'2026-07-04'</span>;</pre><table class="res s30" data-out="1"><tr><th>rental_id</th></tr></table><p class="tfoot" data-outfoot="1">(0 rows)</p></div></div>
+<p class="pn">53</p>
+
+</section>

@@ -1,0 +1,59 @@
+// One in-browser PostgreSQL (PGlite) per page, loaded with Pagila. Every run is rolled back.
+import { reactive } from 'vue'
+import { runGuarded } from './runner.js'
+import setupSql from '../../data/setup.sql?raw'
+
+export const dbState = reactive({ status: 'idle', message: '' })
+let dbPromise = null
+const cache = new Map()
+let queue = Promise.resolve()
+
+async function fetchGzipJson(path) {
+  const res = await fetch(path)
+  if (!res.ok) throw new Error(`Could not load ${path} (${res.status})`)
+  const bytes = new Uint8Array(await res.arrayBuffer())
+  if (bytes[0] === 0x1F && bytes[1] === 0x8B) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+    return JSON.parse(await new Response(stream).text())
+  }
+  return JSON.parse(new TextDecoder().decode(bytes))
+}
+
+export function getDb() {
+  if (dbPromise) return dbPromise
+  dbState.status = 'loading'; dbState.message = 'Loading the Pagila database…'
+  const base = import.meta.env.BASE_URL || '/'
+  dbPromise = (async () => {
+    const t0 = performance.now()
+    const { PGlite } = await import('@electric-sql/pglite')
+    const db = await PGlite.create()
+    const [schema, tables, post] = await Promise.all([
+      fetch(`${base}pagila/schema.sql`).then(r => r.text()),
+      fetchGzipJson(`${base}pagila/pagila-data.json.gz`),
+      fetch(`${base}pagila/post.sql`).then(r => r.text()),
+    ])
+    await db.exec(schema)
+    await db.exec('SET session_replication_role = replica')
+    for (const t of tables) await db.query(`COPY ${t.table} (${t.cols}) FROM '/dev/blob'`, [], { blob: new Blob([t.data]) })
+    await db.exec(post)
+    await db.exec('SET session_replication_role = DEFAULT; SET search_path TO public; ANALYZE;')
+    await db.exec(setupSql)
+    dbState.status = 'ready'
+    dbState.message = `Pagila ready (${((performance.now() - t0) / 1000).toFixed(1)} s)`
+    return db
+  })().catch((e) => {
+    dbState.status = 'error'; dbState.message = `The database did not load: ${e?.message ?? e}`
+    dbPromise = null
+    throw e
+  })
+  return dbPromise
+}
+
+// Runs one at a time (PGlite is single-connection). Same text, same result: cached.
+export function runSql(text, { cached = true } = {}) {
+  if (cached && cache.has(text)) return cache.get(text)
+  const p = queue.then(async () => runGuarded(await getDb(), text))
+  queue = p.catch(() => {})
+  if (cached) { cache.set(text, p); p.catch(() => cache.delete(text)) }
+  return p
+}

@@ -1,0 +1,31 @@
+<section class="v2 f40" data-slide="l6-some" id="l6-some" style="gap:30px">
+<h2>"Some": EXISTS and IN find the same actors</h2>
+<p class="ql">In plain English: how many actors appeared in some Sci-Fi film? (Sci-Fi is category 14.)</p>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:640px;gap:8px"><p class="tl m">EXISTS: correlated</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> actor a
+<span class="sq-k">WHERE</span> <span class="sq-k">EXISTS</span>
+ (<span class="sq-k">SELECT</span> <span class="sq-n">1</span>
+  <span class="sq-k">FROM</span> film_actor fa
+  <span class="sq-k">JOIN</span> film_category fc
+    <span class="sq-k">ON</span> fc.film_id = fa.film_id
+  <span class="sq-k">WHERE</span> fa.actor_id = a.actor_id
+    <span class="sq-k">AND</span> fc.category_id = <span class="sq-n">14</span>);
+<span class="lv-out" data-out="1"> count
+-------
+   194</span></pre></div>
+<div class="col" style="width:620px;gap:8px"><p class="tl m">IN: not correlated</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> actor
+<span class="sq-k">WHERE</span> actor_id <span class="sq-k">IN</span>
+ (<span class="sq-k">SELECT</span> fa.actor_id
+  <span class="sq-k">FROM</span> film_actor fa
+  <span class="sq-k">JOIN</span> film_category fc
+    <span class="sq-k">ON</span> fc.film_id = fa.film_id
+  <span class="sq-k">WHERE</span> fc.category_id = <span class="sq-n">14</span>);
+<span class="lv-out" data-out="2"> count
+-------
+   194</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Both: <span class="r">194</span> of the 200 actors.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>EXISTS looks for a Sci-Fi film <span class="d">for each actor</span>; IN builds <span class="d">one list</span> of Sci-Fi actors.</p></div></div>
+<p class="pn">122</p>
+
+</section>

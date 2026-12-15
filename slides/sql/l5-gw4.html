@@ -1,0 +1,23 @@
+<section class="v2 f40" data-slide="l5-gw4" id="l5-gw4" style="gap:40px">
+<h2 class="how">Step 4, group 2 of 4: rating PG</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:560px;gap:8px"><p class="tl">The group's rows (yellow)</p>
+<div class="codebox"><pre class="code s30 seg"> film_id | rating | length
+---------+--------+--------
+       4 | G      |    117
+       5 | G      |    130</pre><pre class="code s30 seg row-hl">       1 | PG     |     86</pre><pre class="code s30 seg row-hl">       6 | PG     |    169</pre><pre class="code s30 seg">       7 | PG-13  |     62
+       9 | PG-13  |    114
+      10 | NC-17  |     63</pre></div></div>
+<div class="col" style="width:704px;gap:12px"><p class="tl m">The query</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rating, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> films,
+       <span class="sq-f">SUM</span>(length) <span class="sq-k">AS</span> total
+<span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> film_id &lt;= <span class="sq-n">10</span> <span class="sq-k">AND</span> length &gt; <span class="sq-n">60</span>
+<span class="sq-k">GROUP BY</span> rating
+<span class="sq-k">ORDER BY</span> rating;</pre>
+<p class="tl m">Its aggregates, on this group only</p>
+<div class="col" data-click="1" style="gap:10px"><p class="chk">COUNT(*) = <span class="r">2</span>. SUM(length) = 86 + 169 = <span class="r">255</span>.</p><p class="tl r">Output so far</p><div style="min-height:270px"><div class="codebox"><pre class="code s30 seg"> rating | films | total
+--------+-------+-------
+ G      |     2 |   247</pre><pre class="code s30 seg row-ok"> PG     |     2 |   255</pre></div></div></div></div></div>
+<p class="pn">53</p>
+
+</section>

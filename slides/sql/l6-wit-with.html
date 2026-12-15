@@ -1,0 +1,21 @@
+<section class="v2 f40" data-slide="l6-wit-with" id="l6-wit-with" style="gap:30px">
+<h2 class="how">Longest films, way 1: the maximum, then join back</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">WITH</span> m <span class="sq-k">AS</span>
+ (<span class="sq-k">SELECT</span> rating, <span class="sq-f">MAX</span>(length) <span class="sq-k">AS</span> maxlen
+  <span class="sq-k">FROM</span> film <span class="sq-k">GROUP BY</span> rating)
+<span class="sq-k">SELECT</span> f.rating, f.title, f.length
+<span class="sq-k">FROM</span> film f <span class="sq-k">JOIN</span> m
+  <span class="sq-k">ON</span> m.rating = f.rating
+ <span class="sq-k">AND</span> f.length = m.maxlen
+<span class="sq-k">ORDER BY</span> f.rating, f.title <span class="sq-k">LIMIT</span> <span class="sq-n">4</span>;
+<span class="lv-out" data-out="1"> rating |     title      | length
+--------+----------------+--------
+ G      | CONTROL ANTHEM |    185
+ G      | DARN FORRESTER |    185
+ G      | MUSCLE BRIGHT  |    185
+ PG     | WORST BANGER   |    185</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>m: each rating's longest length. Joining back finds the films <span class="d">with</span> it.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Ties stay: <span class="d">three</span> G films run 185 minutes. In all: <span class="r">14 films</span>.</p></div></div>
+<p class="pn">145</p>
+
+</section>

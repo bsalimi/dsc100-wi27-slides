@@ -1,0 +1,24 @@
+<section class="v2 f40" data-slide="l6-scalar" id="l6-scalar" style="gap:30px">
+<h2>A subquery computes a value the outer query needs</h2>
+<div class="box know"><p>A <span class="d">subquery</span> is a query in parentheses inside another query, the <span class="d">outer query</span>. A <span class="d">scalar subquery</span> returns one row with one column, so it can stand wherever one value can.</p></div>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:500px;gap:8px"><p class="tl">The subquery alone</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">AVG</span>(length)
+<span class="sq-k">FROM</span> film;
+<span class="lv-out" data-out="1">         avg
+----------------------
+ 115.2720000000000000</span></pre></div>
+<div class="col" style="width:760px;gap:8px"><p class="tl m">Inside the outer query</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> title, length <span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> length &gt;
+  (<span class="sq-k">SELECT</span> <span class="sq-f">AVG</span>(length) <span class="sq-k">FROM</span> film)
+<span class="sq-k">ORDER BY</span> film_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="2">      title       | length
+------------------+--------
+ AFFAIR PREJUDICE |    117
+ AFRICAN EGG      |    130
+ AGENT TRUMAN     |    169</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>The subquery gives <span class="r">115.27 minutes</span>; 489 films are longer.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>AVG alone failed: <span class="w">WHERE looks at one row at a time</span>.</p></div></div>
+<p class="pn">92</p>
+
+</section>

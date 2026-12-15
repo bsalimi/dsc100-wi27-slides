@@ -1,0 +1,14 @@
+<section class="v2 f40" data-slide="l3-toni" id="l3-toni" style="gap:26px">
+<h2 class="how">The last join brings in the titles</h2>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> r.rental_id, f.title
+<span class="sq-k">FROM</span> rental r
+  <span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.inventory_id = r.inventory_id
+  <span class="sq-k">JOIN</span> film f <span class="sq-k">ON</span> f.film_id = i.film_id
+<span class="sq-k">WHERE</span> r.customer_id = <span class="sq-n">291</span>
+<span class="sq-k">ORDER BY</span> r.rental_date <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">rental_id</th><th>title</th></tr><tr><td class="n">54</td><td><span class="mk-hl">MUSKETEERS WAIT</span></td></tr><tr><td class="n">747</td><td>HORROR REIGN</td></tr><tr><td class="n">1012</td><td>CIDER DESIRE</td></tr></table></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Each <span class="m">JOIN</span> follows one foreign key: rental → inventory, then inventory → film.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>64 rentals, 64 rows; rental 54 is MUSKETEERS WAIT, as in Lecture 1's trace.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> a join follows foreign keys in one query; add one table at a time and check the rows.</p>
+<p class="pn">125</p>
+
+</section>

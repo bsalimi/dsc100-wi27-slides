@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l7-ai" id="l7-ai" style="gap:20px">
+<h2 class="q">Check the query: how many people are in Pagila?</h2>
+<div class="box q"><p class="boxt">The request</p>
+<p>Count the people in Pagila: every actor and every customer.</p></div>
+<p class="tl">The kind of query AI tools write, and its output</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> (
+  <span class="sq-k">SELECT</span> first_name, last_name <span class="sq-k">FROM</span> actor
+  <span class="sq-k">UNION</span>
+  <span class="sq-k">SELECT</span> first_name, last_name <span class="sq-k">FROM</span> customer
+) <span class="sq-k">AS</span> people;
+<span class="lv-out" data-out="1"> count
+-------
+  1179</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>No error. But actor has 200 rows and customer 999.</p></div>
+<div class="b"><div class="sq"></div><p>Take 2 minutes: <span class="w">what's wrong?</span> Then build the smallest database that shows it.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Hint: can two different people have the same name?</p></div></div>
+<p class="pn">184</p>
+
+</section>

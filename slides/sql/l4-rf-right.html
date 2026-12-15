@@ -1,0 +1,22 @@
+<section class="v2 f40" data-slide="l4-rf-right" id="l4-rf-right" style="gap:14px">
+<h2 class="res">RIGHT JOIN: plus each unmatched customer, padded</h2>
+<div class="row" style="gap:32px;align-items:flex-start"><div class="col" style="width:640px;gap:8px"><p class="tl">actor_s</p>
+<div class="codebox"><pre class="code s30 seg"> id | first_name | last_name
+----+------------+-----------</pre><pre class="code s30 seg row-ok">  7 | GRACE      | MOSTEL</pre><pre class="code s30 seg"> 11 | ZERO       | CAGE</pre></div></div>
+<div class="col" style="width:640px;gap:8px"><p class="tl">customer_s</p>
+<div class="codebox"><pre class="code s30 seg"> id  | first_name | last_name
+-----+------------+-----------</pre><pre class="code s30 seg row-hl2">   2 | PATRICIA   | JOHNSON</pre><pre class="code s30 seg row-ok"> 114 | GRACE      | ELLIS</pre></div></div></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> a.first_name <span class="sq-k">AS</span> actor, a.last_name,
+       c.first_name <span class="sq-k">AS</span> customer, c.last_name <span class="sq-k">AS</span> c_last
+<span class="sq-k">FROM</span> actor_s a
+<span class="sq-k">RIGHT</span> <span class="sq-k">JOIN</span> customer_s c
+  <span class="sq-k">ON</span> c.first_name = a.first_name;
+<span class="lv-out" data-out="1"> actor  | last_name | customer | c_last
+--------+-----------+----------+---------
+ <span class="mk-hl">[NULL]</span> | <span class="mk-hl">[NULL]</span>    | PATRICIA | JOHNSON
+ GRACE  | MOSTEL    | GRACE    | ELLIS</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="d">2 rows</span>: the match, plus <span class="d">PATRICIA</span>, padded.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>RIGHT is LEFT with the tables swapped: <span class="m">customer_s LEFT JOIN actor_s</span>.</p></div></div>
+<p class="pn">30</p>
+
+</section>

@@ -1,0 +1,27 @@
+<section class="v2 f40" data-slide="l5-gw1" id="l5-gw1" style="gap:40px">
+<h2 class="how">Step 2, WHERE length &gt; 60: three films drop out</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:560px;gap:8px"><p class="tl">Gray rows fail WHERE</p>
+<pre class="code s30"> film_id | rating | length
+---------+--------+--------
+       1 | PG     |     86
+<span class="dim">       2 | G      |     48</span>
+<span class="dim">       3 | NC-17  |     50</span>
+       4 | G      |    117
+       5 | G      |    130
+       6 | PG     |    169
+       7 | PG-13  |     62
+<span class="dim">       8 | R      |     54</span>
+       9 | PG-13  |    114
+      10 | NC-17  |     63</pre></div>
+<div class="col" style="width:704px;gap:20px"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rating, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> films,
+       <span class="sq-f">SUM</span>(length) <span class="sq-k">AS</span> total
+<span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> film_id &lt;= <span class="sq-n">10</span> <span class="sq-k">AND</span> length &gt; <span class="sq-n">60</span>
+<span class="sq-k">GROUP BY</span> rating
+<span class="sq-k">ORDER BY</span> rating;</pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Films 2, 3 and 8 run 48, 50 and 54 minutes: <span class="w">dropped</span> before any grouping.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="d">7 rows</span> are left. GROUP BY only ever sees these.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>WHERE works on <span class="d">one row at a time</span>, as in Lecture 2.</p></div></div></div></div>
+<p class="pn">50</p>
+
+</section>

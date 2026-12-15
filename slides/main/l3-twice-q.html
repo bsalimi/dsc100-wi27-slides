@@ -1,0 +1,13 @@
+<section class="v2 f40" data-slide="l3-twice-q" id="l3-twice-q" style="gap:34px">
+<h2 class="q">Which query finds a film rented twice?</h2>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> rentals,
+       <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> i.film_id) <span class="sq-k">AS</span> films
+<span class="sq-k">FROM</span> rental r
+<span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.inventory_id = r.inventory_id
+<span class="sq-k">WHERE</span> r.customer_id = <span class="sq-n">291</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">rentals</th><th class="n">films</th></tr><tr><td class="n">64</td><td class="n">63</td></tr></table></div>
+<div class="box q"><p class="boxt">Think for 2 minutes with your neighbor</p>
+<p>64 rentals, but only 63 different films: one film appears twice. Which query finds it? How many copies of rental do you need, and why?</p></div>
+<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: two rentals, <span class="d">same customer</span>, different rental_id, copies of the <span class="d">same film</span>.</p></div></div>
+<p class="pn">172</p>
+
+</section>

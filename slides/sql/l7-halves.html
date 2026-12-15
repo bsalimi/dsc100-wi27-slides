@@ -1,0 +1,24 @@
+<section class="v2 f40" data-slide="l7-halves" id="l7-halves" style="gap:28px">
+<h2 class="how">Each half can be any query: GROUP BY and HAVING inside</h2>
+<p class="ql">In plain English: which actors played in at least 3 Comedy films and at least 3 Horror films?</p>
+<div class="row" style="gap:32px;align-items:flex-start"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> fa.actor_id <span class="sq-k">FROM</span> film_actor fa
+<span class="sq-k">JOIN</span> film_category fc <span class="sq-k">USING</span> (film_id)
+<span class="sq-k">WHERE</span> fc.category_id = <span class="sq-n">5</span>
+<span class="sq-k">GROUP BY</span> fa.actor_id HAVING <span class="sq-f">COUNT</span>(*) &gt;= <span class="sq-n">3</span>
+<span class="sq-k">INTERSECT</span>
+<span class="sq-k">SELECT</span> fa.actor_id <span class="sq-k">FROM</span> film_actor fa
+<span class="sq-k">JOIN</span> film_category fc <span class="sq-k">USING</span> (film_id)
+<span class="sq-k">WHERE</span> fc.category_id = <span class="sq-n">11</span>
+<span class="sq-k">GROUP BY</span> fa.actor_id HAVING <span class="sq-f">COUNT</span>(*) &gt;= <span class="sq-n">3</span>
+<span class="sq-k">ORDER BY</span> actor_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> actor_id
+----------
+        4
+        5
+        7</span></pre>
+<div class="pts" style="width:470px"><div class="b"><div class="sq"></div><p>Each half is a <span class="d">whole query</span>: join, GROUP BY, HAVING. INTERSECT combines their answers.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="r">112 actors</span>; the first three are 4, 5 and 7.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>ORDER BY and LIMIT at the end apply to the <span class="d">combined</span> result.</p></div></div></div>
+<p class="pn">171</p>
+
+</section>

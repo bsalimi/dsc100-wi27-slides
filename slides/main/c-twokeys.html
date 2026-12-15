@@ -1,0 +1,15 @@
+<section class="v2 f40" data-slide="c-twokeys" id="c-twokeys" style="gap:24px">
+<h2>A table can have more than one key</h2>
+<p class="tl">The rules declared on customer</p>
+<pre class="code s30">customer_pkey      <span class="sq-k">PRIMARY KEY</span> (customer_id)
+customer_uuid_key  <span class="sq-k">UNIQUE</span> (uuid)</pre>
+<p class="tl">Today's 999 customers</p>
+<div class="outblk"><table class="res s30"><tr><th class="n">customers</th><th class="n">distinct_uuids</th><th class="n">distinct_emails</th></tr><tr><td class="n">999</td><td class="n">999</td><td class="n">999</td></tr></table><p class="tfoot">(1 row)</p></div>
+<div class="pts">
+<div class="b"><div class="sq"></div><p><span class="d">customer_id</span> is the primary key: the designers chose it.</p></div>
+<div class="b"><div class="sq"></div><p><span class="d">uuid</span> (a long generated id) is UNIQUE and never empty: a second key.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="d">email</span> is unique today, but two customers could share one: <span class="w">not a key.</span></p></div>
+</div>
+<p class="pn">47</p>
+
+</section>

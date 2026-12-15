@@ -1,0 +1,28 @@
+<section class="v2 f40" data-slide="l4-isnull" id="l4-isnull" style="gap:30px">
+<h2 class="how">To find NULLs, write IS NULL, not = NULL</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:520px;gap:8px"><p class="tl w">= NULL: always UNKNOWN</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rental_id
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> return_date = <span class="sq-k">NULL</span>;
+<span class="lv-out" data-out="1"> rental_id
+-----------
+(0 rows)</span></pre></div>
+<div class="col" style="width:740px;gap:8px"><p class="tl r">IS NULL: always TRUE or FALSE</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> rental_id, customer_id
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> return_date <span class="sq-k">IS</span> <span class="sq-k">NULL</span>
+<span class="sq-k">ORDER BY</span> rental_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="2"> rental_id | customer_id
+-----------+-------------
+     11496 |         155
+     11541 |         335
+     11563 |          83</span></pre></div></div>
+<pre class="code s30" data-q="3"><span class="sq-k">SELECT</span> <span class="sq-k">NULL</span> = <span class="sq-k">NULL</span> <span class="sq-k">AS</span> eq, <span class="sq-k">NULL</span> <span class="sq-k">IS</span> <span class="sq-k">NULL</span> <span class="sq-k">AS</span> is_null;
+<span class="lv-out" data-out="3">   eq   | is_null
+--------+---------
+ [NULL] | t</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">IS NULL</span>: 241 rentals still out. <span class="m">IS NOT NULL</span>: 51,564.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>= NULL raises <span class="w">no error</span>; it just returns nothing.</p></div></div>
+<p class="pn">5</p>
+
+</section>

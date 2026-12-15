@@ -1,0 +1,27 @@
+<section class="v2 f40" data-slide="l4-lw04" id="l4-lw04" style="gap:30px">
+<h2 class="how">Pair 4 of 6: film 33, copy 153</h2>
+<div class="row" style="gap:32px;align-items:flex-start"><div class="col" style="width:680px;gap:8px"><p class="tl">film</p>
+<div class="codebox"><pre class="code s30 seg"> film_id |        title
+---------+----------------------
+      32 | APOCALYPSE FLAMINGOS</pre><pre class="code s30 seg row-hl">      33 | APOLLO TEEN</pre></div></div>
+<div class="col" style="width:600px;gap:8px"><p class="tl">inventory</p>
+<div class="codebox"><pre class="code s30 seg"> inventory_id | film_id
+--------------+---------</pre><pre class="code s30 seg row-hl2">          153 |      31</pre><pre class="code s30 seg">          154 |      32
+          155 |      32</pre></div></div></div>
+<div class="row" style="gap:32px;align-items:flex-start"><div class="col" style="width:704px;gap:12px"><p class="tl m">The query, and its loops</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, i.inventory_id
+<span class="sq-k">FROM</span> film f <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id;</pre>
+<pre class="code s30">for each row f in film:
+  matched = false
+  for each row i in inventory:
+    if i.film_id = f.film_id:
+      output (f, i); matched = true
+  if not matched: output (f, NULLs)</pre></div>
+<div class="col" data-click="1" style="width:576px;gap:10px"><p class="chk">i.film_id = f.film_id → 31 = 33: <span class="w">false</span>. Skip. matched stays false.</p><p class="tl r">Output so far</p><div style="min-height:230px"><pre class="code s30"> film_id | inventory_id
+---------+--------------
+      32 |          154
+      32 |          155</pre></div></div></div>
+<p class="pn">16</p>
+
+</section>

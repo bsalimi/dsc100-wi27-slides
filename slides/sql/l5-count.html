@@ -1,0 +1,15 @@
+<section class="v2 f40" data-slide="l5-count" id="l5-count" style="gap:36px">
+<h2>Three ways to count</h2>
+<div class="box know"><p><span class="m">COUNT(*)</span> counts rows. <span class="m">COUNT(column)</span> counts the column's values that are not NULL. <span class="m">COUNT(DISTINCT column)</span> counts its different non-NULL values.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*), <span class="sq-f">COUNT</span>(return_date),
+       <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> customer_id)
+<span class="sq-k">FROM</span> rental;
+<span class="lv-out" data-out="1"> count | count | count
+-------+-------+-------
+ 51805 | 51564 |   997</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>51,805 rentals, but 51,564 return dates: <span class="d">241 copies are still out</span>, with a NULL return_date.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="d">997 different customers</span> have rented; 2 of the 999 never have.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> before you COUNT, decide: rows, values, or different values?</p>
+<p class="pn">41</p>
+
+</section>

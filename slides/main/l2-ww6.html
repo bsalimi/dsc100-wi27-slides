@@ -1,0 +1,16 @@
+<section class="v2 f40" data-slide="l2-ww6" id="l2-ww6" style="gap:26px">
+<div class="titlerow"><h2 class="how">WHERE tests one row at a time</h2><p class="step">Row 6 of 6</p></div>
+<div class="outblk"><table class="res s30"><tr><th class="n">film_id</th><th>title</th><th>rating</th><th class="n">length</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td><td>PG</td><td class="n">86</td></tr><tr><td class="n">2</td><td>ACE GOLDFINGER</td><td>G</td><td class="n">48</td></tr><tr><td class="n">3</td><td>ADAPTATION HOLES</td><td>NC-17</td><td class="n">50</td></tr><tr><td class="n">4</td><td>AFFAIR PREJUDICE</td><td>G</td><td class="n">117</td></tr><tr><td class="n">5</td><td>AFRICAN EGG</td><td>G</td><td class="n">130</td></tr><tr class="hl"><td class="n">6</td><td>AGENT TRUMAN</td><td>PG</td><td class="n">169</td></tr></table></div>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:600px;gap:12px"><p class="tl m">The query, and its loop</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> title
+<span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> rating = <span class="sq-s">'G'</span>
+  <span class="sq-k">AND</span> length &gt; <span class="sq-n">100</span>;</pre>
+<pre class="code s30">for each row f in film:
+  if f.rating = 'G'
+     and f.length &gt; 100:
+    output f.title</pre></div>
+<div class="col" data-click="1" style="width:664px;gap:12px"><p class="chk">rating = 'G' → PG = G: <span class="w">false</span>. length &gt; 100 → 169 &gt; 100: <span class="r">true</span>. AND needs both: <span class="w">skip</span>.</p><p class="tl r">Output so far</p><div style="min-height:190px"><div class="outblk"><table class="res s30"><tr><th>title</th></tr><tr><td>AFFAIR PREJUDICE</td></tr><tr><td>AFRICAN EGG</td></tr></table></div></div></div></div>
+<p class="pn">74</p>
+
+</section>

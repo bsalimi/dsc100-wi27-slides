@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l4-unknown" id="l4-unknown" style="gap:26px">
+<h2>Comparing with NULL gives UNKNOWN, not TRUE</h2>
+<div class="box know"><p>SQL conditions have three truth values: <span class="d">TRUE</span>, <span class="d">FALSE</span> and <span class="d">UNKNOWN</span>. A comparison with NULL is UNKNOWN. <span class="m">WHERE</span> keeps a row only when its condition is TRUE.</p></div>
+<p class="tl w">psql prints UNKNOWN as [NULL]: a truth value, not a stored NULL</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rental_id,
+       return_date = return_date <span class="sq-k">AS</span> same
+<span class="sq-k">FROM</span> rental <span class="sq-k">WHERE</span> rental_id <span class="sq-k">IN</span> (<span class="sq-n">54</span>, <span class="sq-n">11496</span>)
+<span class="sq-k">ORDER BY</span> rental_id;
+<span class="lv-out" data-out="1"> rental_id |  same
+-----------+--------
+        54 | t
+     11496 | <span class="mk-hl">[NULL]</span></span></pre>
+<div class="box res"><p class="boxt">Opening question, answered</p>
+<p>The 241 rentals not yet returned: for them the condition is UNKNOWN, so WHERE drops them. 51,805 − 241 = <span class="r">51,564</span>.</p></div>
+<p class="pn">4</p>
+
+</section>

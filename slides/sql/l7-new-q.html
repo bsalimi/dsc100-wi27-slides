@@ -1,0 +1,16 @@
+<section class="v2 f40" data-quiz='{"type": "sql", "id": "sql/l7-new-q"}' data-slide="l7-new-q" id="l7-new-q" style="gap:30px">
+<h2 class="q">Question: which customers rented for the first time in October 2022?</h2>
+<div class="box q"><p class="boxt">Write it with a set operation (2 minutes)</p>
+<p>"First time in October" means: rented in October 2022, and <span class="d">never before</span> October 1, 2022. Which two queries, and which operator?</p></div>
+<p class="tl">October 2022, counted</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> customer_id)
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date &gt;= <span class="sq-s">'2022-10-01'</span>
+  <span class="sq-k">AND</span> rental_date &lt;  <span class="sq-s">'2022-11-01'</span>;
+<span class="lv-out" data-out="1"> count
+-------
+   437</span></pre>
+<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Careful: "not in September" is <span class="d">not</span> the same as "never before October".</p></div></div>
+<p class="pn">174</p>
+
+</section>

@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l5-mystery-q" id="l5-mystery-q" style="gap:22px">
+<h2 class="q">Question: what does each of these return?</h2>
+<div class="box q"><p class="boxt">Think for a minute, then vote: how many rows, and what does one row mean?</p>
+<p>All three are legal.</p></div>
+<p class="tl">Query 1</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rating, <span class="sq-f">MAX</span>(length), <span class="sq-f">MIN</span>(rental_rate)
+<span class="sq-k">FROM</span> film <span class="sq-k">GROUP BY</span> rating;</pre>
+<p class="tl">Query 2</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> rating
+<span class="sq-k">FROM</span> film <span class="sq-k">GROUP BY</span> rating;</pre>
+<p class="tl">Query 3</p>
+<pre class="code s30" data-q="3"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> film <span class="sq-k">GROUP BY</span> rating;</pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>For query 1: are the MAX and the MIN from the <span class="d">same film</span>?</p></div></div>
+<p class="pn">60</p>
+
+</section>

@@ -1,0 +1,22 @@
+<section class="v2 f40" data-slide="l7-pad" id="l7-pad" style="gap:28px">
+<h2 class="how">Stacking two tables: label, line up, fill in with NULL</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-s">'actor'</span> <span class="sq-k">AS</span> role, actor_id <span class="sq-k">AS</span> id,
+       first_name, <span class="sq-k">NULL</span> <span class="sq-k">AS</span> email
+<span class="sq-k">FROM</span> actor <span class="sq-k">WHERE</span> last_name = <span class="sq-s">'DAVIS'</span>
+<span class="sq-k">UNION ALL</span>
+<span class="sq-k">SELECT</span> <span class="sq-s">'customer'</span>, customer_id,
+       first_name, email
+<span class="sq-k">FROM</span> customer <span class="sq-k">WHERE</span> last_name = <span class="sq-s">'DAVIS'</span>
+  <span class="sq-k">AND</span> first_name = <span class="sq-s">'JENNIFER'</span>
+<span class="sq-k">ORDER BY</span> first_name, role;
+<span class="lv-out" data-out="1">   role   | id  | first_name |               email
+----------+-----+------------+-----------------------------------
+ actor    |   4 | JENNIFER   | [NULL]
+ customer |   6 | JENNIFER   | JENNIFER.DAVIS@sakilacustomer.org
+ actor    | 101 | SUSAN      | [NULL]
+ actor    | 110 | SUSAN      | [NULL]</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>actor has <span class="d">no email column</span>: its half supplies <span class="m">NULL AS email</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>The <span class="d">role</span> label and the id keep the two JENNIFER DAVIS rows apart.</p></div></div>
+<p class="pn">186</p>
+
+</section>

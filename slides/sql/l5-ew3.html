@@ -1,0 +1,20 @@
+<section class="v2 f40" data-slide="l5-ew3" id="l5-ew3" style="gap:14px">
+<h2 class="res">COUNT(*) counts the padded row; COUNT(r.rental_id) skips it</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> c.customer_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> count_star,
+       <span class="sq-f">COUNT</span>(r.rental_id) <span class="sq-k">AS</span> rentals
+<span class="sq-k">FROM</span> customer c
+<span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> rental r <span class="sq-k">ON</span> r.customer_id = c.customer_id
+ <span class="sq-k">AND</span> r.rental_date &gt;= <span class="sq-s">'2026-07-04'</span>
+ <span class="sq-k">AND</span> r.rental_date &lt;  <span class="sq-s">'2026-07-05'</span>
+<span class="sq-k">WHERE</span> c.customer_id <span class="sq-k">IN</span> (<span class="sq-n">6</span>, <span class="sq-n">486</span>, <span class="sq-n">647</span>)
+<span class="sq-k">GROUP BY</span> c.customer_id
+<span class="sq-k">ORDER BY</span> c.customer_id;
+<span class="lv-out" data-out="1"> customer_id | count_star | rentals
+-------------+------------+---------
+           6 |          1 |       1
+         486 |          2 |       2
+         647 |          1 |       0</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>647: count_star <span class="w">1</span>, wrong; rentals <span class="r">0</span>, right. Count the <span class="d">right table's key</span>: not *, and not return_date.</p></div></div>
+<p class="pn">75</p>
+
+</section>

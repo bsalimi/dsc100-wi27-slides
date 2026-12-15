@@ -1,0 +1,17 @@
+<section class="v2 f40" data-quiz='{"type": "poll", "options": ["a", "b"], "id": "sql/l6-unnest-q"}' data-slide="l6-unnest-q" id="l6-unnest-q" style="gap:30px">
+<h2 class="q">Question: do these two queries return the same rows?</h2>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<p>(a) the same rows, or (b) different rows. If different: which films differ, and why?</p></div>
+<p class="tl">A: a subquery in SELECT</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id,
+  (<span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> inventory i
+   <span class="sq-k">WHERE</span> i.film_id = f.film_id) <span class="sq-k">AS</span> copies
+<span class="sq-k">FROM</span> film f;</pre>
+<p class="tl">B: unnested, with a join and GROUP BY</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> f.film_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> copies
+<span class="sq-k">FROM</span> film f <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">GROUP BY</span> f.film_id;</pre>
+<p class="pn">108</p>
+
+</section>

@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l7-every" id="l7-every" style="gap:34px">
+<h2 class="how">"Every" with EXCEPT: all films, minus the counterexamples</h2>
+<p class="ql">In plain English, from Lecture 6: which films have every copy at store 1?</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span>
+ (<span class="sq-k">SELECT</span> film_id <span class="sq-k">FROM</span> film
+  <span class="sq-k">EXCEPT</span>
+  <span class="sq-k">SELECT</span> film_id <span class="sq-k">FROM</span> inventory
+  <span class="sq-k">WHERE</span> store_id &lt;&gt; <span class="sq-n">1</span>) <span class="sq-k">AS</span> t;
+<span class="lv-out" data-out="1"> count
+-------
+   238</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>All films, minus the films with a copy elsewhere: <span class="r">238</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>The same as Lecture 6's NOT EXISTS, NOT IN and ALL, including the 42 films with no copies.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>It is Lecture 6's two steps written directly: step 1 is the second half, step 2 is EXCEPT.</p></div></div>
+<p class="pn">179</p>
+
+</section>

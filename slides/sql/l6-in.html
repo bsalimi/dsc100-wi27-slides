@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l6-in" id="l6-in" style="gap:34px">
+<h2>IN asks: is the value in the subquery's result?</h2>
+<div class="box know"><p><span class="m">x IN (subquery)</span> is TRUE when x equals at least one value the subquery returns. <span class="m">x NOT IN (subquery)</span> is TRUE when x differs from every value it returns.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> first_name, last_name <span class="sq-k">FROM</span> actor
+<span class="sq-k">WHERE</span> actor_id <span class="sq-k">IN</span>
+  (<span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> film_actor
+   <span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>)
+<span class="sq-k">ORDER BY</span> actor_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> first_name | last_name
+------------+-----------
+ PENELOPE   | GUINESS
+ CHRISTIAN  | GABLE
+ LUCILLE    | TRACY</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>The subquery returns film 1's <span class="d">10 actor ids</span>; IN keeps those actors.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>It ignores the outer row: <span class="d">one fixed list</span> for every actor.</p></div></div>
+<p class="pn">95</p>
+
+</section>

@@ -1,0 +1,13 @@
+<section class="v2 f40" data-slide="l3-mm" id="l3-mm" style="gap:34px">
+<h2>Many-to-many links need a linking table</h2>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> c.name
+<span class="sq-k">FROM</span> film_category fc
+  <span class="sq-k">JOIN</span> category c <span class="sq-k">ON</span> c.category_id = fc.category_id
+<span class="sq-k">WHERE</span> fc.film_id = <span class="sq-n">1</span>;</pre><table class="res s30" data-out="1"><tr><th>name</th></tr><tr><td>Games</td></tr><tr><td>New</td></tr><tr><td>Travel</td></tr></table></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>film_category is a <span class="d">linking table</span>, like film_actor: one row per (film, category) pair.</p></div>
+<div class="b"><div class="sq"></div><p>A film has many categories; a category has many films: <span class="d">many-to-many</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>ACADEMY DINOSAUR has <span class="d">3 categories</span>, so it appears in 3 rows of any join through film_category.</p></div>
+</div>
+<p class="pn">132</p>
+
+</section>

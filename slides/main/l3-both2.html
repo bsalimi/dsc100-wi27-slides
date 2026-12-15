@@ -1,0 +1,15 @@
+<section class="v2 f40" data-slide="l3-both2" id="l3-both2" style="gap:30px">
+<h2 class="res">Two films need two rows of film_actor</h2>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> a.actor_id)
+<span class="sq-k">FROM</span> film_actor a
+  <span class="sq-k">JOIN</span> film_category x <span class="sq-k">ON</span> x.film_id = a.film_id
+  <span class="sq-k">JOIN</span> film_actor b <span class="sq-k">ON</span> b.actor_id = a.actor_id
+  <span class="sq-k">JOIN</span> film_category y <span class="sq-k">ON</span> y.film_id = b.film_id
+<span class="sq-k">WHERE</span> x.category_id = <span class="sq-n">5</span>   <span class="sq-c">-- Comedy</span>
+  <span class="sq-k">AND</span> y.category_id = <span class="sq-n">11</span>; <span class="sq-c">-- Horror</span></pre><table class="res s30" data-out="1"><tr><th class="n">count</th></tr><tr><td class="n">194</td></tr></table></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>The 78 were actors in <span class="w">one film that is both</span> Comedy and Horror (17 such films).</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Two copies of film_actor, <span class="d">a</span> and <span class="d">b</span>, same actor: one film per category. <span class="r">194 actors</span>.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> one row per film you need: two films, two copies.</p>
+<p class="pn">152</p>
+
+</section>

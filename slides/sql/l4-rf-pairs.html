@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l4-rf-pairs" id="l4-rf-pairs" style="gap:40px">
+<h2 class="how">All 4 pairs, with the join condition checked</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> a.id <span class="sq-k">AS</span> actor_id, a.first_name <span class="sq-k">AS</span> actor,
+       c.id <span class="sq-k">AS</span> customer_id, c.first_name <span class="sq-k">AS</span> customer,
+       c.first_name = a.first_name <span class="sq-k">AS</span> match
+<span class="sq-k">FROM</span> actor_s a, customer_s c
+<span class="sq-k">ORDER BY</span> a.id, c.id;
+<span class="lv-out" data-out="1"> actor_id | actor | customer_id | customer | match
+----------+-------+-------------+----------+-------
+        7 | GRACE |           2 | PATRICIA | f
+        7 | GRACE |         114 | GRACE    | t
+       11 | ZERO  |           2 | PATRICIA | f
+       11 | ZERO  |         114 | GRACE    | f</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">match</span> is the join condition, c.first_name = a.first_name, for each pair: t is true, f is false.</p></div>
+<div class="b"><div class="sq"></div><p>One pair matches: <span class="r">GRACE and GRACE</span>. ZERO has no customer; PATRICIA has no actor.</p></div></div>
+<p class="pn">27</p>
+
+</section>

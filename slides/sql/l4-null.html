@@ -1,0 +1,16 @@
+<section class="v2 f40" data-slide="l4-null" id="l4-null" style="gap:36px">
+<h2>NULL marks a missing value</h2>
+<div class="box know"><p><span class="d">NULL</span> is a special marker for a value that is <span class="d">missing</span>: unknown, or not applicable. It is <span class="w">not 0</span>, and <span class="w">not the empty string</span>.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rental_id, rental_date::date, return_date::date
+<span class="sq-k">FROM</span> rental <span class="sq-k">WHERE</span> rental_id <span class="sq-k">IN</span> (<span class="sq-n">54</span>, <span class="sq-n">11496</span>)
+<span class="sq-k">ORDER BY</span> rental_id;
+<span class="lv-out" data-out="1"> rental_id | rental_date | return_date
+-----------+-------------+-------------
+        54 | 2022-05-25  | 2022-06-01
+     11496 | 2022-02-14  | <span class="mk-hl">[NULL]</span></span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Rental 54 came back on June 1, 2022. Rental 11496 has <span class="d">no return date</span>: the DVD is not back.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="d">241</span> of the 51,805 rentals have NULL here.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p style="transform:translate(-1px, 0)">Tools print NULL differently: a blank, NULL, None. These slides print <span class="d">[NULL]</span>.</p></div></div>
+<p class="pn">3</p>
+
+</section>

@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l7-swap" id="l7-swap" style="gap:32px">
+<h2 class="q">Question: does the order of the two queries matter?</h2>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<p>Swap them: film 9 EXCEPT film 1. Same 7 actors? And if you swap the sides of a UNION or an INTERSECT?</p></div>
+<div class="box res" data-click="1"><p class="boxt">Answer</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> film_actor <span class="sq-k">WHERE</span> film_id = <span class="sq-n">9</span>
+<span class="sq-k">EXCEPT</span>
+<span class="sq-k">SELECT</span> actor_id <span class="sq-k">FROM</span> film_actor <span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>
+<span class="sq-k">ORDER BY</span> actor_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> actor_id
+----------
+       22
+       26
+       68</span></pre>
+<p><span class="w">Different actors</span>: the 6 only in film 9. UNION and INTERSECT give the same rows either way; <span class="w">EXCEPT does not</span>.</p></div>
+<p class="pn">166</p>
+
+</section>

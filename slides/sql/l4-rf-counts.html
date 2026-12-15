@@ -1,0 +1,38 @@
+<section class="v2 f40" data-slide="l4-rf-counts" id="l4-rf-counts" style="gap:18px">
+<h2 class="res">On the full tables: the four counts add up</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:630px;gap:8px"><p class="tl">JOIN</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> actor a
+<span class="sq-k">JOIN</span> customer c
+<span class="sq-k">ON</span> c.first_name = a.first_name;
+<span class="lv-out" data-out="1"> count
+-------
+   230</span></pre></div>
+<div class="col" style="width:630px;gap:8px"><p class="tl">LEFT JOIN</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> actor a
+<span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> customer c
+<span class="sq-k">ON</span> c.first_name = a.first_name;
+<span class="lv-out" data-out="2"> count
+-------
+   318</span></pre></div></div>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:630px;gap:8px"><p class="tl">RIGHT JOIN</p>
+<pre class="code s30" data-q="3"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> actor a
+<span class="sq-k">RIGHT</span> <span class="sq-k">JOIN</span> customer c
+<span class="sq-k">ON</span> c.first_name = a.first_name;
+<span class="lv-out" data-out="3"> count
+-------
+  1065</span></pre></div>
+<div class="col" style="width:630px;gap:8px"><p class="tl">FULL JOIN</p>
+<pre class="code s30" data-q="4"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> actor a
+<span class="sq-k">FULL</span> <span class="sq-k">JOIN</span> customer c
+<span class="sq-k">ON</span> c.first_name = a.first_name;
+<span class="lv-out" data-out="4"> count
+-------
+  1153</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>FULL = 230 pairs + <span class="d">88</span> unmatched actors + <span class="d">835</span> unmatched customers = 1,153.</p></div></div>
+<p class="pn">33</p>
+
+</section>

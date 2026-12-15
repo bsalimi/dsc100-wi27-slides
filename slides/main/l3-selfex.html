@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l3-selfex" id="l3-selfex" style="gap:40px">
+<h2 class="res">Same film, two roles: one actor per copy</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:600px;gap:8px"><p class="tl r">Two copies of film_actor, joined on the film</p>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> a.film_id
+<span class="sq-k">FROM</span> film_actor a
+  <span class="sq-k">JOIN</span> film_actor b
+    <span class="sq-k">ON</span> b.film_id = a.film_id
+<span class="sq-k">WHERE</span> a.actor_id = <span class="sq-n">1</span>
+  <span class="sq-k">AND</span> b.actor_id = <span class="sq-n">10</span>
+<span class="sq-k">ORDER BY</span> a.film_id;</pre><table class="res s30" data-out="1"><tr><th class="n">film_id</th></tr><tr><td class="n">1</td></tr><tr><td class="n">980</td></tr></table></div></div>
+<div class="col" style="width:620px;gap:8px"><p class="tl">Their titles</p>
+<div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> film_id, title
+<span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> film_id <span class="sq-k">IN</span> (<span class="sq-n">1</span>, <span class="sq-n">980</span>)
+<span class="sq-k">ORDER BY</span> film_id;</pre><table class="res s30" data-out="2"><tr><th class="n">film_id</th><th>title</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td></tr><tr><td class="n">980</td><td>WIZARD COLDBLOODED</td></tr></table></div></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>ON <span class="m">b.film_id = a.film_id</span>: the same film. WHERE gives each copy its <span class="d">role</span>: copy a is actor 1, copy b is actor 10.</p></div></div>
+<p class="pn">150</p>
+
+</section>

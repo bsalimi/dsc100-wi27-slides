@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l4-drop" id="l4-drop" style="gap:36px">
+<h2>An inner join drops rows that have no match</h2>
+<p class="ql">In plain English: every copy of films 32 and 33.</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, f.title, i.inventory_id
+<span class="sq-k">FROM</span> film f <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">WHERE</span> f.film_id <span class="sq-k">IN</span> (<span class="sq-n">32</span>, <span class="sq-n">33</span>)
+<span class="sq-k">ORDER BY</span> f.film_id, i.inventory_id;
+<span class="lv-out" data-out="1"> film_id |        title         | inventory_id
+---------+----------------------+--------------
+      32 | APOCALYPSE FLAMINGOS |          154
+      32 | APOCALYPSE FLAMINGOS |          155</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>The <span class="m">JOIN</span> from last lecture is an <span class="d">inner join</span> (INNER JOIN).</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Film 33, APOLLO TEEN, is in film but has <span class="w">no copies</span>, so no pair matches and it vanishes.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p><span class="d">42</span> of the 1,000 films have no copies; <span class="d">2</span> of the 999 customers never rented.</p></div></div>
+<p class="pn">9</p>
+
+</section>

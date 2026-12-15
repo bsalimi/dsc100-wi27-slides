@@ -1,0 +1,34 @@
+<section class="v2 f40" data-slide="l7-venn-ops" id="l7-venn-ops" style="gap:20px">
+<h2>Each operator keeps some of the regions (green)</h2>
+<div class="row" style="gap:33px;align-items:flex-start"><div class="col" style="width:410px;gap:6px"><svg height="390" viewbox="0 0 410 390" width="410" xmlns="http://www.w3.org/2000/svg">
+<g fill="#CFEBD8"><circle cx="150" cy="235" r="148"></circle><circle cx="260" cy="235" r="148"></circle></g>
+<circle cx="150" cy="235" fill="none" r="148" stroke="#1D4ED8" stroke-width="4"></circle>
+<circle cx="260" cy="235" fill="none" r="148" stroke="#6D28D9" stroke-width="4"></circle>
+<text fill="#1D4ED8" font-family="Inter, Arial" font-size="30" font-weight="600" text-anchor="middle" x="95" y="48">Film 1</text>
+<text fill="#6D28D9" font-family="Inter, Arial" font-size="30" font-weight="600" text-anchor="middle" x="315" y="48">Film 9</text>
+</svg>
+<p style="margin:0;font-size:40px"><span class="m">UNION</span>: <span class="r">16 actors</span></p>
+<p style="margin:0;font-size:36px">in either film: all three regions</p></div>
+<div class="col" style="width:410px;gap:6px"><svg height="390" viewbox="0 0 410 390" width="410" xmlns="http://www.w3.org/2000/svg">
+<clippath id="ca"><circle cx="150" cy="235" r="148"></circle></clippath><g clip-path="url(#ca)" fill="#CFEBD8"><circle cx="260" cy="235" r="148"></circle></g>
+<circle cx="150" cy="235" fill="none" r="148" stroke="#1D4ED8" stroke-width="4"></circle>
+<circle cx="260" cy="235" fill="none" r="148" stroke="#6D28D9" stroke-width="4"></circle>
+<text fill="#1D4ED8" font-family="Inter, Arial" font-size="30" font-weight="600" text-anchor="middle" x="95" y="48">Film 1</text>
+<text fill="#6D28D9" font-family="Inter, Arial" font-size="30" font-weight="600" text-anchor="middle" x="315" y="48">Film 9</text>
+</svg>
+<p style="margin:0;font-size:40px"><span class="m">INTERSECT</span>: <span class="r">3 actors</span></p>
+<p style="margin:0;font-size:36px">in both films: the overlap</p></div>
+<div class="col" style="width:410px;gap:6px"><svg height="390" viewbox="0 0 410 390" width="410" xmlns="http://www.w3.org/2000/svg">
+<clippath id="cb2"><circle cx="260" cy="235" r="148"></circle></clippath><g fill="#CFEBD8"><circle cx="150" cy="235" r="148"></circle></g><g clip-path="url(#cb2)" fill="#FFFFFF"><circle cx="150" cy="235" r="148"></circle></g>
+<circle cx="150" cy="235" fill="none" r="148" stroke="#1D4ED8" stroke-width="4"></circle>
+<circle cx="260" cy="235" fill="none" r="148" stroke="#6D28D9" stroke-width="4"></circle>
+<text fill="#1D4ED8" font-family="Inter, Arial" font-size="30" font-weight="600" text-anchor="middle" x="95" y="48">Film 1</text>
+<text fill="#6D28D9" font-family="Inter, Arial" font-size="30" font-weight="600" text-anchor="middle" x="315" y="48">Film 9</text>
+</svg>
+<p style="margin:0;font-size:40px"><span class="m">EXCEPT</span>: <span class="r">7 actors</span></p>
+<p style="margin:0;font-size:36px">in film 1, not in film 9</p></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">UNION</span>: 10 + 9 − 3 = <span class="r">16</span>. The 3 actors in the overlap are counted <span class="d">once</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Each result is a <span class="d">set</span>: no actor id appears in it twice.</p></div></div>
+<p class="pn">156</p>
+
+</section>

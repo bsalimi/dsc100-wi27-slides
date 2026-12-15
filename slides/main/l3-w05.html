@@ -1,0 +1,20 @@
+<section class="v2 f40" data-slide="l3-w05" id="l3-w05" style="gap:24px">
+<div class="titlerow"><h2 class="how">A join tests every pair of rows</h2><p class="step">Pair 5 of 12</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:520px;gap:8px"><p class="tl">film_actor sample</p>
+<div class="outblk"><table class="res s30"><tr><th class="n">actor_id</th><th class="n">film_id</th></tr><tr><td class="n">1</td><td class="n">1</td></tr><tr class="hl"><td class="n">10</td><td class="n">1</td></tr><tr><td class="n">1</td><td class="n">23</td></tr><tr><td class="n">1</td><td class="n">25</td></tr></table></div></div>
+<div class="col" style="width:760px;gap:8px"><p class="tl">film sample</p>
+<div class="outblk"><table class="res s30"><tr><th class="n">film_id</th><th>title</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td></tr><tr class="hl2"><td class="n">2</td><td>ACE GOLDFINGER</td></tr><tr><td class="n">23</td><td>ANACONDA CONFESSIONS</td></tr></table></div></div></div>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:640px;gap:12px"><p class="tl m">The query, and its loops</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.title
+<span class="sq-k">FROM</span> film_actor fa <span class="sq-k">JOIN</span> film f
+  <span class="sq-k">ON</span> f.film_id = fa.film_id
+<span class="sq-k">WHERE</span> fa.actor_id = <span class="sq-n">1</span>;</pre>
+<pre class="code s30">for each row fa in film_actor:
+    for each row f in film:
+        if f.film_id = fa.film_id
+           and fa.actor_id = 1:
+            output f.title</pre></div>
+<div class="col" data-click="1" style="width:636px;gap:10px"><p class="chk">f.film_id = fa.film_id → 2 = 1: <span class="w">false</span>. Skip this pair.</p><p class="tl r">Output so far</p><div style="min-height:190px"><div class="outblk"><table class="res s30"><tr><th>title</th></tr><tr><td>ACADEMY DINOSAUR</td></tr></table></div></div></div></div>
+<p class="pn">109</p>
+
+</section>

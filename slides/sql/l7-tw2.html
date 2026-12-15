@@ -1,0 +1,26 @@
+<section class="v2 f40" data-slide="l7-tw2" id="l7-tw2" style="gap:22px">
+<h2 class="res">UNION also removes the repeat: 5 rows</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:500px;gap:12px"><p class="tl">The two inputs</p>
+<div class="codebox"><pre class="code s30 seg"><span class="sq-k">SELECT</span> name <span class="sq-k">FROM</span> f1_cats;
+  name
+--------</pre><pre class="code s30 seg row-ok"> Games</pre><pre class="code s30 seg row-ok"> New</pre><pre class="code s30 seg row-ok"> Travel</pre></div>
+<div class="codebox"><pre class="code s30 seg"><span class="sq-k">SELECT</span> name <span class="sq-k">FROM</span> f9_cats;
+   name
+----------</pre><pre class="code s30 seg row-ok"> Children</pre><pre class="code s30 seg row-ok"> Horror</pre><pre class="code s30 seg"><span class="dim"> Travel</span></pre></div></div>
+<div class="col" style="width:760px;gap:8px"><p class="tl r">The query and its output</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> name <span class="sq-k">FROM</span> f1_cats
+<span class="sq-k">UNION</span>
+<span class="sq-k">SELECT</span> name <span class="sq-k">FROM</span> f9_cats
+<span class="sq-k">ORDER BY</span> name;
+<span class="lv-out" data-out="1">   name
+----------
+ Children
+ Games
+ Horror
+ New
+ Travel</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>Stack, then keep <span class="d">one copy</span> of each row: the second Travel is gone.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>UNION gives no promised order, so this query adds <span class="m">ORDER BY name</span>.</p></div></div>
+<p class="pn">159</p>
+
+</section>

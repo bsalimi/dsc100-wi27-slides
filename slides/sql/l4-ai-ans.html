@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l4-ai-ans" id="l4-ai-ans" style="gap:16px">
+<h2 class="res">The fix: filter the right table in ON, not WHERE</h2>
+<div class="box res"><p><span class="m">WHERE</span> runs after the join. Customer 1 has no rental that day, so r.rental_date is NULL, the test is UNKNOWN, and WHERE <span class="w">drops the row</span>: the LEFT JOIN became an inner join.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> c.customer_id, r.rental_id
+<span class="sq-k">FROM</span> customer c
+  <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> rental r <span class="sq-k">ON</span> r.customer_id = c.customer_id
+   <span class="sq-k">AND</span> r.rental_date &gt;= <span class="sq-s">'2026-07-04'</span>
+   <span class="sq-k">AND</span> r.rental_date &lt;  <span class="sq-s">'2026-07-05'</span>
+<span class="sq-k">ORDER BY</span> c.customer_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> customer_id | rental_id
+-------------+-----------
+           1 |    <span class="mk-hl">[NULL]</span>
+           2 |    <span class="mk-hl">[NULL]</span>
+           3 |    <span class="mk-hl">[NULL]</span></span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p style="transform:translate(4px, 0)">1,000 rows: 31 rentals by 30 customers (one rented twice), plus <span class="r">969 customers with [NULL]</span>.</p></div></div>
+<p class="take" data-click="1"><span class="r">Takeaway:</span> conditions on the right table of a LEFT JOIN go in ON.</p>
+<p class="pn">36</p>
+
+</section>

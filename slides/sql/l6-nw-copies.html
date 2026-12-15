@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l6-nw-copies" id="l6-nw-copies" style="gap:30px">
+<h2>First, the facts: where are each film's copies?</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> film_id, store_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> copies
+<span class="sq-k">FROM</span> inventory
+<span class="sq-k">WHERE</span> film_id <span class="sq-k">IN</span> (<span class="sq-n">1</span>, <span class="sq-n">14</span>, <span class="sq-n">20</span>)
+<span class="sq-k">GROUP BY</span> film_id, store_id
+<span class="sq-k">ORDER BY</span> film_id, store_id;
+<span class="lv-out" data-out="1"> film_id | store_id | copies
+---------+----------+--------
+       1 |        1 |      4
+       1 |        2 |      4
+      20 |        1 |      3</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Film 1: 4 copies at store 1 and <span class="d">4 at store 2</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Film 14: <span class="d">no row at all</span>. It has no copies.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>Film 20: 3 copies, <span class="d">all at store 1</span>.</p></div>
+<div class="b" data-click="3"><div class="sq"></div><p>So film 1 has counterexamples: its 4 copies at store 2.</p></div></div>
+<p class="pn">129</p>
+
+</section>

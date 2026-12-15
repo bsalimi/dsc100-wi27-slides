@@ -1,0 +1,19 @@
+{
+  "name": "dsc100-wi27-live",
+  "private": true,
+  "type": "module",
+  "description": "DSC 100 Winter 2027 slides, generated from the Claude Slides master decks, with live SQL on Pagila in the browser",
+  "scripts": {
+    "dev": "slidev",
+    "build": "node tools/build-all.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@slidev/cli": "^53.2.1",
+    "@slidev/theme-default": "^0.25.0",
+    "@supabase/supabase-js": "^2.120.1"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.66.0"
+  }
+}

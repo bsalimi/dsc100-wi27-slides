@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l3-dwalk" id="l3-dwalk" style="gap:14px">
+<h2 class="how">Checking the &lt; filter by hand on 3 rows</h2>
+<p class="tl">All actors named DAVIS</p>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> actor_id <span class="sq-k">AS</span> id, first_name, last_name
+<span class="sq-k">FROM</span> actor
+<span class="sq-k">WHERE</span> last_name = <span class="sq-s">'DAVIS'</span>
+<span class="sq-k">ORDER BY</span> actor_id;</pre><table class="res s30" data-out="1"><tr><th class="n">id</th><th>first_name</th><th>last_name</th></tr><tr><td class="n">4</td><td>JENNIFER</td><td>DAVIS</td></tr><tr><td class="n">101</td><td>SUSAN</td><td>DAVIS</td></tr><tr><td class="n">110</td><td>SUSAN</td><td>DAVIS</td></tr></table></div>
+<p class="tl m">Pairs of actors with the same last name, each pair once</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> a1.actor_id <span class="sq-k">AS</span> id1, a2.actor_id <span class="sq-k">AS</span> id2
+<span class="sq-k">FROM</span> actor a1 <span class="sq-k">JOIN</span> actor a2
+  <span class="sq-k">ON</span> a1.last_name = a2.last_name
+ <span class="sq-k">AND</span> a1.actor_id &lt; a2.actor_id
+<span class="sq-k">WHERE</span> a1.last_name = <span class="sq-s">'DAVIS'</span>;</pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Every pair has the same last name. Only <span class="m">a1.actor_id &lt; a2.actor_id</span> decides: 9 pairs to check.</p></div></div>
+<p class="pn">161</p>
+
+</section>

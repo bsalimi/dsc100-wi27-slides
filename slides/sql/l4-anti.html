@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l4-anti" id="l4-anti" style="gap:36px">
+<h2 class="how">Rows with no match: LEFT JOIN, then keep the NULLs</h2>
+<p class="ql">In plain English: the films with no copies.</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.film_id, f.title
+<span class="sq-k">FROM</span> film f <span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">WHERE</span> i.inventory_id <span class="sq-k">IS</span> <span class="sq-k">NULL</span>
+<span class="sq-k">ORDER BY</span> f.film_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> film_id |     title
+---------+----------------
+      14 | ALICE FANTASIA
+      33 | <span class="mk-hl">APOLLO TEEN</span>
+      36 | ARGONAUTS TOWN</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="d">42</span> films. Test the right table's <span class="d">key</span>: it is never NULL in a real row, so NULL means <span class="r">no match</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>The join runs first; then <span class="m">WHERE</span> keeps the padded rows.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> to find rows with no match, LEFT JOIN and test the right key IS NULL.</p>
+<p class="pn">22</p>
+
+</section>

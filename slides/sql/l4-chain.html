@@ -1,0 +1,31 @@
+<section class="v2 f40" data-slide="l4-chain" id="l4-chain" style="gap:34px">
+<h2 class="res">Answer: 958. The plain JOIN after it drops the padded films</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:630px;gap:8px"><p class="tl w">LEFT, then JOIN</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span>
+             f.film_id)
+<span class="sq-k">FROM</span> film f
+<span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">JOIN</span> rental r
+  <span class="sq-k">ON</span> r.inventory_id
+   = i.inventory_id;
+<span class="lv-out" data-out="1"> count
+-------
+   958</span></pre></div>
+<div class="col" style="width:630px;gap:8px"><p class="tl r">LEFT, then LEFT</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span>
+             f.film_id)
+<span class="sq-k">FROM</span> film f
+<span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> inventory i
+  <span class="sq-k">ON</span> i.film_id = f.film_id
+<span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> rental r
+  <span class="sq-k">ON</span> r.inventory_id
+   = i.inventory_id;
+<span class="lv-out" data-out="2"> count
+-------
+  1000</span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>The 42 films with no copy are padded: i.inventory_id is <span class="d">[NULL]</span>. NULL matches no rental, so the <span class="w">inner</span> JOIN drops them.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Rows: 51,805 vs 51,847. Every later join that uses the padded table's columns must be <span class="m">LEFT</span> too.</p></div></div>
+<p class="pn">25</p>
+
+</section>

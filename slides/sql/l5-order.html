@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l5-order" id="l5-order" style="gap:30px">
+<h2 class="how">Read a grouped query in this order</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> customer_id, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> rentals <span class="sq-c">-- 5</span>
+<span class="sq-k">FROM</span> rental                             <span class="sq-c">-- 1</span>
+<span class="sq-k">WHERE</span> rental_date &gt;= <span class="sq-s">'2026-01-01'</span>       <span class="sq-c">-- 2</span>
+<span class="sq-k">GROUP BY</span> customer_id                    <span class="sq-c">-- 3</span>
+<span class="sq-k">HAVING</span> <span class="sq-f">COUNT</span>(*) &gt;= <span class="sq-n">10</span>                   <span class="sq-c">-- 4</span>
+<span class="sq-k">ORDER BY</span> rentals <span class="sq-k">DESC</span>, customer_id      <span class="sq-c">-- 6</span>
+<span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;                                <span class="sq-c">-- 7</span>
+ customer_id | rentals
+-------------+---------
+         288 |      14
+         351 |      13
+         380 |      13</pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">1–4</span>: FROM and WHERE work on rows; GROUP BY makes groups; HAVING keeps some groups.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="m">5–7</span>: compute each row, sort, keep 3. HAVING can't use the name <span class="d">rentals</span>; ORDER BY can.</p></div></div>
+<p class="pn">65</p>
+
+</section>

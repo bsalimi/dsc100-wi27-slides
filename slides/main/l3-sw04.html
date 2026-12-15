@@ -1,0 +1,21 @@
+<section class="v2 f40" data-slide="l3-sw04" id="l3-sw04" style="gap:24px">
+<div class="titlerow"><h2 class="how">A self join tests every pair of rows</h2><p class="step">Pair 4 of 9</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:630px;gap:8px"><p class="tl">copy a</p>
+<div class="outblk"><table class="res s30"><tr><th class="n">actor_id</th><th class="n">film_id</th></tr><tr><td class="n">10</td><td class="n">1</td></tr><tr class="hl"><td class="n">20</td><td class="n">1</td></tr><tr><td class="n">10</td><td class="n">9</td></tr></table></div></div>
+<div class="col" style="width:630px;gap:8px"><p class="tl">copy b</p>
+<div class="outblk"><table class="res s30"><tr><th class="n">actor_id</th><th class="n">film_id</th></tr><tr class="hl2"><td class="n">10</td><td class="n">1</td></tr><tr><td class="n">20</td><td class="n">1</td></tr><tr><td class="n">10</td><td class="n">9</td></tr></table></div></div></div>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:704px;gap:12px"><p class="tl m">The query, and its loops</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> a.actor_id
+<span class="sq-k">FROM</span> film_actor a <span class="sq-k">JOIN</span> film_actor b
+  <span class="sq-k">ON</span> b.actor_id = a.actor_id
+<span class="sq-k">WHERE</span> a.film_id = <span class="sq-n">1</span> <span class="sq-k">AND</span> b.film_id = <span class="sq-n">9</span>;</pre>
+<pre class="code s30">for each row a in film_actor:
+  for each row b in film_actor:
+    if b.actor_id = a.actor_id
+      and a.film_id = 1
+      and b.film_id = 9:
+      output a.actor_id</pre></div>
+<div class="col" data-click="1" style="width:572px;gap:12px"><p class="chk">Same actor? b.actor_id = a.actor_id → 10 = 20: <span class="w">false</span>. Skip.</p><p class="tl r">Output so far</p><div style="min-height:150px"><div class="outblk"><table class="res s30"><tr><th class="n">actor_id</th></tr><tr><td class="n">10</td></tr></table></div></div></div></div>
+<p class="pn">141</p>
+
+</section>

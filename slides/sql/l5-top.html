@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l5-top" id="l5-top" style="gap:34px">
+<h2 class="res">Answer: CAT CONEHEADS, rented 123 times</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> i.film_id, f.title, <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> rentals
+<span class="sq-k">FROM</span> rental r
+<span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.inventory_id = r.inventory_id
+<span class="sq-k">JOIN</span> film f <span class="sq-k">ON</span> f.film_id = i.film_id
+<span class="sq-k">GROUP BY</span> i.film_id, f.title
+<span class="sq-k">ORDER BY</span> rentals <span class="sq-k">DESC</span>
+<span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1"> film_id |     title      | rentals
+---------+----------------+---------
+     127 | CAT CONEHEADS  |     123
+     220 | DEER VIRGINIAN |     112
+     609 | MUSCLE BRIGHT  |     107</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">ORDER BY rentals DESC</span> sorts by the count, largest first; LIMIT 3 keeps the top three.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="m">title</span> is in SELECT, so it must be grouped; film_id keeps two films with the same title apart.</p></div></div>
+<p class="pn">78</p>
+
+</section>

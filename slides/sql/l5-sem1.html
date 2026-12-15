@@ -1,0 +1,27 @@
+<section class="v2 f40" data-slide="l5-sem1" id="l5-sem1" style="gap:24px">
+<h2 class="how">Run it one clause at a time. Steps 1 and 2: FROM, then WHERE</h2>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:560px;gap:8px"><p class="tl">1. FROM rental</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> rental;
+<span class="lv-out" data-out="1"> count
+-------
+ 51805</span></pre></div>
+<div class="col" style="width:704px;gap:8px"><p class="tl">2. WHERE: only 2026</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date &gt;= <span class="sq-s">'2026-01-01'</span>;
+<span class="lv-out" data-out="2"> count
+-------
+  5293</span></pre></div></div>
+<p class="tl m">A few of the rows that pass WHERE</p>
+<pre class="code s30" data-q="3"><span class="sq-k">SELECT</span> rental_id, customer_id, rental_date::date
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> rental_date &gt;= <span class="sq-s">'2026-01-01'</span>
+<span class="sq-k">ORDER BY</span> rental_id <span class="sq-k">LIMIT</span> <span class="sq-n">2</span>;
+<span class="lv-out" data-out="3"> rental_id | customer_id | rental_date
+-----------+-------------+-------------
+     82267 |         562 | 2026-01-01
+     82268 |         414 | 2026-01-01</span></pre>
+<p class="pn">66</p>
+
+</section>

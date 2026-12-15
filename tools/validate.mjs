@@ -1,0 +1,60 @@
+// Run every SQL block of the master decks on the in-browser database (PGlite + Pagila)
+// and compare with the result printed on the master slide.
+// Writes data/live.json (results the site may generate live) and data/check-report.md.
+import fs from 'node:fs'
+import { loadDb } from './db-node.mjs'
+import { compareStatic, hasOrderBy } from '../components/lib/format.js'
+import { runGuarded } from '../components/lib/runner.js'
+import { resultHash } from '../components/lib/check.js'
+const qs = JSON.parse(fs.readFileSync(new URL('../data/queries.json', import.meta.url)))
+const db = await loadDb()
+await db.exec(fs.readFileSync(new URL('../data/setup.sql', import.meta.url), 'utf8'))
+async function run(sql) { return runGuarded(db, sql) }
+const verified = {}, report = []
+let ok = 0, bad = 0, err = 0, plain = 0
+for (const q of qs) {
+  const key = `${q.deck}/${q.slide}/${q.k}`
+  let r, e = ''
+  if (process.env.TRACE) console.error(key)
+  try { r = await run(q.sql) } catch (x) { e = x.message }
+  if (q.mode === 'none') { plain++; if (e) report.push(`- ${key} (no result on slide) errors: ${e}`); continue }
+  if (q.mode === 'error') {
+    const want = q.static.error.replace(/^ERROR:\s*/, '').trim()
+    if (e && e.trim() === want) { ok++; verified[key] = { mode: 'error' } } else { bad++; report.push(`- **${key}** expected error "${want}", got ${e ? `"${e}"` : 'no error'}`) }
+    continue
+  }
+  if (e) { err++; report.push(`- **${key}** error: ${e}`); continue }
+  if (q.mode === 'list') {
+    const live = r.rows.map(x => String(x[0])), want = q.static.items
+    const same = hasOrderBy(q.sql) ? live.join(',') === want.join(',') : [...live].sort().join(',') === [...want].sort().join(',')
+    if (same && r.cols.length === 1) { ok++; verified[key] = { mode: 'list', perLine: q.static.perLine, hl: q.hlTexts || [] } } else { bad++; report.push(`- **${key}** list differs: slide ${want.join(', ')} vs live ${live.join(', ')}`) }
+    continue
+  }
+  if (r.more || r.total > r.rows.length) { bad++; report.push(`- **${key}** result too large to compare (${r.total} rows)`); continue }
+  const why = compareStatic(q.static, r.cols, r.rows, hasOrderBy(q.sql))
+  if (why) { bad++; report.push(`- **${key}** ${why}`); continue }
+  ok++
+  verified[key] = q.mode === 'table'
+    ? { mode: 'table', shown: q.static.rows.length, footer: !!q.static.footer, numCols: q.static.numCols, rowCls: Object.fromEntries(q.static.rows.map((row, i) => [row.join('|'), q.static.rowCls[i]]).filter(x => x[1])), hl: q.hlTexts || [] }
+    : { mode: 'psql', shown: q.static.rows.length, footer: !!q.static.footer, hl: q.hlTexts || [], lineCls: q.lineCls || {} }
+}
+const quizzes = JSON.parse(fs.readFileSync(new URL('../data/quizzes.json', import.meta.url)))
+const answers = {}
+for (const qz of quizzes) {
+  if (qz.type !== 'sql' || !qz.answerSql) continue
+  try {
+    const r = await run(qz.answerSql)
+    if (r.more || r.total > r.rows.length) { report.push(`- **${qz.id}** answer result too large to fingerprint`); continue }
+    answers[qz.id] = { hash: await resultHash(r), ncols: r.cols.length, nrows: r.rows.length }
+    const noLimit = qz.answerSql.replace(/\s+LIMIT\s+\d+\s*;?\s*$/i, ';')
+    if (noLimit !== qz.answerSql) {
+      const r2 = await run(noLimit)
+      if (!r2.more) Object.assign(answers[qz.id], { alt: await resultHash(r2), altRows: r2.rows.length })
+    }
+  } catch (x) { report.push(`- **${qz.id}** answer query fails: ${x.message}`) }
+}
+fs.writeFileSync(new URL('../data/answers.json', import.meta.url), JSON.stringify(answers))
+console.log('answers', Object.keys(answers).length)
+fs.writeFileSync(new URL('../data/live.json', import.meta.url), JSON.stringify(verified))
+fs.writeFileSync(new URL('../data/check-report.md', import.meta.url), `# SQL check\n\n${ok} results match the master slides and are generated live; ${bad} differ; ${err} fail to run; ${plain} blocks have no printed result.\n\n${report.join('\n')}\n`)
+console.log({ ok, bad, err, plain })

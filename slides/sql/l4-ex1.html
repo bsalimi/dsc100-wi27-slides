@@ -1,0 +1,20 @@
+<section class="v2 f40" data-quiz='{"type": "sql", "id": "sql/l4-ex1"}' data-slide="l4-ex1" id="l4-ex1" style="gap:32px">
+<h2 class="q">Your turn: addresses with no second line</h2>
+<div class="box q"><p class="boxt">Write it in the class environment (5 minutes, ungraded)</p>
+<p>Which addresses have no second line, address2? List address_id and address with each test. How many rows each?</p>
+<pre class="code s30"><span class="sq-k">WHERE</span> address2 <span class="sq-k">IS</span> <span class="sq-k">NULL</span>
+<span class="sq-k">WHERE</span> address2 = <span class="sq-s">''</span></pre></div>
+<div class="col" data-click="1" style="gap:16px">
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> address_id, address <span class="sq-k">FROM</span> address
+<span class="sq-k">WHERE</span> address2 <span class="sq-k">IS</span> <span class="sq-k">NULL</span> <span class="sq-k">ORDER BY</span> address_id;
+<span class="lv-out" data-out="1"> address_id |       address
+------------+----------------------
+          1 | 47 MySakila Drive
+          2 | 28 MySQL Boulevard
+          3 | 23 Workhaven Lane
+          4 | 1411 Lillydale Drive</span></pre>
+<div class="box res"><p>IS NULL: <span class="r">4 rows</span>. The empty-string test: <span class="r">999 rows</span>. Test for both.</p></div>
+</div>
+<p class="pn">8</p>
+
+</section>

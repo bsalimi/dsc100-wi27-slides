@@ -1,0 +1,191 @@
+[
+ {
+  "type": "sql",
+  "id": "main/l2-like-q",
+  "deck": "main",
+  "slide": "l2-like-q",
+  "answerFrom": "main/l2-like-ans/1",
+  "answerSql": "SELECT COUNT(*)\nFROM film\nWHERE description LIKE '%Astronaut%';"
+ },
+ {
+  "type": "sql",
+  "id": "main/l2-ex",
+  "deck": "main",
+  "slide": "l2-ex"
+ },
+ {
+  "type": "poll",
+  "options": [
+   "a",
+   "b",
+   "c"
+  ],
+  "id": "main/l3-natural-q",
+  "deck": "main",
+  "slide": "l3-natural-q"
+ },
+ {
+  "type": "sql",
+  "id": "main/l3-ex",
+  "deck": "main",
+  "slide": "l3-ex",
+  "answerFrom": "main/l3-ex/1",
+  "answerSql": "SELECT c.first_name, c.last_name, r.rental_date::date\nFROM rental r\n  JOIN customer c ON c.customer_id = r.customer_id\nWHERE r.inventory_id = 2787\nORDER BY r.rental_date LIMIT 3;"
+ },
+ {
+  "type": "sql",
+  "id": "main/l3-ex3",
+  "deck": "main",
+  "slide": "l3-ex3",
+  "answerFrom": "main/l3-ex3/1",
+  "answerSql": "SELECT DISTINCT c.name\nFROM rental r\n  JOIN inventory i ON i.inventory_id = r.inventory_id\n  JOIN film_category fc ON fc.film_id = i.film_id\n  JOIN category c ON c.category_id = fc.category_id\nWHERE r.customer_id = 291\nORDER BY c.name LIMIT 3;"
+ },
+ {
+  "type": "sql",
+  "id": "main/l3-selfex-q",
+  "deck": "main",
+  "slide": "l3-selfex-q",
+  "answerFrom": "main/l3-selfex/1",
+  "answerSql": "SELECT a.film_id\nFROM film_actor a\n  JOIN film_actor b\n    ON b.film_id = a.film_id\nWHERE a.actor_id = 1\n  AND b.actor_id = 10\nORDER BY a.film_id;"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l4-ex1",
+  "deck": "sql",
+  "slide": "l4-ex1",
+  "answerFrom": "sql/l4-ex1/1",
+  "answerSql": "SELECT address_id, address FROM address\nWHERE address2 IS NULL ORDER BY address_id;"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l4-ex2",
+  "deck": "sql",
+  "slide": "l4-ex2",
+  "answerFrom": "sql/l4-ex2/1",
+  "answerSql": "SELECT c.customer_id, c.first_name, c.last_name\nFROM customer c LEFT JOIN rental r\n  ON r.customer_id = c.customer_id\nWHERE r.rental_id IS NULL\nORDER BY c.customer_id;"
+ },
+ {
+  "type": "poll",
+  "options": [
+   "a",
+   "b",
+   "c"
+  ],
+  "id": "sql/l4-chain-q",
+  "deck": "sql",
+  "slide": "l4-chain-q"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l5-top-q",
+  "deck": "sql",
+  "slide": "l5-top-q",
+  "answerFrom": "sql/l5-top/1",
+  "answerSql": "SELECT i.film_id, f.title, COUNT(*) AS rentals\nFROM rental r\nJOIN inventory i ON i.inventory_id = r.inventory_id\nJOIN film f ON f.film_id = i.film_id\nGROUP BY i.film_id, f.title\nORDER BY rentals DESC\nLIMIT 3;"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l5-big-q",
+  "deck": "sql",
+  "slide": "l5-big-q",
+  "answerFrom": "sql/l5-big/1",
+  "answerSql": "SELECT customer_id, SUM(amount) AS total\nFROM payment\nGROUP BY customer_id\nHAVING SUM(amount) > 320\nORDER BY total DESC;"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l5-ex",
+  "deck": "sql",
+  "slide": "l5-ex",
+  "answerFrom": "sql/l5-ex-ans/1",
+  "answerSql": "SELECT f.film_id, f.title,\n       COUNT(r.rental_id) AS rentals\nFROM film f\n  LEFT JOIN inventory i\n    ON i.film_id = f.film_id\n  LEFT JOIN rental r\n    ON r.inventory_id = i.inventory_id\nWHERE f.film_id BETWEEN 31 AND 35\nGROUP BY f.film_id, f.title\nORDER BY f.film_id;"
+ },
+ {
+  "type": "poll",
+  "options": [
+   "a",
+   "b",
+   "c"
+  ],
+  "id": "sql/l6-one",
+  "deck": "sql",
+  "slide": "l6-one"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l6-ex1",
+  "deck": "sql",
+  "slide": "l6-ex1",
+  "answerFrom": "sql/l6-ex1/1",
+  "answerSql": "SELECT first_name, last_name FROM customer\nWHERE customer_id IN\n  (SELECT r.customer_id FROM rental r\n     JOIN inventory i ON i.inventory_id = r.inventory_id\n   WHERE i.film_id = 611)\nORDER BY last_name, first_name LIMIT 3;"
+ },
+ {
+  "type": "poll",
+  "options": [
+   "a",
+   "b"
+  ],
+  "id": "sql/l6-unnest-q",
+  "deck": "sql",
+  "slide": "l6-unnest-q"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l6-ex-sel",
+  "deck": "sql",
+  "slide": "l6-ex-sel",
+  "answerFrom": "sql/l6-ex-sel-ans/1",
+  "answerSql": "SELECT c.customer_id,\n  (SELECT COUNT(*) FROM payment p\n   WHERE p.customer_id\n       = c.customer_id) AS n\nFROM customer c\nWHERE c.customer_id\n      IN (291, 647, 978)\nORDER BY c.customer_id;"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l6-ex2",
+  "deck": "sql",
+  "slide": "l6-ex2",
+  "answerFrom": "sql/l6-ex2/1",
+  "answerSql": "SELECT f.film_id, f.title FROM film f\nWHERE NOT EXISTS\n  (SELECT 1 FROM inventory i JOIN rental r\n     ON r.inventory_id = i.inventory_id\n   WHERE i.film_id = f.film_id\n     AND r.rental_date >= '2025-01-01'\n     AND r.rental_date <  '2026-01-01')\nORDER BY f.film_id LIMIT 3;"
+ },
+ {
+  "type": "poll",
+  "options": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "id": "sql/l6-mono-q",
+  "deck": "sql",
+  "slide": "l6-mono-q"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l7-lost-q",
+  "deck": "sql",
+  "slide": "l7-lost-q",
+  "answerFrom": "sql/l7-lost/1",
+  "answerSql": "SELECT customer_id FROM rental\nWHERE rental_date >= '2022-07-01'\n  AND rental_date <  '2022-08-01'\nEXCEPT\nSELECT customer_id FROM rental\nWHERE rental_date >= '2022-08-01'\n  AND rental_date <  '2022-09-01';"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l7-new-q",
+  "deck": "sql",
+  "slide": "l7-new-q",
+  "answerFrom": "sql/l7-new/1",
+  "answerSql": "SELECT customer_id FROM rental\nWHERE rental_date >= '2022-10-01'\n  AND rental_date <  '2022-11-01'\nEXCEPT\nSELECT customer_id FROM rental\nWHERE rental_date < '2022-10-01'\nORDER BY customer_id LIMIT 3;"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l7-ex",
+  "deck": "sql",
+  "slide": "l7-ex",
+  "answerFrom": "sql/l7-ex/1",
+  "answerSql": "SELECT COUNT(*) FROM (\n  SELECT customer_id FROM customer\n  EXCEPT\n  SELECT customer_id FROM rental\n  WHERE return_date IS NULL) AS t;"
+ },
+ {
+  "type": "sql",
+  "id": "sql/l7-ex2",
+  "deck": "sql",
+  "slide": "l7-ex2",
+  "answerFrom": "sql/l7-ex2/1",
+  "answerSql": "SELECT COUNT(*) FROM (\n  SELECT customer_id FROM customer\n  EXCEPT\n  SELECT customer_id FROM payment\n  WHERE amount < 0.99) AS t;"
+ }
+]

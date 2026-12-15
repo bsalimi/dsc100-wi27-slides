@@ -1,0 +1,17 @@
+<section class="v2 f40" data-slide="l7-every-bug" id="l7-every-bug" style="gap:40px">
+<h2 class="res">Answer: the subquery made its own f</h2>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="m">FROM inventory i, film f</span> inside the subquery declares a <span class="w">new f</span>. Inside, f means that inner film.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>So the subquery <span class="w">ignores the outer film</span>: is any copy anywhere outside store 1? Yes, so NOT EXISTS is FALSE every time.</p></div></div>
+<p class="tl r">The fix: drop film from the subquery, so f is the outer film again</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> film f
+<span class="sq-k">WHERE</span> <span class="sq-k">NOT</span> <span class="sq-k">EXISTS</span>
+ (<span class="sq-k">SELECT</span> <span class="sq-n">1</span> <span class="sq-k">FROM</span> inventory i
+  <span class="sq-k">WHERE</span> i.film_id = f.film_id
+    <span class="sq-k">AND</span> i.store_id &lt;&gt; <span class="sq-n">1</span>);
+<span class="lv-out" data-out="1"> count
+-------
+   238</span></pre>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> in a correlated subquery, don't re-declare the outer alias.</p>
+<p class="pn">181</p>
+
+</section>

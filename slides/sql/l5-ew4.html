@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l5-ew4" id="l5-ew4" style="gap:30px">
+<h2 class="res">An empty group's SUM is NULL, not 0</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> c.customer_id, <span class="sq-f">COUNT</span>(p.payment_id) <span class="sq-k">AS</span> payments,
+       <span class="sq-f">SUM</span>(p.amount) <span class="sq-k">AS</span> total
+<span class="sq-k">FROM</span> customer c
+<span class="sq-k">LEFT</span> <span class="sq-k">JOIN</span> payment p <span class="sq-k">ON</span> p.customer_id = c.customer_id
+<span class="sq-k">WHERE</span> c.customer_id <span class="sq-k">IN</span> (<span class="sq-n">646</span>, <span class="sq-n">647</span>, <span class="sq-n">648</span>)
+<span class="sq-k">GROUP BY</span> c.customer_id
+<span class="sq-k">ORDER BY</span> c.customer_id;
+<span class="lv-out" data-out="1"> customer_id | payments | total
+-------------+----------+--------
+         646 |       19 |  46.81
+         647 |        0 | <span class="mk-hl">[NULL]</span>
+         648 |        9 |  22.91</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>Customer 647 paid nothing: <span class="m">COUNT</span> gives <span class="r">0</span>, but <span class="m">SUM</span> gives <span class="w">[NULL]</span>, not $0.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>The quick check from the start of the lecture: of no values, SUM, AVG, MIN and MAX are NULL.</p></div></div>
+<p class="pn">76</p>
+
+</section>

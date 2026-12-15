@@ -1,0 +1,25 @@
+<section class="v2 f40" data-slide="l6-atmost-q" id="l6-atmost-q" style="gap:44px">
+<h2 class="q">Question: what does each query return?</h2>
+<div class="box q"><p class="boxt">Think for a minute, then vote</p>
+<p>Say each one in plain English. Do they return the same actors? (Action is category 1.)</p></div>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:640px;gap:8px"><p class="tl">Query 1: a count in WHERE</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> a.actor_id <span class="sq-k">FROM</span> actor a
+<span class="sq-k">WHERE</span> <span class="sq-n">2</span> &gt;=
+ (<span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+  <span class="sq-k">FROM</span> film_actor fa
+  <span class="sq-k">JOIN</span> film_category fc
+    <span class="sq-k">ON</span> fc.film_id = fa.film_id
+  <span class="sq-k">WHERE</span> fa.actor_id = a.actor_id
+    <span class="sq-k">AND</span> fc.category_id = <span class="sq-n">1</span>);</pre></div>
+<div class="col" style="width:620px;gap:8px"><p class="tl">Query 2: GROUP BY and HAVING</p>
+<pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> fa.actor_id
+<span class="sq-k">FROM</span> film_actor fa
+<span class="sq-k">JOIN</span> film_category fc
+  <span class="sq-k">ON</span> fc.film_id = fa.film_id
+<span class="sq-k">WHERE</span> fc.category_id = <span class="sq-n">1</span>
+<span class="sq-k">GROUP BY</span> fa.actor_id
+<span class="sq-k">HAVING</span> <span class="sq-f">COUNT</span>(*) &lt;= <span class="sq-n">2</span>;</pre></div></div>
+<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: what does each query do with an actor who has <span class="d">no</span> Action film?</p></div></div>
+<p class="pn">137</p>
+
+</section>

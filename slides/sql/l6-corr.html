@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l6-corr" id="l6-corr" style="gap:32px">
+<h2>A correlated subquery uses the outer row</h2>
+<div class="box know"><p>A <span class="d">correlated</span> subquery uses a column of the outer query's current row, so its value can change from row to row.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> f.title, f.rating, f.length
+<span class="sq-k">FROM</span> film f
+<span class="sq-k">WHERE</span> f.length &gt;
+  (<span class="sq-k">SELECT</span> <span class="sq-f">AVG</span>(f2.length) <span class="sq-k">FROM</span> film f2
+   <span class="sq-k">WHERE</span> f2.rating = f.rating)
+<span class="sq-k">ORDER BY</span> f.length, f.title <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;
+<span class="lv-out" data-out="1">       title        | rating | length
+--------------------+--------+--------
+ CAT CONEHEADS      | G      |    112
+ JAWS HARRY         | G      |    112
+ WATERSHIP FRONTIER | G      |    112</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p><span class="d">f.rating</span> belongs to the outer film: the average of <span class="d">its own</span> rating.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>497 films pass. These beat G's 111.1 but not 115.27.</p></div></div>
+<p class="pn">98</p>
+
+</section>

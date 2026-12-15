@@ -1,0 +1,43 @@
+/* Lives inside each slide's shadow root, after the deck's own CSS */
+.dk { position: absolute; inset: 0; }
+.dk > section { position: absolute; left: 0; top: 0; width: 1440px; height: 1080px; overflow: hidden; margin: 0; }
+aside { display: none; }
+[data-click] { transition: opacity 0.3s ease; }
+.dk-hidden { opacity: 0 !important; pointer-events: none; }
+.lv-pending { visibility: hidden; }
+.lv-sql { outline: none; caret-color: #1D4ED8; }
+pre.lv-editing { box-shadow: 0 0 0 3px #BFD0FA; }
+.lv-bar { position: absolute; top: 6px; right: 6px; display: flex; gap: 6px; opacity: 0.45; transition: opacity 0.2s; z-index: 5; }
+pre:hover > .lv-bar, .lv-bar.on { opacity: 1; }
+.lv-btn { font: 600 18px/1 Inter, Arial, sans-serif; border: 1px solid #BFD0FA; background: #EFF4FF; color: #1D4ED8; border-radius: 8px; padding: 6px 10px; cursor: pointer; white-space: nowrap; }
+.lv-btn:hover { background: #DCE7FF; }
+.lv-btn.ghost { background: #FFFFFF; border-color: #D3D7DE; color: #676D7A; }
+.lv-btn[disabled] { opacity: 0.6; cursor: progress; }
+.lv-panel { position: absolute; left: 72px; right: 72px; bottom: 28px; max-height: 560px; overflow: auto; background: #FFFFFF; border: 2px solid #BFD0FA; border-radius: 14px; box-shadow: 0 12px 40px rgba(23, 32, 51, 0.18); padding: 14px 20px 16px; z-index: 30; }
+.lv-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 600 22px/1.2 Inter, Arial, sans-serif; color: #1D4ED8; margin: 0 0 10px; }
+.lv-note { font: 400 22px/1.3 Inter, Arial, sans-serif !important; color: #676D7A !important; margin: 8px 0 0 !important; }
+.lv-err { font: 500 24px/1.35 'Roboto Mono', monospace; color: #B91C1C; white-space: pre-wrap; margin: 0; }
+.lv-status { position: absolute; left: 72px; bottom: 18px; font: 500 18px Inter, Arial, sans-serif; color: #676D7A; z-index: 30; }
+.print .lv-bar, .print .lv-status { display: none; }
+.qz-bar { position: absolute; left: 72px; bottom: 14px; display: flex; align-items: center; gap: 10px; z-index: 25; font: 500 20px/1.2 Inter, Arial, sans-serif; color: #4B5363; }
+.qz-label { font-weight: 600; color: #172033; }
+.qz-opt, .qz-btn { font: 600 20px/1 Inter, Arial, sans-serif; border: 1px solid #D3D7DE; background: #F3F4F6; color: #172033; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.qz-opt.on { background: #EEF8F1; border-color: #166534; color: #166534; }
+.qz-btn { background: #EFF4FF; border-color: #BFD0FA; color: #1D4ED8; }
+.qz-btn.ghost { background: #FFFFFF; border-color: #D3D7DE; color: #4B5363; }
+.qz-link { font: 500 18px Inter, Arial, sans-serif; background: none; border: 0; color: #1D4ED8; cursor: pointer; text-decoration: underline; padding: 0 0 0 8px; }
+.qz-status { color: #166534; font-weight: 600; }
+.qz-auth { font-size: 18px; color: #676D7A; }
+.qz-pop { position: absolute; left: 72px; bottom: 70px; width: 560px; background: #FFFFFF; border: 2px solid #D3D7DE; border-radius: 14px; box-shadow: 0 12px 40px rgba(23, 32, 51, 0.18); padding: 14px 18px; z-index: 26; }
+.qz-row { display: flex; align-items: center; gap: 12px; margin: 6px 0; font: 600 22px Inter, Arial, sans-serif !important; color: #172033; }
+.qz-k { width: 90px; }
+.qz-track { flex: 1; height: 22px; background: #F3F4F6; border-radius: 6px; overflow: hidden; }
+.qz-fill { display: block; height: 100%; background: #6D28D9; }
+.qz-n { width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+.qz-note { font: 400 20px/1.3 Inter, Arial, sans-serif !important; color: #676D7A !important; margin: 0 0 6px !important; }
+.qz-panel { top: auto; bottom: 80px; height: 600px; max-height: none; display: flex; flex-direction: column; gap: 10px; }
+.qz-code { margin: 0; min-height: 150px; }
+.qz-actions { display: flex; gap: 10px; }
+.qz-out { overflow: auto; }
+.qz-ok { font: 600 22px Inter, Arial, sans-serif !important; color: #166534 !important; margin: 0 0 8px !important; }
+.qz-no { font: 600 22px Inter, Arial, sans-serif !important; color: #854D0E !important; margin: 0 0 8px !important; }

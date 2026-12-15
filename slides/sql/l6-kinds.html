@@ -1,0 +1,16 @@
+<section class="v2 f40" data-slide="l6-kinds" id="l6-kinds" style="gap:44px">
+<h2>A subquery can sit in SELECT, FROM or WHERE</h2>
+<p class="tl">The three places, in one sketch (not a runnable query)</p>
+<pre class="code s30" data-norun="1" data-q="1"><span class="sq-k">SELECT</span> f.title,
+  (<span class="sq-k">SELECT</span> ...) <span class="sq-k">AS</span> x     <span class="sq-c">-- one value per row</span>
+<span class="sq-k">FROM</span> film f,
+  (<span class="sq-k">SELECT</span> ...) <span class="sq-k">AS</span> t     <span class="sq-c">-- a table</span>
+<span class="sq-k">WHERE</span> f.film_id <span class="sq-k">IN</span>
+  (<span class="sq-k">SELECT</span> ...);         <span class="sq-c">-- a test</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>In <span class="m">SELECT</span>: <span class="d">one value</span> for each output row.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>In <span class="m">FROM</span>: a <span class="d">table</span> the outer query reads. A subquery can even contain another.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>In <span class="m">WHERE</span> or <span class="m">HAVING</span>: a value to compare, or a <span class="d">list to test</span>.</p></div>
+<div class="b" data-click="3"><div class="sq"></div><p>Rule of thumb: if a query <span class="d">without</span> a subquery says the same thing, prefer it. Sometimes none can.</p></div></div>
+<p class="pn">93</p>
+
+</section>

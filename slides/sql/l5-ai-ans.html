@@ -1,0 +1,18 @@
+<section class="v2 f40" data-slide="l5-ai-ans" id="l5-ai-ans" style="gap:26px">
+<h2 class="res">The fix: count each rental once</h2>
+<div class="box res"><p>FAMILY SWEET is in <span class="d">both Children and Family</span>, so each of its 91 rentals joins to <span class="w">two rows</span>. <span class="m">COUNT(*)</span> counts rows, not rentals.</p></div>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> join_rows,
+       <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> r.rental_id) <span class="sq-k">AS</span> rentals
+<span class="sq-k">FROM</span> rental r
+  <span class="sq-k">JOIN</span> inventory i <span class="sq-k">ON</span> i.inventory_id = r.inventory_id
+  <span class="sq-k">JOIN</span> film_category fc <span class="sq-k">ON</span> fc.film_id = i.film_id
+  <span class="sq-k">JOIN</span> category c <span class="sq-k">ON</span> c.category_id = fc.category_id
+<span class="sq-k">WHERE</span> c.name <span class="sq-k">IN</span> (<span class="sq-s">'Children'</span>, <span class="sq-s">'Family'</span>);
+<span class="lv-out" data-out="1"> join_rows | rentals
+-----------+---------
+     15392 |   14470</span></pre>
+<div class="pts"><div class="b"><div class="sq"></div><p>922 rentals counted twice: the 18 films in both categories. Smallest case: one such film, one rental, 2 rows.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>Opening question: same cause. <span class="m">COUNT(DISTINCT f.film_id)</span> gives <span class="r">1,000</span>.</p></div></div>
+<p class="pn">84</p>
+
+</section>

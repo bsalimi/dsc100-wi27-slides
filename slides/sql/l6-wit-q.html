@@ -1,0 +1,23 @@
+<section class="v2 f44" data-slide="l6-wit-q" id="l6-wit-q" style="gap:56px">
+<h2 class="q">Question: which film is the longest of its rating?</h2>
+<div class="row" style="gap:24px;align-items:flex-start"><div class="col" style="width:520px;gap:8px"><p class="tl">The longest length: easy</p>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rating, <span class="sq-f">MAX</span>(length)
+<span class="sq-k">FROM</span> film
+<span class="sq-k">GROUP BY</span> rating
+<span class="sq-k">ORDER BY</span> rating;
+<span class="lv-out" data-out="1"> rating | max
+--------+-----
+ G      | 185
+ PG     | 185
+ PG-13  | 185
+ R      | 185
+ NC-17  | 184</span></pre></div>
+<div class="col" style="width:740px;gap:8px"><p class="tl w">The film itself: an error</p>
+<pre class="code s30" data-q="2" style="white-space:pre-wrap"><span class="sq-k">SELECT</span> rating, title, <span class="sq-f">MAX</span>(length)
+<span class="sq-k">FROM</span> film
+<span class="sq-k">GROUP BY</span> rating;
+<span class="lv-out" data-out="2"><span class="sq-e">ERROR:  column "film.title" must appear in the GROUP BY clause or be used in an aggregate function</span></span></pre></div></div>
+<div class="pts"><div class="b"><div class="sq"></div><p>MAX gives the <span class="d">length</span>, not the film. How would you list the films? <span class="d">Think for 30 seconds.</span></p></div></div>
+<p class="pn">144</p>
+
+</section>
