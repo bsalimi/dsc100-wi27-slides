@@ -44,11 +44,11 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
   const sql = el('span', 'lv-sql')
   while (pre.firstChild && pre.firstChild !== out) sql.appendChild(pre.firstChild)
   pre.insertBefore(sql, pre.firstChild)
-  if (out && sql.lastChild?.nodeType === Node.TEXT_NODE && sql.lastChild.textContent!.endsWith('\n')) {
+  // the editable part is a block, so a click anywhere on its lines lands in it;
+  // the line break before the printed output is then given by the block's end
+  if (out && sql.lastChild?.nodeType === Node.TEXT_NODE && sql.lastChild.textContent!.endsWith('\n'))
     sql.lastChild.textContent = sql.lastChild.textContent!.slice(0, -1)
-    pre.insertBefore(document.createTextNode('\n'), out)
-  }
-  const original = { html: sql.innerHTML, text: sql.textContent! }
+  const original = { html: sql.innerHTML, text: sql.textContent!.replace(/\n$/, '') }
   if (getComputedStyle(pre).position === 'static') pre.style.position = 'relative'
 
   const bar = el('div', 'lv-bar')
@@ -60,16 +60,26 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
   bar.append(resetBtn, runBtn)
   pre.appendChild(bar)
 
-  sql.contentEditable = 'plaintext-only'
+  try { sql.contentEditable = 'plaintext-only' } catch { /* older browsers */ }
   if (sql.contentEditable !== 'plaintext-only') sql.contentEditable = 'true'
   sql.spellcheck = false
-  const edited = () => sql.textContent !== original.text
-  sql.addEventListener('focus', () => { sql.textContent = sql.textContent; bar.classList.add('on'); pre.classList.add('lv-editing') })
+  sql.setAttribute('autocorrect', 'off'); sql.setAttribute('autocapitalize', 'off')
+  const textOf = () => sql.innerText.replace(/\u00a0/g, ' ').replace(/\n$/, '')
+  const edited = () => textOf() !== original.text
+  // leave the text alone on focus, so the caret stays where the click put it
+  sql.addEventListener('focus', () => { bar.classList.add('on'); pre.classList.add('lv-editing') })
   sql.addEventListener('blur', () => {
     bar.classList.remove('on'); pre.classList.remove('lv-editing')
-    if (edited()) sql.innerHTML = highlightSql(sql.textContent!)
+    if (edited()) sql.innerHTML = highlightSql(textOf())
     else sql.innerHTML = original.html
     resetBtn.style.display = edited() ? '' : 'none'
+  })
+  // a click on the box's padding, outside the text, puts the caret at the end
+  pre.addEventListener('mousedown', (e) => {
+    if (e.target !== pre) return
+    e.preventDefault(); sql.focus()
+    const r = document.createRange(); r.selectNodeContents(sql); r.collapse(false)
+    const sel = (root as any)?.getSelection?.() ?? document.getSelection(); sel?.removeAllRanges(); sel?.addRange(r)
   })
   sql.addEventListener('keydown', (e) => {
     e.stopPropagation()
@@ -100,17 +110,22 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
     section.appendChild(p)
   }
 
+  let busy = false, again = false
   async function run(auto: boolean) {
-    const text = sql.textContent!
-    runBtn.disabled = true; runBtn.textContent = dbState.status === 'ready' ? '▶ Running' : '▶ Loading database'
+    // a click while the database is still loading (or a run is going) is queued, never dropped
+    if (busy) { if (!auto) again = true; return }
+    busy = true
+    const text = textOf()
+    runBtn.textContent = dbState.status === 'ready' ? '▶ Running…' : '▶ Loading database…'
     try {
       const r: any = await runSql(text, { cached: true })
       if (!alive) return
-      const inPlace = hint && hint.mode !== 'error'
+      // the slide's own query fills the slide's result; a changed query shows its full result in a panel
+      const inPlace = hint && hint.mode !== 'error' && (auto || !edited())
       if (inPlace && hint.mode === 'table' && table) renderTable(table, foot, r, hint)
       else if (inPlace && hint.mode === 'psql' && out) renderPsql(out, r, hint)
       else if (inPlace && hint.mode === 'list' && out && r.cols.length === 1) renderList(out, r, hint)
-      else if (!auto) panel(renderPanelResult(r), 'Result')
+      else if (!auto) panel(renderPanelResult(r), edited() ? 'Result of your query' : 'Result')
       slots.forEach(s => s.classList.remove('lv-pending'))
       if (!auto && hint && hint.mode === 'error') panel('<p class="lv-note">This query ran without an error.</p>' + renderPanelResult(r), 'Result')
     }
@@ -118,11 +133,11 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
       if (!alive) return
       const msg = String(e?.message ?? e)
       if (dbState.status === 'error') { slots.forEach(s => s.classList.remove('lv-pending')); if (!auto) panel(`<p class="lv-err">${msg}</p>`, 'The database could not load in this browser') }
-      else if (hint?.mode === 'error' && out && (auto || !edited() || true)) { renderError(out, msg); out.classList.remove('lv-pending') }
+      else if (hint?.mode === 'error' && out && (auto || !edited())) { renderError(out, msg); out.classList.remove('lv-pending') }
       else if (!auto) panel(`<p class="lv-err">ERROR:  ${msg.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`, 'Error')
       else slots.forEach(s => s.classList.remove('lv-pending'))
     }
-    finally { runBtn.disabled = false; runBtn.textContent = '▶ Run' }
+    finally { busy = false; runBtn.textContent = '▶ Run'; if (again && alive) { again = false; run(false) } }
   }
 
   if (hint && context !== 'overview') {
