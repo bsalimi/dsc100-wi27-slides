@@ -58,7 +58,7 @@ export function renderPanelResult(r) {
   if (!r.cols.length) return `<p class="lv-note">${esc(r.note || 'Done.')} Nothing returned.</p>`
   const shown = r.rows.slice(0, 50)
   const num = r.cols.map((_, j) => NUMERIC.has(r.types[j]))
-  let h = '<table class="res s28"><tr>' + r.cols.map((c, j) => `<th${num[j] ? ' class="n"' : ''}>${esc(c)}</th>`).join('') + '</tr>'
+  let h = '<table class="lv-res"><tr>' + r.cols.map((c, j) => `<th${num[j] ? ' class="n"' : ''}>${esc(c)}</th>`).join('') + '</tr>'
   for (const row of shown) h += '<tr>' + row.map((v, j) => `<td${num[j] ? ' class="n"' : ''}>${esc(cellText(v))}</td>`).join('') + '</tr>'
   h += '</table>'
   const more = r.more ? `more than ${r.total.toLocaleString()} rows` : `${r.total.toLocaleString()} row${r.total === 1 ? '' : 's'}`
