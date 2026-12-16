@@ -1,6 +1,44 @@
 [
  {
   "type": "choice",
+  "label": "Have you used an AI tool to write code or SQL?",
+  "options": [
+   "Yes, often",
+   "A few times",
+   "Not yet"
+  ],
+  "id": "main/m-why",
+  "deck": "main",
+  "slide": "m-why"
+ },
+ {
+  "type": "text",
+  "label": "What data must it store, and what must it do?",
+  "id": "main/d-needs",
+  "deck": "main",
+  "slide": "d-needs"
+ },
+ {
+  "type": "number",
+  "label": "Guess first: how many rentals has customer 291 made?",
+  "id": "main/c-dbms",
+  "deck": "main",
+  "slide": "c-dbms"
+ },
+ {
+  "type": "choice",
+  "label": "\"Films similar to this one\": which model?",
+  "options": [
+   "Relational",
+   "Key-value",
+   "Vector"
+  ],
+  "id": "main/c-more",
+  "deck": "main",
+  "slide": "c-more"
+ },
+ {
+  "type": "choice",
   "label": "Is it a key?",
   "options": [
    "title is a key",
@@ -30,6 +68,24 @@
   "id": "main/l2-impl",
   "deck": "main",
   "slide": "l2-impl"
+ },
+ {
+  "type": "choice",
+  "label": "Total one column over every row: which layout reads less?",
+  "options": [
+   "Row store",
+   "Column store"
+  ],
+  "id": "main/l2-when",
+  "deck": "main",
+  "slide": "l2-when"
+ },
+ {
+  "type": "number",
+  "label": "Guess first: how many titles come out?",
+  "id": "main/l2-ww0",
+  "deck": "main",
+  "slide": "l2-ww0"
  },
  {
   "type": "text",
@@ -93,6 +149,13 @@
   "slide": "l3-cross"
  },
  {
+  "type": "number",
+  "label": "Guess first: how many of the 12 pairs are kept?",
+  "id": "main/l3-sample",
+  "deck": "main",
+  "slide": "l3-sample"
+ },
+ {
   "type": "poll",
   "options": [
    "a",
@@ -134,6 +197,19 @@
   "answerSql": "SELECT DISTINCT c.name\nFROM rental r\n  JOIN inventory i ON i.inventory_id = r.inventory_id\n  JOIN film_category fc ON fc.film_id = i.film_id\n  JOIN category c ON c.category_id = fc.category_id\nWHERE r.customer_id = 291\nORDER BY c.name LIMIT 3;"
  },
  {
+  "type": "choice",
+  "label": "Guess first: which actor comes out?",
+  "options": [
+   "Actor 10",
+   "Actor 20",
+   "Both",
+   "Neither"
+  ],
+  "id": "main/l3-swalk",
+  "deck": "main",
+  "slide": "l3-swalk"
+ },
+ {
   "type": "sql",
   "id": "main/l3-selfex-q",
   "deck": "main",
@@ -158,6 +234,13 @@
   "id": "main/l3-self-lt",
   "deck": "main",
   "slide": "l3-self-lt"
+ },
+ {
+  "type": "number",
+  "label": "Guess first: how many of the 9 pairs does < keep?",
+  "id": "main/l3-dwalk",
+  "deck": "main",
+  "slide": "l3-dwalk"
  },
  {
   "type": "text",
@@ -202,6 +285,19 @@
   "slide": "l4-ex1",
   "answerFrom": "sql/l4-ex1/1",
   "answerSql": "SELECT address_id, address FROM address\nWHERE address2 IS NULL ORDER BY address_id;"
+ },
+ {
+  "type": "choice",
+  "label": "Guess first: which film gets NULLs?",
+  "options": [
+   "Film 32",
+   "Film 33",
+   "Both",
+   "Neither"
+  ],
+  "id": "sql/l4-trace",
+  "deck": "sql",
+  "slide": "l4-trace"
  },
  {
   "type": "number",
@@ -287,6 +383,20 @@
   "id": "sql/l5-null",
   "deck": "sql",
   "slide": "l5-null"
+ },
+ {
+  "type": "number",
+  "label": "Guess: how many rows will GROUP BY rental_rate give?",
+  "id": "sql/l5-steps",
+  "deck": "sql",
+  "slide": "l5-steps"
+ },
+ {
+  "type": "number",
+  "label": "Guess first: how many rows will the query return?",
+  "id": "sql/l5-gw0",
+  "deck": "sql",
+  "slide": "l5-gw0"
  },
  {
   "type": "text",
@@ -378,6 +488,17 @@
   "slide": "l6-one"
  },
  {
+  "type": "choice",
+  "label": "Which one counts films?",
+  "options": [
+   "The join (64)",
+   "IN (63)"
+  ],
+  "id": "sql/l6-join",
+  "deck": "sql",
+  "slide": "l6-join"
+ },
+ {
   "type": "sql",
   "id": "sql/l6-ex1",
   "deck": "sql",
@@ -409,6 +530,13 @@
   "slide": "l6-ex-sel",
   "answerFrom": "sql/l6-ex-sel-ans/1",
   "answerSql": "SELECT c.customer_id,\n  (SELECT COUNT(*) FROM payment p\n   WHERE p.customer_id\n       = c.customer_id) AS n\nFROM customer c\nWHERE c.customer_id\n      IN (291, 647, 978)\nORDER BY c.customer_id;"
+ },
+ {
+  "type": "number",
+  "label": "Guess first: how many of customers 1-4 are kept?",
+  "id": "sql/l6-ew0",
+  "deck": "sql",
+  "slide": "l6-ew0"
  },
  {
   "type": "text",
@@ -454,6 +582,13 @@
   "id": "sql/l6-mono-q",
   "deck": "sql",
   "slide": "l6-mono-q"
+ },
+ {
+  "type": "text",
+  "label": "How would you list the films?",
+  "id": "sql/l6-wit-q",
+  "deck": "sql",
+  "slide": "l6-wit-q"
  },
  {
   "type": "sqlfix",

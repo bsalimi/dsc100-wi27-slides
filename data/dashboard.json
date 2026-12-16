@@ -1,5 +1,61 @@
 [
  {
+  "id": "main/m-why",
+  "lecture": 1,
+  "slide": 2,
+  "page": "2",
+  "title": "m-why",
+  "type": "choice",
+  "label": "Have you used an AI tool to write code or SQL?",
+  "options": [
+   "Yes, often",
+   "A few times",
+   "Not yet"
+  ],
+  "fields": null,
+  "checked": false
+ },
+ {
+  "id": "main/d-needs",
+  "lecture": 1,
+  "slide": 25,
+  "page": "25",
+  "title": "You're building a film-rental app. What must it store and do?",
+  "type": "text",
+  "label": "What data must it store, and what must it do?",
+  "options": null,
+  "fields": null,
+  "checked": false
+ },
+ {
+  "id": "main/c-dbms",
+  "lecture": 1,
+  "slide": 29,
+  "page": "29",
+  "title": "A DBMS is the software that manages a database",
+  "type": "number",
+  "label": "Guess first: how many rentals has customer 291 made?",
+  "options": null,
+  "fields": null,
+  "checked": false
+ },
+ {
+  "id": "main/c-more",
+  "lecture": 1,
+  "slide": 37,
+  "page": "37",
+  "title": "Vectors and DataFrames: two more data models",
+  "type": "choice",
+  "label": "\"Films similar to this one\": which model?",
+  "options": [
+   "Relational",
+   "Key-value",
+   "Vector"
+  ],
+  "fields": null,
+  "checked": false
+ },
+ {
   "id": "main/c-iskey",
   "lecture": 1,
   "slide": 45,
@@ -47,6 +103,33 @@
   "title": "Row stores keep each row\u2019s values together",
   "type": "text",
   "label": "How would you lay them out?",
+  "options": null,
+  "fields": null,
+  "checked": false
+ },
+ {
+  "id": "main/l2-when",
+  "lecture": 2,
+  "slide": 7,
+  "page": "58",
+  "title": "Row stores look up records; column stores scan columns",
+  "type": "choice",
+  "label": "Total one column over every row: which layout reads less?",
+  "options": [
+   "Row store",
+   "Column store"
+  ],
+  "fields": null,
+  "checked": false
+ },
+ {
+  "id": "main/l2-ww0",
+  "lecture": 2,
+  "slide": 17,
+  "page": "68",
+  "title": "Running a query by hand, one row at a time",
+  "type": "number",
+  "label": "Guess first: how many titles come out?",
   "options": null,
   "fields": null,
   "checked": false
@@ -151,6 +234,18 @@
   "checked": false
  },
  {
+  "id": "main/l3-sample",
+  "lecture": 3,
+  "slide": 12,
+  "page": "104",
+  "title": "Running a join by hand on a few real rows",
+  "type": "number",
+  "label": "Guess first: how many of the 12 pairs are kept?",
+  "options": null,
+  "fields": null,
+  "checked": false
+ },
+ {
   "id": "main/l3-natural-q",
   "lecture": 3,
   "slide": 28,
@@ -215,6 +310,23 @@
   "checked": true
  },
  {
+  "id": "main/l3-swalk",
+  "lecture": 3,
+  "slide": 45,
+  "page": "137",
+  "title": "Running a self join by hand on 3 rows",
+  "type": "choice",
+  "label": "Guess first: which actor comes out?",
+  "options": [
+   "Actor 10",
+   "Actor 20",
+   "Both",
+   "Neither"
+  ],
+  "fields": null,
+  "checked": false
+ },
+ {
   "id": "main/l3-selfex-q",
   "lecture": 3,
   "slide": 57,
@@ -249,6 +361,18 @@
   "title": "Self pairs and mirror pairs need a filter",
   "type": "text",
   "label": "Which extra pairs?",
+  "options": null,
+  "fields": null,
+  "checked": false
+ },
+ {
+  "id": "main/l3-dwalk",
+  "lecture": 3,
+  "slide": 69,
+  "page": "161",
+  "title": "Checking the < filter by hand on 3 rows",
+  "type": "number",
+  "label": "Guess first: how many of the 9 pairs does < keep?",
   "options": null,
   "fields": null,
   "checked": false
@@ -324,6 +448,23 @@
   "options": null,
   "fields": null,
   "checked": true
+ },
+ {
+  "id": "sql/l4-trace",
+  "lecture": 4,
+  "slide": 11,
+  "page": "11",
+  "title": "Run a LEFT JOIN by hand: 2 films, 3 copies",
+  "type": "choice",
+  "label": "Guess first: which film gets NULLs?",
+  "options": [
+   "Film 32",
+   "Film 33",
+   "Both",
+   "Neither"
+  ],
+  "fields": null,
+  "checked": false
  },
  {
   "id": "sql/l4-count",
@@ -448,6 +589,30 @@
    "COUNT(original_language_id)",
    "MAX(original_language_id)"
   ],
+  "checked": false
+ },
+ {
+  "id": "sql/l5-steps",
+  "lecture": 5,
+  "slide": 9,
+  "page": "46",
+  "title": "GROUP BY step by step, on five films. Step 1: the rows",
+  "type": "number",
+  "label": "Guess: how many rows will GROUP BY rental_rate give?",
+  "options": null,
+  "fields": null,
+  "checked": false
+ },
+ {
+  "id": "sql/l5-gw0",
+  "lecture": 5,
+  "slide": 12,
+  "page": "49",
+  "title": "One more walk, with WHERE. Step 1, FROM: ten films",
+  "type": "number",
+  "label": "Guess first: how many rows will the query return?",
+  "options": null,
+  "fields": null,
   "checked": false
  },
  {
@@ -590,6 +755,21 @@
   "checked": false
  },
  {
+  "id": "sql/l6-join",
+  "lecture": 6,
+  "slide": 7,
+  "page": "96",
+  "title": "Join or IN: how many films did Toni Holt rent?",
+  "type": "choice",
+  "label": "Which one counts films?",
+  "options": [
+   "The join (64)",
+   "IN (63)"
+  ],
+  "fields": null,
+  "checked": false
+ },
+ {
   "id": "sql/l6-ex1",
   "lecture": 6,
   "slide": 8,
@@ -639,6 +819,18 @@
   "options": null,
   "fields": null,
   "checked": true
+ },
+ {
+  "id": "sql/l6-ew0",
+  "lecture": 6,
+  "slide": 26,
+  "page": "115",
+  "title": "EXISTS by hand: which customers made some payment over $10?",
+  "type": "number",
+  "label": "Guess first: how many of customers 1-4 are kept?",
+  "options": null,
+  "fields": null,
+  "checked": false
  },
  {
   "id": "sql/l6-where2",
@@ -705,6 +897,18 @@
    "c",
    "d"
   ],
+  "fields": null,
+  "checked": false
+ },
+ {
+  "id": "sql/l6-wit-q",
+  "lecture": 6,
+  "slide": 55,
+  "page": "144",
+  "title": "Question: which film is the longest of its rating?",
+  "type": "text",
+  "label": "How would you list the films?",
+  "options": null,
   "fields": null,
   "checked": false
  },
