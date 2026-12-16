@@ -60,3 +60,9 @@ grant execute on function public.poll_counts(text, text) to authenticated;
 grant usage on schema public to anon, authenticated;
 grant select, insert, update on public.responses to authenticated;
 grant select on public.instructors to authenticated;
+
+-- Daily keep-alive: a free Supabase project pauses after about a week with too little activity.
+-- .github/workflows/keepalive.yml calls this once a day.
+create or replace function public.keepalive() returns timestamptz language sql stable as $$ select now() $$;
+revoke all on function public.keepalive() from public;
+grant execute on function public.keepalive() to anon, authenticated;

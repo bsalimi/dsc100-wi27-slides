@@ -1,0 +1,17 @@
+name: Keep the answers database awake
+# Supabase pauses a free project after about a week with too little activity
+# (winter break, spring break, between quarters). One tiny call a day prevents that.
+on:
+  schedule:
+    - cron: '23 14 * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Call the keep-alive function
+        run: |
+          URL=$(jq -r .url data/supabase.json)
+          KEY=$(jq -r .anonKey data/supabase.json)
+          curl -fsS -X POST "$URL/rest/v1/rpc/keepalive" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}'
