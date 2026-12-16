@@ -13,6 +13,9 @@ export function renderTable(table, foot, r, hint) {
     const cls = hint?.rowCls?.[cells.join('|')]
     h += `<tr${cls ? ` class="${cls}"` : ''}>` + cells.map((c, j) => `<td${num[j] ? ' class="n"' : ''}>${hlCell(c, hint?.hl)}</td>`).join('') + '</tr>'
   }
+  // a changed query can return more rows than the slide holds: say how many there are in all
+  if (hint?.more && r.total > shown.length)
+    h += `<tr class="lv-more"><td colspan="${r.cols.length}">… ${r.more ? 'more than ' : ''}${r.total.toLocaleString()} rows in all</td></tr>`
   table.innerHTML = h
   if (foot) foot.textContent = rowsWord(r.total)
 }

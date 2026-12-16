@@ -67,3 +67,10 @@ table.lv-res .n { text-align: right; }
 .qz-list p { font: 400 18px/1.35 Inter, Arial, sans-serif !important; color: #172033 !important; margin: 0 0 6px !important; white-space: pre-wrap; }
 .qz-pop { width: 760px; max-height: 520px; overflow: auto; }
 .qz-k { width: auto; min-width: 90px; max-width: 320px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* before Run: the result area keeps its place, empty, and the bar says what to do */
+.lv-busy.idle { color: #1D4ED8; font-weight: 600; }
+.lv-bar:has(.lv-busy.idle) { opacity: 1; }
+tr.lv-more td { color: #676D7A; font-style: italic; text-align: left !important; }
+p.lv-inerr { font: 500 24px/1.35 'Roboto Mono', ui-monospace, monospace; color: #B42318; margin: 0; white-space: pre-wrap; }
+p.lv-inerr.note { color: #676D7A; font-family: Inter, Arial, sans-serif; }

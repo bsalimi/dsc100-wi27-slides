@@ -66,7 +66,9 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
   sql.spellcheck = false
   sql.setAttribute('autocorrect', 'off'); sql.setAttribute('autocapitalize', 'off')
   const textOf = () => sql.innerText.replace(/\u00a0/g, ' ').replace(/\n$/, '')
-  const edited = () => textOf() !== original.text
+  // spacing and line breaks don't count as a change
+  const norm = (t: string) => t.replace(/\s+/g, ' ').trim()
+  const edited = () => norm(textOf()) !== norm(original.text)
   // leave the text alone on focus, so the caret stays where the click put it
   sql.addEventListener('focus', () => { bar.classList.add('on'); pre.classList.add('lv-editing') })
   sql.addEventListener('blur', () => {
@@ -84,23 +86,20 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
   })
   sql.addEventListener('keydown', (e) => {
     e.stopPropagation()
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(false) }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run() }
     if (e.key === 'Escape') sql.blur()
   })
   sql.addEventListener('paste', (e) => {
     if (sql.contentEditable === 'plaintext-only') return
     e.preventDefault(); document.execCommand('insertText', false, e.clipboardData?.getData('text/plain') ?? '')
   })
-  resetBtn.addEventListener('click', () => {
-    sql.innerHTML = original.html; resetBtn.style.display = 'none'
-    if (hint) run(true); else section.querySelector('.lv-panel')?.remove()
-  })
-  runBtn.addEventListener('click', () => run(false))
+  runBtn.addEventListener('click', () => run())
 
   const slots = [out, table, foot].filter(Boolean) as HTMLElement[]
+  const slot = (hint?.mode === 'table' ? table : out) ?? table ?? out
+  let errBox: HTMLElement | null = null   // an error shown where a table result goes
 
   function panel(html: string, title: string) {
-    section.querySelector(`.lv-panel[data-for="${k}"]`)?.remove()
     section.querySelectorAll('.lv-panel').forEach(p => p.remove())
     const p = el('div', 'lv-panel'); p.dataset.for = k
     const head = el('div', 'lv-head'); head.append(el('span', '', title))
@@ -111,40 +110,87 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
     section.appendChild(p)
   }
 
+  // before Run, the result area keeps its place on the slide but stays empty
+  const IDLE = 'Run it to see the result'
+  function waitForRun() {
+    slots.forEach(s => s.classList.add('lv-pending'))
+    errBox?.remove(); errBox = null
+    if (table) table.style.display = ''
+    busyNote.textContent = IDLE; busyNote.classList.add('idle')
+  }
+  resetBtn.addEventListener('click', () => {
+    sql.innerHTML = original.html; resetBtn.style.display = 'none'
+    section.querySelector('.lv-panel')?.remove()
+    if (slot && hint) waitForRun()
+  })
+
+  // how many result rows fit between the top of the result and the bottom of the slide
+  function rowsThatFit(target: HTMLElement, rowsNow: number) {
+    const sr = section.getBoundingClientRect()
+    const scale = sr.height / (section.offsetHeight || sr.height) || 1
+    const tr = target.getBoundingClientRect()
+    const rowH = Math.max(18, tr.height / scale / Math.max(1, rowsNow))
+    const room = (sr.bottom - tr.top) / scale - 70
+    return Math.max(1, Math.floor(room / rowH) - 2)
+  }
+
+  function showResult(r: any) {
+    const same = !edited()
+    if (!r.cols.length) { showError(null, `${r.note || 'Done.'} Nothing returned.`); return }
+    if (hint.mode === 'table' && table) {
+      const fit = same ? hint.shown : Math.max(hint.shown ?? 1, rowsThatFit(table, (hint.shown ?? 1) + 1))
+      renderTable(table, foot, r, same ? hint : { shown: fit, more: true })
+    } else if (out) {
+      if (same && hint.mode === 'psql') renderPsql(out, r, hint)
+      else if (same && hint.mode === 'list' && r.cols.length === 1) renderList(out, r, hint)
+      else {
+        const lines = Math.max(1, (out.textContent || '').split('\n').length)
+        const fit = Math.max(hint.shown ?? 1, rowsThatFit(out, lines))
+        renderPsql(out, r, { shown: fit, footer: r.total > fit })
+      }
+    }
+  }
+  function showError(msg: string | null, note?: string) {
+    const text = note ?? `ERROR:  ${msg}`
+    if (out) { msg ? renderError(out, msg) : (out.textContent = text) }
+    else if (table) {
+      table.style.display = 'none'
+      errBox = errBox ?? el('p', 'lv-inerr')
+      errBox.className = msg ? 'lv-inerr' : 'lv-inerr note'
+      errBox.textContent = text
+      if (!errBox.isConnected) table.insertAdjacentElement('afterend', errBox)
+    }
+  }
+
   let busy = false, again = false
-  async function run(auto: boolean) {
+  async function run() {
     // a click while the database is still loading (or a run is going) is queued, never dropped
-    if (busy) { if (!auto) again = true; return }
+    if (busy) { again = true; return }
     busy = true
-    const text = textOf()
+    busyNote.classList.remove('idle')
     busyNote.textContent = dbState.status === 'ready' ? 'running…' : 'loading the database…'
     try {
-      const r: any = await runSql(text, { cached: true })
+      const r: any = await runSql(textOf(), { cached: true })
       if (!alive) return
-      // the slide's own query fills the slide's result; a changed query shows its full result in a panel
-      const inPlace = hint && hint.mode !== 'error' && (auto || !edited())
-      if (inPlace && hint.mode === 'table' && table) renderTable(table, foot, r, hint)
-      else if (inPlace && hint.mode === 'psql' && out) renderPsql(out, r, hint)
-      else if (inPlace && hint.mode === 'list' && out && r.cols.length === 1) renderList(out, r, hint)
-      else if (!auto) panel(renderPanelResult(r), edited() ? 'Result of your query' : 'Result')
-      slots.forEach(s => s.classList.remove('lv-pending'))
-      if (!auto && hint && hint.mode === 'error') panel('<p class="lv-note">This query ran without an error.</p>' + renderPanelResult(r), 'Result')
+      if (slot && hint) {
+        // the result appears where the slide shows it, for the slide's query or a changed one
+        errBox?.remove(); errBox = null; if (table) table.style.display = ''
+        showResult(r)
+        slots.forEach(s => s.classList.remove('lv-pending'))
+      } else panel(renderPanelResult(r), edited() ? 'Result of your query' : 'Result')
     }
     catch (e: any) {
       if (!alive) return
       const msg = String(e?.message ?? e)
-      if (dbState.status === 'error') { slots.forEach(s => s.classList.remove('lv-pending')); if (!auto) panel(`<p class="lv-err">${msg}</p>`, 'The database could not load in this browser') }
-      else if (hint?.mode === 'error' && out && (auto || !edited())) { renderError(out, msg); out.classList.remove('lv-pending') }
-      else if (!auto) panel(`<p class="lv-err">ERROR:  ${msg.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`, 'Error')
-      else slots.forEach(s => s.classList.remove('lv-pending'))
+      if (dbState.status === 'error') panel(`<p class="lv-err">${msg}</p>`, 'The database could not load in this browser')
+      else if (slot && hint) { showError(msg); slots.forEach(s => s.classList.remove('lv-pending')) }
+      else panel(`<p class="lv-err">ERROR:  ${msg.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`, 'Error')
     }
-    finally { busy = false; busyNote.textContent = ''; if (again && alive) { again = false; run(false) } }
+    finally { busy = false; busyNote.textContent = ''; if (again && alive) { again = false; run() } }
   }
 
-  if (hint && context !== 'overview') {
-    slots.forEach(s => s.classList.add('lv-pending'))
-    run(true)
-  }
+  // printed and overview pages keep the master's result; a live slide waits for Run
+  if (hint && slot && context !== 'overview' && context !== 'print') waitForRun()
 }
 
 onMounted(async () => {
