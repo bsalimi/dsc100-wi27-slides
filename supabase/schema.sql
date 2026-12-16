@@ -3,6 +3,9 @@
 
 create table if not exists public.instructors (email text primary key);
 insert into public.instructors (email) values ('bsalimi@ucsd.edu') on conflict do nothing;
+alter table public.instructors enable row level security;
+drop policy if exists instructors_read on public.instructors;
+create policy instructors_read on public.instructors for select to authenticated using (true);
 
 create table if not exists public.responses (
   id          bigint generated always as identity primary key,
@@ -52,3 +55,8 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.poll_counts(text, text) from public;
 grant execute on function public.poll_counts(text, text) to authenticated;
+
+-- The Data API sees only what is granted; row-level security above still decides which rows
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.responses to authenticated;
+grant select on public.instructors to authenticated;

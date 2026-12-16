@@ -1,7 +1,9 @@
 {
-  "url": "",
-  "anonKey": "",
+  "url": "https://iajhwpfuyroxdioqrdgg.supabase.co",
+  "anonKey": "sb_publishable_XtDD9zAEfd8Bg5WRTJgQcw_jktj4BfE",
   "googleClientId": "",
   "course": "dsc100-wi27",
-  "instructors": ["bsalimi@ucsd.edu"]
+  "instructors": [
+    "bsalimi@ucsd.edu"
+  ]
 }
