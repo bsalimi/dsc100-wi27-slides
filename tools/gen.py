@@ -21,6 +21,7 @@ NOTES = '--notes' in sys.argv
 SETUP = {}
 QUIZZES = []
 NOTES_BY = {}
+ACTIVITIES = {k: v for k, v in json.load(open(os.path.join(SITE, 'data', 'activities.json'))).items() if not k.startswith('_')}
 
 DECKS = {
     'main': {'slug': 'ee987628-a511-4732-971a-d785132c3b92',
@@ -227,8 +228,15 @@ def transform(deck, sid, raw, blobs_needed, queries):
                 q['lineCls'] = lc
         queries.append(q)
 
+    curated = ACTIVITIES.get(f'{deck}/{sid}')
+    if curated:
+        quiz = {k: v for k, v in curated.items() if k != 'answerSql'}
+        quiz['id'] = f'{deck}/{sid}'
+        sec['data-quiz'] = json.dumps(quiz)
+        QUIZZES.append({**curated, 'id': f'{deck}/{sid}', 'deck': deck, 'slide': sid,
+                        **({'answerFrom': 'activities.json'} if curated.get('answerSql') else {})})
     # in-class questions: "... then vote" with (a)/(b)/... options -> poll; "Write it ..." -> SQL answer
-    for box in sec.select('.box.q'):
+    for box in ([] if curated else sec.select('.box.q')):
         bt = box.select_one('.boxt')
         head = bt.get_text(' ', strip=True) if bt else ''
         body = box.get_text(' ', strip=True)
@@ -304,7 +312,7 @@ def main():
     for q in queries: byslide.setdefault((q['deck'], q['slide']), []).append(q)
     orders = {d: json.load(open(os.path.join(SRC, d, 'deck.json')))['order'] for d in DECKS}
     for qz in QUIZZES:
-        if qz['type'] != 'sql': continue
+        if qz['type'] != 'sql' or qz.get('answerSql'): continue
         here = byslide.get((qz['deck'], qz['slide']), [])
         h = open(os.path.join(SITE, 'slides', qz['deck'], qz['slide'] + '.html'), encoding='utf8').read()
         hsoup = BeautifulSoup(h, 'html.parser')
@@ -323,6 +331,20 @@ def main():
             qz['answerFrom'] = f"{cand[0]['deck']}/{cand[0]['slide']}/{cand[0]['k']}"
             qz['answerSql'] = cand[0]['sql']
     json.dump(QUIZZES, open(os.path.join(SITE, 'data', 'quizzes.json'), 'w'), indent=1)
+    # for the instructor's live page: every activity with its lecture, slide and title
+    where = {}
+    for num, deck, title, pages in lectures:
+        for i, (sid, _, _) in enumerate(pages):
+            where[f'{deck}/{sid}'] = (num, i + 1)
+    dash = []
+    for qz in QUIZZES:
+        num, idx = where.get(qz['id'], (0, 0))
+        h = BeautifulSoup(open(os.path.join(SITE, 'slides', qz['deck'], qz['slide'] + '.html'), encoding='utf8').read(), 'html.parser')
+        t = h.find('h2'); pn = h.select_one('p.pn')
+        dash.append({'id': qz['id'], 'lecture': num, 'slide': idx, 'page': pn.get_text().strip() if pn else '', 'title': t.get_text(' ', strip=True) if t else qz['slide'],
+                     'type': qz['type'], 'label': qz.get('label', ''), 'options': qz.get('options'), 'fields': qz.get('fields'), 'checked': bool(qz.get('answerSql'))})
+    dash.sort(key=lambda d: (d['lecture'], d['slide']))
+    json.dump(dash, open(os.path.join(SITE, 'data', 'dashboard.json'), 'w'), indent=1)
     json.dump(queries, open(os.path.join(SITE, 'data', 'queries.json'), 'w'), indent=1)
     open(os.path.join(SITE, 'data', 'setup.sql'), 'w').write('\n'.join(SETUP.values()) + '\n')
 
@@ -360,7 +382,7 @@ clicks: {pages[0][1]}
                       'paired': sum(q['mode'] != 'none' for q in queries),
                       'table': sum(q['mode'] == 'table' for q in queries),
                       'psql': sum(q['mode'] == 'psql' for q in queries),
-                      'images': len(blobs), 'missing_images': missing, 'polls': sum(q['type']=='poll' for q in QUIZZES), 'sql_exercises': sum(q['type']=='sql' for q in QUIZZES), 'with_answer': sum(1 for q in QUIZZES if q.get('answerSql')),
+                      'images': len(blobs), 'missing_images': missing, 'activities': dict(__import__('collections').Counter(q['type'] for q in QUIZZES)), 'with_answer': sum(1 for q in QUIZZES if q.get('answerSql')),
                       'lectures': {f'lec{n:02d}': len(p) for n, _, _, p in lectures}}))
 
 

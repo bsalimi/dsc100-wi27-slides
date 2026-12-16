@@ -25,4 +25,9 @@ a:hover{background:#EFF4FF;border-color:#BFD0FA}</style></head><body>
 <p>Every SQL box on these slides runs on the Pagila database inside your browser: click into a query, change it, and press Run (or Ctrl/⌘ + Enter). Nothing to install; nothing you run changes anything. The first query takes a few seconds while the database loads.</p>
 <ol>${items.map(i => `<li><a href="./${i.name}/">${esc(i.title.replace('DSC 100 · ', ''))}</a></li>`).join('')}</ol>
 </body></html>`)
+// the instructor's live answers page
+const cfg = JSON.parse(fs.readFileSync('data/supabase.json', 'utf8'))
+const acts = JSON.parse(fs.readFileSync('data/dashboard.json', 'utf8'))
+fs.mkdirSync('dist/answers', { recursive: true })
+fs.writeFileSync('dist/answers/index.html', fs.readFileSync('tools/dashboard.html', 'utf8').replace('/*CFG*/{}', JSON.stringify(cfg)).replace('/*ACTS*/[]', JSON.stringify(acts)))
 console.log('done')

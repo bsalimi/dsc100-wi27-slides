@@ -8,10 +8,10 @@ create table if not exists public.responses (
   id          bigint generated always as identity primary key,
   course      text not null default 'dsc100-wi27',
   quiz_id     text not null,                       -- e.g. main/l3-natural-q
-  kind        text not null check (kind in ('poll', 'sql')),
+  kind        text not null check (kind in ('poll', 'sql', 'text', 'exit')),
   user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
   email       text not null default (auth.jwt() ->> 'email'),
-  answer      text not null,                       -- poll letter, or the submitted SQL
+  answer      text not null,                       -- vote, number(s), short answer, exit ticket (JSON), or the submitted SQL
   correct     boolean,                             -- SQL: result matched the expected answer
   detail      jsonb,                               -- SQL: columns, row count
   created_at  timestamptz not null default now(),
@@ -43,7 +43,9 @@ create trigger responses_touch before update on public.responses for each row ex
 create or replace function public.poll_counts(p_course text, p_quiz text)
 returns table (answer text, n bigint, correct bigint)
 language sql stable security definer set search_path = public as $$
-  select case when kind = 'sql' then case when correct then 'correct' else 'not yet' end else answer end,
+  select case when kind = 'sql' then case when correct then 'correct' else 'not yet' end
+              when kind in ('text', 'exit') then 'answers'
+              else answer end,
          count(*), count(*) filter (where correct)
   from responses where course = p_course and quiz_id = p_quiz
   group by 1 order by 1

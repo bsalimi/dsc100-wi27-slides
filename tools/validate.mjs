@@ -41,7 +41,7 @@ for (const q of qs) {
 const quizzes = JSON.parse(fs.readFileSync(new URL('../data/quizzes.json', import.meta.url)))
 const answers = {}
 for (const qz of quizzes) {
-  if (qz.type !== 'sql' || !qz.answerSql) continue
+  if (!['sql', 'sqlfix'].includes(qz.type) || !qz.answerSql) continue
   try {
     const r = await run(qz.answerSql)
     if (r.more || r.total > r.rows.length) { report.push(`- **${qz.id}** answer result too large to fingerprint`); continue }

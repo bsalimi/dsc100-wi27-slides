@@ -1,6 +1,7 @@
 {
   "url": "",
   "anonKey": "",
+  "googleClientId": "",
   "course": "dsc100-wi27",
   "instructors": ["bsalimi@ucsd.edu"]
 }

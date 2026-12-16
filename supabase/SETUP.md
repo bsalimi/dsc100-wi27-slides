@@ -1,11 +1,9 @@
-# Recording answers (Supabase)
+# Recording answers live (Supabase + UCSD Google sign-in)
 
-Without this, votes and SQL answers still work but stay in each student's browser. With it, students sign in with their UCSD Google account, answers are saved one per student per question, and "Class results" shows live counts.
+Without this, every activity still works but answers stay in each student's browser. With it, students sign in once with their UCSD Google account (button at the top right of the slides), every answer is saved (one per student per question, the latest wins), and the instructor sees them live at **/answers/** (per lecture, refreshes every 5 seconds, CSV download).
 
-1. **Project.** At supabase.com, create a project (free plan), for example `dsc100-wi27`.
-2. **Tables.** In the project's SQL editor, run `supabase/schema.sql`. It creates `responses` and `instructors`, and the rules: students write only their own answer, only from a ucsd.edu account, and read only their own; instructors read all; anyone signed in sees counts without names.
-3. **Google sign-in.** In Google Cloud Console, create an OAuth client ("Web application") with the redirect URI Supabase shows under Authentication → Providers → Google. Paste the client ID and secret into that Supabase page and turn Google on.
-4. **Allowed return address.** Supabase → Authentication → URL Configuration: add `https://bsalimi.github.io/dsc100-wi27-slides/**` to the redirect URLs, and set the Site URL to `https://bsalimi.github.io/dsc100-wi27-slides/`.
-5. **Connect the slides.** Copy the Project URL and the anon (public) key from Project Settings → API into `data/supabase.json`, then commit. The anon key is meant to be public; the rules in step 2 are what protect the data.
-
-Answers: Supabase → Table editor → `responses` (export as CSV for participation credit).
+1. **Supabase project.** At supabase.com create a project (free plan), for example `dsc100-wi27`.
+2. **Tables and rules.** In the project's SQL editor run `supabase/schema.sql`: table `responses`, table `instructors` (bsalimi@ucsd.edu), and the rules: a student writes and reads only their own answers, only from a ucsd.edu account; instructors read everything; anyone signed in sees counts without names.
+3. **Google client ID.** In Google Cloud Console (Google Auth Platform → Clients) create an OAuth client of type "Web application" with authorized JavaScript origins `https://bsalimi.github.io` and `http://localhost:8766`. Only the client **ID** is used: the slides use Google's sign-in button, which hands Supabase an ID token, so no client secret is needed anywhere.
+4. **Turn Google on in Supabase.** Authentication → Sign In / Providers → Google: enable it and put the client ID under "Client IDs". Leave the client secret empty.
+5. **Connect the slides.** Put the Project URL, the anon (public) key and the Google client ID into `data/supabase.json` and push. The anon key and client ID are meant to be public; the rules in step 2 protect the data.

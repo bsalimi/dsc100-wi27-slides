@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSC 100 · Live answers (instructor)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body { font-family: Inter, Arial, sans-serif; color: #172033; margin: 0; background: #F6F8FA; }
+header { position: sticky; top: 0; background: #FFFFFF; border-bottom: 1px solid #E1E3E5; padding: 12px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; z-index: 2; }
+h1 { font-size: 20px; margin: 0; }
+select, button { font: 500 15px Inter, Arial, sans-serif; padding: 6px 10px; border-radius: 8px; border: 1px solid #C9D2DE; background: #FFFFFF; cursor: pointer; }
+main { max-width: 1100px; margin: 18px auto; padding: 0 20px; }
+.card { background: #FFFFFF; border: 1px solid #E1E3E5; border-radius: 12px; padding: 14px 18px; margin: 0 0 14px; }
+.card h2 { font-size: 16px; margin: 0 0 2px; }
+.meta { color: #676D7A; font-size: 13px; margin: 0 0 10px; }
+.row { display: flex; align-items: center; gap: 10px; margin: 4px 0; font-size: 14px; }
+.k { min-width: 140px; max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track { flex: 1; height: 16px; background: #F3F4F6; border-radius: 5px; overflow: hidden; }
+.fill { display: block; height: 100%; background: #6D28D9; }
+.n { width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+.list { max-height: 260px; overflow: auto; border-top: 1px solid #EEF0F3; margin-top: 8px; padding-top: 6px; font-size: 14px; }
+.list p { margin: 0 0 6px; white-space: pre-wrap; }
+.note { color: #676D7A; }
+#who { color: #4B5363; font-size: 14px; }
+.ok { color: #166534; } .no { color: #854D0E; }
+</style></head><body>
+<header>
+  <h1>DSC 100 · Live answers</h1>
+  <select id="lec"></select>
+  <span id="who"></span><div id="gbtn"></div>
+  <button id="csv">Download all answers (CSV)</button>
+  <span class="note" id="tick"></span>
+</header>
+<main id="main"><p class="note">Loading…</p></main>
+<script type="module">
+const CFG = /*CFG*/{}
+const ACTS = /*ACTS*/[]
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const main = document.getElementById('main'), lecSel = document.getElementById('lec')
+const lectures = [...new Set(ACTS.map(a => a.lecture))].sort((a, b) => a - b)
+lecSel.innerHTML = lectures.map(n => `<option value="${n}">Lecture ${n}</option>`).join('')
+lecSel.value = new URLSearchParams(location.search).get('lecture') || lectures[0]
+if (!(CFG.url && CFG.anonKey && CFG.googleClientId)) {
+  main.innerHTML = '<p class="note">Answer collection is not connected yet (data/supabase.json is empty), so no answers can arrive here.</p>'
+} else {
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+  const sb = createClient(CFG.url, CFG.anonKey, { auth: { persistSession: true, autoRefreshToken: true } })
+  let user = (await sb.auth.getSession()).data.session?.user ?? null
+  sb.auth.onAuthStateChange((_e, s) => { user = s?.user ?? null; paintWho(); refresh() })
+  const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('')
+  async function paintWho() {
+    document.getElementById('who').innerHTML = user ? `${esc(user.email)} · <a href="#" id="out">sign out</a>` : ''
+    document.getElementById('out')?.addEventListener('click', e => { e.preventDefault(); sb.auth.signOut() })
+    const g = document.getElementById('gbtn'); g.innerHTML = ''
+    if (user) return
+    await new Promise(r => { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.onload = r; document.head.appendChild(s) })
+    const raw = crypto.getRandomValues(new Uint32Array(4)).join('-')
+    google.accounts.id.initialize({ client_id: CFG.googleClientId, nonce: await sha(raw), hd: 'ucsd.edu',
+      callback: async (resp) => { const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: resp.credential, nonce: raw }); if (error) alert(error.message) } })
+    google.accounts.id.renderButton(g, { theme: 'outline', size: 'medium', shape: 'pill' })
+  }
+  async function refresh() {
+    if (!user) { main.innerHTML = '<p class="note">Sign in with bsalimi@ucsd.edu to see the answers.</p>'; return }
+    if (!CFG.instructors.includes(user.email)) { main.innerHTML = '<p class="note">This page shows answers to instructors only.</p>'; return }
+    const acts = ACTS.filter(a => String(a.lecture) === String(lecSel.value))
+    const { data, error } = await sb.from('responses').select('quiz_id, kind, email, answer, correct, updated_at').eq('course', CFG.course).in('quiz_id', acts.map(a => a.id)).order('updated_at', { ascending: false }).limit(5000)
+    if (error) { main.innerHTML = `<p class="note">${esc(error.message)}</p>`; return }
+    main.innerHTML = acts.map(a => {
+      const rs = data.filter(r => r.quiz_id === a.id)
+      let body = `<p class="meta">Slide ${a.slide}${a.page ? ` (page ${esc(a.page)})` : ''} · ${esc(a.label || a.type)} · ${rs.length} answer${rs.length === 1 ? '' : 's'}</p>`
+      if (['poll', 'choice', 'number', 'numbers'].includes(a.type)) {
+        const counts = {}; rs.forEach(r => { counts[r.answer] = (counts[r.answer] || 0) + 1 })
+        const keys = a.type === 'poll' || a.type === 'choice' ? a.options : Object.keys(counts).sort((x, y) => counts[y] - counts[x]).slice(0, 12)
+        body += keys.map(k => { const n = counts[k] || 0, pct = rs.length ? Math.round(100 * n / rs.length) : 0
+          return `<div class="row"><span class="k">${esc(a.type === 'poll' ? `(${k})` : k)}</span><span class="track"><span class="fill" style="width:${pct}%"></span></span><span class="n">${n}</span></div>` }).join('')
+      } else {
+        if (a.type === 'sql' || a.type === 'sqlfix') { const ok = rs.filter(r => r.correct).length; body += `<p><span class="ok">${ok} correct</span> · <span class="no">${rs.length - ok} not yet</span></p>` }
+        body += '<div class="list">' + rs.map(r => { let t = r.answer; if (a.type === 'exit') { try { const j = JSON.parse(t); t = `Questions: ${j.questions || '—'}\nTakeaways: ${j.takeaways || '—'}` } catch {} }
+          return `<p><b>${esc(r.email.replace('@ucsd.edu', ''))}</b>${r.correct === true ? ' ✓' : r.correct === false ? ' ✗' : ''}: ${esc(t)}</p>` }).join('') + '</div>'
+      }
+      return `<section class="card"><h2>${esc(a.title)}</h2>${body}</section>`
+    }).join('') || '<p class="note">No activities in this lecture.</p>'
+    document.getElementById('tick').textContent = 'updated ' + new Date().toLocaleTimeString()
+  }
+  document.getElementById('csv').onclick = async () => {
+    const { data, error } = await sb.from('responses').select('quiz_id, kind, email, answer, correct, created_at, updated_at').eq('course', CFG.course).order('quiz_id').limit(100000)
+    if (error) return alert(error.message)
+    const cols = ['quiz_id', 'kind', 'email', 'answer', 'correct', 'created_at', 'updated_at']
+    const csv = [cols.join(',')].concat(data.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))).join('\n')
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'dsc100-wi27-answers.csv'; a.click()
+  }
+  lecSel.onchange = () => { history.replaceState(null, '', `?lecture=${lecSel.value}`); refresh() }
+  paintWho(); refresh(); setInterval(refresh, 5000)
+}
+</script></body></html>
