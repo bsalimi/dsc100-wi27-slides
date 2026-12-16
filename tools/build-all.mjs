@@ -24,6 +24,28 @@ a:hover{background:#EFF4FF;border-color:#BFD0FA}</style></head><body>
 <h1>DSC 100 · Winter 2027 · Live slides</h1>
 <p>Every SQL box on these slides runs on the Pagila database inside your browser: click into a query, change it, and press Run (or Ctrl/⌘ + Enter). Nothing to install; nothing you run changes anything. The first query takes a few seconds while the database loads.</p>
 <ol>${items.map(i => `<li><a href="./${i.name}/">${esc(i.title.replace('DSC 100 · ', ''))}</a></li>`).join('')}</ol>
+<p style="font-size:15px;margin-top:28px"><a href="./privacy/" style="display:inline;padding:0;border:0;font-size:15px;font-weight:400">Privacy: what class activities store</a></p>
+</body></html>`)
+// privacy page (linked from the Google sign-in screen)
+fs.mkdirSync('dist/privacy', { recursive: true })
+fs.writeFileSync('dist/privacy/index.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSC 100 · Live slides · Privacy</title>
+<style>body{font-family:Inter,Arial,sans-serif;color:#172033;max-width:760px;margin:48px auto;padding:0 24px;line-height:1.55;font-size:17px}
+h1{font-size:30px;margin:0 0 18px}h2{font-size:20px;margin:28px 0 8px}li{margin:0 0 6px}a{color:#1D4ED8}</style></head><body>
+<h1>DSC 100 live slides · Privacy</h1>
+<p>These slides are for DSC 100 (Introduction to Data Management) at UC San Diego, taught by Babak Salimi.</p>
+<h2>Without signing in</h2>
+<ul><li>The SQL boxes run on a copy of the Pagila database inside your own browser. Queries you type or run are not sent anywhere.</li>
+<li>The pages are hosted on GitHub Pages and load fonts from Google Fonts; those services receive the usual web request data, such as your IP address.</li></ul>
+<h2>When you sign in to answer class activities</h2>
+<ul><li>Sign-in uses Google and accepts only UC San Diego (ucsd.edu) accounts. The slides receive your name, profile picture link, ucsd.edu email address and Google account ID; nothing else from your Google account is requested.</li>
+<li>When you press Submit on an activity, we store your email address, the activity, your answer (a vote, a number, a short written answer, an exit ticket, or the SQL you submitted), for a submitted query whether its result matched the expected result and how many rows and columns it returned, and the time. Submitting again replaces your earlier answer.</li>
+<li>The answers are stored in a Supabase database (United States).</li></ul>
+<h2>Who can see your answers</h2>
+<ul><li>You can see your own answers. The instructor can see every student's answers.</li>
+<li>Classmates see only totals across the class (for example, how many people chose each option), never names or individual answers.</li></ul>
+<h2>Questions</h2>
+<p>Email the instructor at <a href="mailto:bsalimi@ucsd.edu">bsalimi@ucsd.edu</a>.</p>
 </body></html>`)
 // the instructor's live answers page
 const cfg = JSON.parse(fs.readFileSync('data/supabase.json', 'utf8'))
