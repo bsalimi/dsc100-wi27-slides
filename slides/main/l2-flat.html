@@ -5,6 +5,6 @@
 <span class="sq-k">ORDER BY</span> film_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">film_id</th><th>special_features</th></tr><tr><td class="n">1</td><td>{"Deleted Scenes","Behind the Scenes"}</td></tr><tr><td class="n">2</td><td>{Trailers,"Deleted Scenes"}</td></tr><tr><td class="n">3</td><td>{Trailers,"Deleted Scenes"}</td></tr></table></div>
 <div class="pts"><div class="b"><div class="sq"></div><p>special_features holds a <span class="w">list</span> in each cell. PostgreSQL allows it, but it is <span class="w">not 1NF</span>.</p></div>
 <div class="b" data-click="1"><div class="sq"></div><p>The flat way: one row per (film, feature), like film_actor's one row per (actor, film).</p></div></div>
-<p class="pn">55</p>
+<p class="pn">57</p>
 
 </section>

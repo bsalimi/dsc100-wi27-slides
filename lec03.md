@@ -33,7 +33,7 @@ clicks: 3
 
 ---
 layout: deck
-clicks: 3
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l3-fk" />
@@ -208,7 +208,7 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 2
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="l3-natural" />
@@ -467,7 +467,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 2
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="l3-cw5" />

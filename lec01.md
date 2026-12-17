@@ -26,14 +26,14 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 2
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="m-devs" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="m-uses" />
@@ -54,7 +54,7 @@ clicks: 4
 
 ---
 layout: deck
-clicks: 3
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="m-ai-2024" />
@@ -110,7 +110,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
 <DeckSlide deck="main" id="l1p1-06s" />
@@ -124,7 +124,7 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
 <DeckSlide deck="main" id="l1p1-06" />
@@ -176,14 +176,14 @@ layout: deck
 clicks: 2
 ---
 
-<DeckSlide deck="main" id="p-intro" />
+<DeckSlide deck="main" id="d-needs" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 1
 ---
 
-<DeckSlide deck="main" id="d-needs" />
+<DeckSlide deck="main" id="p-intro" />
 
 ---
 layout: deck
@@ -194,7 +194,21 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
+clicks: 3
+---
+
+<DeckSlide deck="main" id="c-txn-why" />
+
+---
+layout: deck
+clicks: 2
+---
+
+<DeckSlide deck="main" id="c-sql2" />
+
+---
+layout: deck
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="c-data" />
@@ -271,14 +285,14 @@ clicks: 3
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
 <DeckSlide deck="main" id="c-models-look" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
 <DeckSlide deck="main" id="c-models-dbs" />

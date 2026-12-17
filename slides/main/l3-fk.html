@@ -1,4 +1,4 @@
-<section class="v2 f40" data-slide="l3-fk" id="l3-fk" style="gap:40px">
+<section class="v2 f40" data-slide="l3-fk" id="l3-fk" style="gap:82px">
 <h2>A linking table connects actors and films</h2>
 <p class="tl">psql: \d film_actor, its two foreign keys</p>
 <pre class="code s30">FOREIGN KEY (actor_id) REFERENCES actor(actor_id)
@@ -10,7 +10,6 @@ FOREIGN KEY (film_id) REFERENCES film(film_id)</pre>
 <div class="pts" style="width:740px"><div class="b"><div class="sq"></div><p>One row per <span class="d">(actor, film)</span> pair: 5,462 rows.</p></div>
 <div class="b" data-click="1"><div class="sq"></div><p><span class="d">actor_id</span> points to a row of actor; <span class="d">film_id</span> to a row of film.</p></div>
 <div class="b" data-click="2"><div class="sq"></div><p>Actors <span class="m">and</span> titles need rows from both ends: a join.</p></div></div></div>
-<p class="take" data-click="3"><span class="r">Takeaway:</span> a join follows these foreign keys inside one query.</p>
-<p class="pn">96</p>
+<p class="pn">98</p>
 
 </section>

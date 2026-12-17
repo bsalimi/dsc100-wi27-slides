@@ -4,19 +4,22 @@
   "slide": "c-sql",
   "k": 1,
   "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT title, rental_rate FROM film WHERE film_id = 611;",
+  "cls": "code s26",
+  "sql": "SELECT film_id, title, rental_rate\nFROM film\nWHERE title = 'MUSKETEERS WAIT';",
   "static": {
    "cols": [
+    "film_id",
     "title",
     "rental_rate"
    ],
    "numCols": [
+    true,
     false,
     true
    ],
    "rows": [
     [
+     "611",
      "MUSKETEERS WAIT",
      "4.99"
     ]
@@ -33,21 +36,52 @@
   "slide": "c-sql",
   "k": 2,
   "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT first_name, last_name FROM customer WHERE customer_id = 291;",
+  "cls": "code s26",
+  "sql": "SELECT title\nFROM film\n  JOIN film_category USING (film_id)\n  JOIN category USING (category_id)\nWHERE name = 'Animation'\nORDER BY title\nLIMIT 3;",
   "static": {
    "cols": [
-    "first_name",
-    "last_name"
+    "title"
    ],
    "numCols": [
-    false,
     false
    ],
    "rows": [
     [
-     "TONI",
-     "HOLT"
+     "AFRICAN EGG"
+    ],
+    [
+     "ALLEY EVOLUTION"
+    ],
+    [
+     "ARGONAUTS TOWN"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": "first 3 of 148 rows"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "c-sql2",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s26",
+  "sql": "BEGIN;\nINSERT INTO rental (rental_date, inventory_id, customer_id, staff_id)\nVALUES ('2026-07-28 18:00', 2787, 291, 6)\nRETURNING rental_id;\nINSERT INTO payment (customer_id, staff_id, rental_id, amount, payment_date)\nVALUES (291, 6, 87605, 4.99, '2026-07-28 18:00');\nCOMMIT;",
+  "static": {
+   "cols": [
+    "rental_id"
+   ],
+   "numCols": [
+    true
+   ],
+   "rows": [
+    [
+     "87605"
     ]
    ],
    "rowCls": [
@@ -77,90 +111,6 @@
     ]
    ],
    "rowCls": [
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "c-dm-rental",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT COUNT(*) FROM rental WHERE customer_id = 291;",
-  "static": {
-   "cols": [
-    "count"
-   ],
-   "numCols": [
-    true
-   ],
-   "rows": [
-    [
-     "64"
-    ]
-   ],
-   "rowCls": [
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "c-dm-rental",
-  "k": 2,
-  "mode": "none",
-  "cls": "code s30",
-  "sql": "INSERT INTO rental (rental_date,\n  inventory_id, customer_id, staff_id)\nVALUES ('2026-07-29', 2787, 291, 1);",
-  "printedOutput": "INSERT 0 1"
- },
- {
-  "deck": "main",
-  "slide": "c-models",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT actor_id, film_id\nFROM film_actor\nWHERE film_id = 1\nORDER BY actor_id LIMIT 5;",
-  "static": {
-   "cols": [
-    "actor_id",
-    "film_id"
-   ],
-   "numCols": [
-    true,
-    true
-   ],
-   "rows": [
-    [
-     "1",
-     "1"
-    ],
-    [
-     "10",
-     "1"
-    ],
-    [
-     "20",
-     "1"
-    ],
-    [
-     "30",
-     "1"
-    ],
-    [
-     "40",
-     "1"
-    ]
-   ],
-   "rowCls": [
-    "",
-    "",
-    "",
-    "",
     ""
    ],
    "footer": null

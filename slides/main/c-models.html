@@ -7,17 +7,14 @@
 </div>
 <div class="col" style="width:548px;gap:8px">
 <p class="tl">As a relation: rows in a table</p>
-<p class="ql">In plain English: which actors are in film 1?</p>
-<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> actor_id, film_id
-<span class="sq-k">FROM</span> film_actor
-<span class="sq-k">WHERE</span> film_id = <span class="sq-n">1</span>
-<span class="sq-k">ORDER BY</span> actor_id <span class="sq-k">LIMIT</span> <span class="sq-n">5</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">actor_id</th><th class="n">film_id</th></tr><tr><td class="n">1</td><td class="n">1</td></tr><tr><td class="n">10</td><td class="n">1</td></tr><tr><td class="n">20</td><td class="n">1</td></tr><tr><td class="n">30</td><td class="n">1</td></tr><tr><td class="n">40</td><td class="n">1</td></tr></table></div>
+<p class="ql">film_actor: the first 5 of film 1's 10 rows</p>
+<div class="outblk"><table class="res s30"><tr><th class="n">actor_id</th><th class="n">film_id</th></tr><tr><td class="n">1</td><td class="n">1</td></tr><tr><td class="n">10</td><td class="n">1</td></tr><tr><td class="n">20</td><td class="n">1</td></tr><tr><td class="n">30</td><td class="n">1</td></tr><tr><td class="n">40</td><td class="n">1</td></tr></table></div>
 </div>
 </div>
 <div class="pts">
 <div class="b"><div class="sq"></div><p>The <span class="d">graph model</span>: nodes (things) and edges (links between them). Neo4j; social networks, fraud detection.</p></div>
 <div class="b" data-click="1"><div class="sq"></div><p>This quarter: the <span class="d">relational model</span>. <span class="d">Vectors</span> (week 8) and <span class="d">JSON</span> (week 10) come back later.</p></div>
 </div>
-<p class="pn">33</p>
+<p class="pn">35</p>
 
 </section>

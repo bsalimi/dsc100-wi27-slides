@@ -191,3 +191,4 @@ section.v2 p.tfoot { font-size: 22px; color: #676D7A; margin: 0; }
 section.v2 table.res.tight th, section.v2 table.res.tight td { padding-left: 9px; padding-right: 9px; }
 section.v2 div.titlerow { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
 section.v2 p.step { font-size: 28px; font-weight: 600; color: #676D7A; white-space: nowrap; }
+section.v2 p.cap a { color: inherit; text-decoration: underline; text-decoration-color: #B8BDC7; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }

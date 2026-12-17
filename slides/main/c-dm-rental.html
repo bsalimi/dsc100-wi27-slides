@@ -1,14 +1,9 @@
 <section class="v2 f40" data-slide="c-dm-rental" id="c-dm-rental" style="gap:24px">
 <h2 class="how">Structure, operations and constraints on a table</h2>
 <div class="row" style="gap:28px;align-items:center"><div class="col" style="width:220px;gap:4px"><p class="tl">Structure</p><p class="ts">columns and their types</p></div><div class="outblk"><table class="res s30"><tr><th>column_name</th><th>data_type</th></tr><tr><td>rental_id</td><td>integer</td></tr><tr><td>rental_date</td><td>timestamp with time zone</td></tr></table></div></div>
-<div class="row" style="gap:28px;align-items:center"><div class="col" style="width:220px;gap:4px"><p class="tl m">Operations</p><p class="ts">a query retrieves data</p></div><div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> rental <span class="sq-k">WHERE</span> customer_id = <span class="sq-n">291</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">count</th></tr><tr><td class="n">64</td></tr></table></div></div>
-<div class="row" style="gap:28px;align-items:center"><div class="col" style="width:220px;gap:4px"><p class="tl m">Operations</p><p class="ts">a modification adds a row</p></div><pre class="code s30" data-q="2"><span class="sq-k">INSERT INTO</span> rental (rental_date,
-  inventory_id, customer_id, staff_id)
-<span class="sq-k">VALUES</span> (<span class="sq-s">'2026-07-29'</span>, <span class="sq-n">2787</span>, <span class="sq-n">291</span>, <span class="sq-n">1</span>);
-INSERT 0 1</pre></div>
-<div class="row" style="gap:28px;align-items:center"><div class="col" style="width:220px;gap:4px"><p class="tl w">Constraints</p><p class="ts">rules on every row: a primary key and a foreign key</p></div><pre class="code s30"><span class="sq-k">PRIMARY KEY</span> (rental_id)
-<span class="sq-k">FOREIGN KEY</span> (inventory_id)
-  <span class="sq-k">REFERENCES</span> inventory(inventory_id)</pre></div>
-<p class="pn">32</p>
+<div class="row" style="gap:28px;align-items:center"><div class="col" style="width:220px;gap:4px"><p class="tl m">Operations</p><p class="ts">a query retrieves data</p></div><p style="width:1400px">Ask a question: how many rentals has customer 291 made? <span class="d">64.</span></p></div>
+<div class="row" style="gap:28px;align-items:center"><div class="col" style="width:220px;gap:4px"><p class="tl m">Operations</p><p class="ts">a modification adds a row</p></div><p style="width:1400px">Change the data: record a new rental of copy 2787 by customer 291.</p></div>
+<div class="row" style="gap:28px;align-items:center"><div class="col" style="width:220px;gap:4px"><p class="tl w">Constraints</p><p class="ts">rules every row must follow</p></div><p style="width:1400px">Every rental has its own number, never shared. A rental must point to a copy that exists.</p></div>
+<p class="pn">34</p>
 
 </section>

@@ -4,7 +4,6 @@
 <span class="sq-k">FROM</span> film <span class="sq-k">NATURAL</span> <span class="sq-k">JOIN</span> film_actor;</pre><table class="res s30" data-out="1"><tr><th class="n">count</th></tr><tr><td class="n">0</td></tr></table></div>
 <div class="pts"><div class="b"><div class="sq"></div><p>film and film_actor both have <span class="m">film_id</span> and <span class="m">last_update</span>. NATURAL JOIN matched <span class="w">both</span>.</p></div>
 <div class="b" data-click="1"><div class="sq"></div><p>last_update is when a row was last changed. Here no film_actor row has its film's exact last_update: <span class="w">every pair is dropped</span>. No error.</p></div></div>
-<p class="take" data-click="2"><span class="r">Takeaway:</span> write the join condition yourself, with ON or USING. NATURAL JOIN guesses.</p>
-<p class="pn">121</p>
+<p class="pn">123</p>
 
 </section>
