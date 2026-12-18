@@ -112,7 +112,7 @@
   "lecture": 2,
   "slide": 7,
   "page": "60",
-  "title": "Row stores look up records; column stores scan columns",
+  "title": "Row stores fetch rows; column stores scan columns",
   "type": "choice",
   "label": "Total one column over every row: which layout reads less?",
   "options": [
