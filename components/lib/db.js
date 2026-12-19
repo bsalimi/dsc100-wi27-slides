@@ -50,10 +50,11 @@ export function getDb() {
 }
 
 // Runs one at a time (PGlite is single-connection). Same text, same result: cached.
-export function runSql(text, { cached = true } = {}) {
-  if (cached && cache.has(text)) return cache.get(text)
-  const p = queue.then(async () => runGuarded(await getDb(), text))
+export function runSql(text, { cached = true, prelude = '' } = {}) {
+  const key = prelude + '\u0000' + text
+  if (cached && cache.has(key)) return cache.get(key)
+  const p = queue.then(async () => runGuarded(await getDb(), text, prelude))
   queue = p.catch(() => {})
-  if (cached) { cache.set(text, p); p.catch(() => cache.delete(text)) }
+  if (cached) { cache.set(key, p); p.catch(() => cache.delete(key)) }
   return p
 }

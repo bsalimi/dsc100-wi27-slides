@@ -1337,9 +1337,56 @@
   "deck": "main",
   "slide": "l2-insert",
   "k": 1,
-  "mode": "none",
+  "mode": "table",
   "cls": "code s30",
-  "sql": "INSERT INTO film_review VALUES\n  (1, 611, 291, 5, '2026-01-06'),\n  (2,   1, 291, 3, '2026-01-07'),\n  (3,   2, 130, 4, NULL);\n\nSELECT * FROM film_review;"
+  "sql": "INSERT INTO film_review VALUES\n  (1, 611, 291, 5, '2026-01-06'),\n  (2,   1, 291, 3, '2026-01-07'),\n  (3,   2, 130, 4, NULL);\n\nSELECT * FROM film_review;",
+  "static": {
+   "cols": [
+    "review_id",
+    "film_id",
+    "customer_id",
+    "stars",
+    "written_on"
+   ],
+   "numCols": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "rows": [
+    [
+     "1",
+     "611",
+     "291",
+     "5",
+     "2026-01-06"
+    ],
+    [
+     "2",
+     "1",
+     "291",
+     "3",
+     "2026-01-07"
+    ],
+    [
+     "3",
+     "2",
+     "130",
+     "4",
+     ""
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": "(3 rows)"
+  },
+  "hlTexts": [],
+  "prelude": "CREATE TABLE film_review (\n  review_id    INTEGER PRIMARY KEY,\n  film_id      INTEGER REFERENCES film(film_id),\n  customer_id  INTEGER REFERENCES customer(customer_id),\n  stars        SMALLINT,\n  written_on   DATE\n);"
  },
  {
   "deck": "main",
@@ -1347,7 +1394,8 @@
   "k": 1,
   "mode": "none",
   "cls": "code s32",
-  "sql": "UPDATE film_review\nSET stars = 4\nWHERE review_id = 2;"
+  "sql": "UPDATE film_review\nSET stars = 4\nWHERE review_id = 2;",
+  "prelude": "CREATE TABLE film_review (\n  review_id    INTEGER PRIMARY KEY,\n  film_id      INTEGER REFERENCES film(film_id),\n  customer_id  INTEGER REFERENCES customer(customer_id),\n  stars        SMALLINT,\n  written_on   DATE\n);\nINSERT INTO film_review VALUES\n  (1, 611, 291, 5, '2026-01-06'),\n  (2,   1, 291, 3, '2026-01-07'),\n  (3,   2, 130, 4, NULL);"
  },
  {
   "deck": "main",
@@ -1355,7 +1403,8 @@
   "k": 2,
   "mode": "none",
   "cls": "code s32",
-  "sql": "DELETE FROM film_review\nWHERE review_id = 3;"
+  "sql": "DELETE FROM film_review\nWHERE review_id = 3;",
+  "prelude": "CREATE TABLE film_review (\n  review_id    INTEGER PRIMARY KEY,\n  film_id      INTEGER REFERENCES film(film_id),\n  customer_id  INTEGER REFERENCES customer(customer_id),\n  stars        SMALLINT,\n  written_on   DATE\n);\nINSERT INTO film_review VALUES\n  (1, 611, 291, 5, '2026-01-06'),\n  (2,   1, 291, 3, '2026-01-07'),\n  (3,   2, 130, 4, NULL);"
  },
  {
   "deck": "main",
@@ -1363,7 +1412,8 @@
   "k": 1,
   "mode": "none",
   "cls": "code s32",
-  "sql": "ALTER TABLE film_review ADD COLUMN body TEXT;\nSELECT * FROM film_review;"
+  "sql": "ALTER TABLE film_review ADD COLUMN body TEXT;\nSELECT * FROM film_review;",
+  "prelude": "CREATE TABLE film_review (\n  review_id    INTEGER PRIMARY KEY,\n  film_id      INTEGER REFERENCES film(film_id),\n  customer_id  INTEGER REFERENCES customer(customer_id),\n  stars        SMALLINT,\n  written_on   DATE\n);\nINSERT INTO film_review VALUES\n  (1, 611, 291, 5, '2026-01-06'),\n  (2,   1, 291, 3, '2026-01-07'),\n  (3,   2, 130, 4, NULL);\nUPDATE film_review\nSET stars = 4\nWHERE review_id = 2;\nDELETE FROM film_review\nWHERE review_id = 3;"
  },
  {
   "deck": "main",
@@ -1376,7 +1426,8 @@
   "static": {
    "error": "ERROR:  relation \"film_review\" does not exist"
   },
-  "hlTexts": []
+  "hlTexts": [],
+  "prelude": "CREATE TABLE film_review (\n  review_id    INTEGER PRIMARY KEY,\n  film_id      INTEGER REFERENCES film(film_id),\n  customer_id  INTEGER REFERENCES customer(customer_id),\n  stars        SMALLINT,\n  written_on   DATE\n);\nINSERT INTO film_review VALUES\n  (1, 611, 291, 5, '2026-01-06'),\n  (2,   1, 291, 3, '2026-01-07'),\n  (3,   2, 130, 4, NULL);\nUPDATE film_review\nSET stars = 4\nWHERE review_id = 2;\nDELETE FROM film_review\nWHERE review_id = 3;"
  },
  {
   "deck": "main",

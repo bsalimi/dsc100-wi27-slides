@@ -2,7 +2,7 @@
 // One master slide, rendered in its own shadow root so the deck's CSS applies exactly as in Claude Slides.
 // Fragments follow Slidev's clicks; SQL blocks are editable and run on the in-browser Pagila database;
 // results printed on the master slide are produced live by running the query.
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
 import live from '../data/live.json'
 import { getDb, runSql, dbState } from './lib/db.js'
@@ -15,7 +15,11 @@ import sqlCss from '../decks/sql.css?raw'
 import runtimeCss from './lib/runtime.css?raw'
 
 const props = defineProps<{ deck: string, id: string }>()
-const { $clicks, $renderContext } = useSlideContext()
+const { $clicks, $renderContext, $nav, $page } = useSlideContext()
+const active = computed(() => $page.value === $nav.value.currentSlideNo)
+// Auto-run: once a query and the place for its result are both on screen, the query runs by itself after this delay
+const AUTO_RUN_MS = 10000
+const armers: Array<() => void> = []
 const host = ref<HTMLElement>()
 const pages = import.meta.glob('../slides/*/*.html', { query: '?raw', import: 'default' })
 const CSS: Record<string, string> = { main: mainCss, sql: sqlCss }
@@ -36,7 +40,9 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text = '
 function wire(section: HTMLElement, pre: HTMLElement, context: string) {
   const k = pre.dataset.q!
   const key = `${props.deck}/${props.id}/${k}`
-  const hint: any = (live as any)[key]
+  const entry: any = (live as any)[key]
+  const prelude: string = entry?.prelude || ''          // earlier slides' table changes, run first (hidden)
+  const hint: any = entry?.mode ? entry : null
   const out = pre.querySelector<HTMLElement>(':scope > .lv-out')
   const table = section.querySelector<HTMLElement>(`table[data-out="${k}"]`)
   const foot = section.querySelector<HTMLElement>(`[data-outfoot="${k}"]`)
@@ -185,7 +191,7 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
     busyNote.classList.remove('idle')
     busyNote.textContent = dbState.status === 'ready' ? 'running…' : 'loading the database…'
     try {
-      const r: any = await runSql(plan ? `EXPLAIN (COSTS OFF) ${textOf()}` : textOf(), { cached: true })
+      const r: any = await runSql(plan ? `EXPLAIN (COSTS OFF) ${textOf()}` : textOf(), { cached: true, prelude })
       if (!alive) return
       if (slot && hint) {
         // the result appears where the slide shows it, for the slide's query or a changed one
@@ -206,6 +212,22 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
 
   // printed and overview pages keep the master's result; a live slide waits for Run
   if (hint && slot && context !== 'overview' && context !== 'print') waitForRun()
+
+  // 10 s after the query and its result area are on screen, run it once by itself (if nobody ran or changed it)
+  if (hint && slot && (context === 'slide' || context === 'presenter')) {
+    let timer: ReturnType<typeof setTimeout> | null = null, done = false
+    const shownNow = () => active.value && !pre.closest('.dk-hidden') && !slot.closest('.dk-hidden')
+    armers.push(() => {
+      if (done || !shownNow()) { if (timer) { clearTimeout(timer); timer = null } return }
+      if (timer) return
+      timer = setTimeout(() => {
+        timer = null
+        if (!alive || done || !shownNow() || busy) return
+        if (!edited() && slots.some(s => s.classList.contains('lv-pending'))) { done = true; run() }
+      }, AUTO_RUN_MS)
+    })
+    runBtn.addEventListener('click', () => { done = true })
+  }
 }
 
 onMounted(async () => {
@@ -221,12 +243,15 @@ onMounted(async () => {
   const pres = [...root.querySelectorAll<HTMLElement>('pre[data-q]:not([data-norun])')]
   if (pres.length && context !== 'overview') getDb().catch(() => {})
   pres.forEach(p => wire(section, p, context))
+  setTimeout(arm, 0)
   if (section.dataset.quiz) {
     try { unmountQuiz = mountQuiz(section, JSON.parse(section.dataset.quiz), context, () => alive) } catch (e) { console.error(e) }
     if (context !== 'print' && context !== 'overview') getDb().catch(() => {})
   }
 })
 watch($clicks, applyClicks)
+const arm = () => armers.forEach(f => f())
+watch([active, $clicks], () => setTimeout(arm, 0))
 onBeforeUnmount(() => { alive = false; unmountQuiz?.() })
 </script>
 

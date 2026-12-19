@@ -9,14 +9,14 @@ import { resultHash } from '../components/lib/check.js'
 const qs = JSON.parse(fs.readFileSync(new URL('../data/queries.json', import.meta.url)))
 const db = await loadDb()
 await db.exec(fs.readFileSync(new URL('../data/setup.sql', import.meta.url), 'utf8'))
-async function run(sql) { return runGuarded(db, sql) }
+async function run(sql, prelude = '') { return runGuarded(db, sql, prelude) }
 const verified = {}, report = []
 let ok = 0, bad = 0, err = 0, plain = 0
 for (const q of qs) {
   const key = `${q.deck}/${q.slide}/${q.k}`
   let r, e = ''
   if (process.env.TRACE) console.error(key)
-  try { r = await run(q.mode === 'plan' ? `EXPLAIN (COSTS OFF) ${q.sql}` : q.sql) } catch (x) { e = x.message }
+  try { r = await run(q.mode === 'plan' ? `EXPLAIN (COSTS OFF) ${q.sql}` : q.sql, q.prelude || '') } catch (x) { e = x.message }
   if (q.mode === 'plan') {
     // the slide prints EXPLAIN's plan: the live plan must use the same first node (Index Scan, Seq Scan, ...)
     if (e) { err++; report.push(`- **${key}** EXPLAIN error: ${e}`); continue }
@@ -66,6 +66,8 @@ for (const qz of quizzes) {
 }
 fs.writeFileSync(new URL('../data/answers.json', import.meta.url), JSON.stringify(answers))
 console.log('answers', Object.keys(answers).length)
+// a query that builds on earlier slides' table changes carries them along, whether or not its result is checked
+for (const q of qs) if (q.prelude) { const key = `${q.deck}/${q.slide}/${q.k}`; verified[key] = { ...(verified[key] || {}), prelude: q.prelude } }
 fs.writeFileSync(new URL('../data/live.json', import.meta.url), JSON.stringify(verified))
 fs.writeFileSync(new URL('../data/check-report.md', import.meta.url), `# SQL check\n\n${ok} results match the master slides and are generated live; ${bad} differ; ${err} fail to run; ${plain} blocks have no printed result.\n\n${report.join('\n')}\n`)
 console.log({ ok, bad, err, plain })

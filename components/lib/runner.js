@@ -5,12 +5,14 @@ export const MAX_ROWS = 2000
 const MAX_COUNT = 2000000
 const raw = new Proxy({}, { get: () => (x) => x, has: () => true })
 
-export async function runGuarded(db, text) {
+export async function runGuarded(db, text, prelude = '') {
   const stmts = splitSql(text)
   if (!stmts.length) return { cols: [], types: [], rows: [], total: 0, note: 'nothing to run' }
   const t0 = (typeof performance !== 'undefined' ? performance : Date).now()
   let out
   await db.transaction(async (tx) => {
+    // statements from earlier slides that this one builds on (a practice table made and filled there)
+    if (prelude) await tx.exec(prelude)
     // a slide that creates a helper table the session already has: drop it inside this
     // (rolled-back) run so the CREATE works, and the session's copy comes back afterwards
     for (const m of text.matchAll(/CREATE\s+TEMP(?:ORARY)?\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)/gi))

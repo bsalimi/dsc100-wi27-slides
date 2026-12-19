@@ -49,6 +49,9 @@ def _quiz_neighbors():
     return {(it['deck'], it['anchor']) for it in mod.Q + mod.E if it['place'] in ('before', 'after')}
 QUIZ_NEIGHBORS = _quiz_neighbors()
 
+# Slides that build one practice table step by step: each later slide's runs start from the earlier slides' changes
+CHAINS = [('main', ['l2-create', 'l2-insert', 'l2-change', 'l2-alter'])]
+
 # Code that is not Pagila SQL: shown, never run (another company's schema, a graph query, a syntax template)
 NORUN_SLIDES = {('main', 'm-silent'), ('main', 'dm-graph')}
 
@@ -217,6 +220,12 @@ def transform(deck, sid, raw, blobs_needed, queries):
                     if sib.name == 'table' and 'res' in sib.get('class', []):
                         tbl = sib; break
                     if sib.name == 'pre': break
+            if tbl is None and len(sec.find_all('pre', class_='code')) == 1:
+                # the slide's only query, with its result table in the block right after it (often revealed on a click)
+                nxt = pre.find_next_sibling()
+                if nxt is not None and nxt.name == 'div' and nxt.find('pre') is None:
+                    cand = nxt.find('table', class_='res')
+                    if cand is not None and len(nxt.find_all('table', class_='res')) == 1: tbl = cand
             if tbl is not None:
                 hdr = [th.get_text().strip() for th in tbl.find_all('th')]
                 numc = [('n' in th.get('class', [])) for th in tbl.find_all('th')]
@@ -384,6 +393,20 @@ def main():
                      'type': qz['type'], 'label': qz.get('label', ''), 'options': qz.get('options'), 'fields': qz.get('fields'), 'checked': bool(qz.get('answerSql'))})
     dash.sort(key=lambda d: (d['lecture'], d['slide']))
     json.dump(dash, open(os.path.join(SITE, 'data', 'dashboard.json'), 'w'), indent=1)
+    # Every run is rolled back, so a slide that uses a table made or changed on an earlier slide gets those
+    # statements run first, hidden, in the same rolled-back run (its prelude).
+    by = {}
+    for q in queries: by.setdefault((q['deck'], q['slide']), []).append(q)
+    for deck, chain in CHAINS:
+        acc = []
+        for sid in chain:
+            qs = sorted(by.get((deck, sid), []), key=lambda q: q['k'])
+            for q in qs:
+                if acc: q['prelude'] = '\n'.join(acc)
+            for q in qs:
+                for st in q.get('sql', '').split(';'):
+                    st = st.strip()
+                    if re.match(r'(CREATE|INSERT|UPDATE|DELETE|ALTER)\b', st, re.I): acc.append(st + ';')
     json.dump(queries, open(os.path.join(SITE, 'data', 'queries.json'), 'w'), indent=1)
     open(os.path.join(SITE, 'data', 'setup.sql'), 'w').write('\n'.join(SETUP.values()) + '\n')
 

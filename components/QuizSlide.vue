@@ -113,7 +113,12 @@ function toggleCounts() {
   clearInterval(timer)
   if (showCounts.value) { loadCounts(); timer = setInterval(loadCounts, 4000) }
 }
-watch(step, () => { status.value = ''; if (showCounts.value) loadCounts(); fit() })
+watch(step, () => {
+  status.value = ''
+  if (onComment.value && showCounts.value) { showCounts.value = false; clearInterval(timer) }   // no class view of comments
+  else if (showCounts.value) loadCounts()
+  fit()
+})
 
 // size the text so the slide is filled but nothing spills (again when the answer is shown)
 const root = ref<HTMLElement>()
@@ -174,9 +179,7 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
     <template v-else>
       <p class="qs-stem">{{ item.essay }}</p>
       <textarea v-model="essay" class="qs-essay" rows="6" maxlength="1500" placeholder="A sentence or two is plenty." @keydown="quiet" />
-      <div v-if="showCounts && answers.length" class="qs-list">
-        <p v-for="(a, k) in answers" :key="k"><b>{{ a.email.replace('@ucsd.edu', '') }}</b>: {{ a.answer }}</p>
-      </div>
+      <!-- comments are private: they are never shown as class results (the instructor reads them on the dashboard) -->
     </template>
 
     <div class="qs-foot" v-if="!print">
@@ -190,7 +193,7 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
         <button v-if="!onComment && (hasEssay || step < steps.length - 1)" class="qs-btn" @click="step++">{{ picked[i] === null ? 'Skip' : 'Next' }} →</button>
         <button v-if="onComment" class="qs-btn" :disabled="!essay.trim()" @click="sendEssay">Send</button>
       </template>
-      <button v-if="auth.configured && auth.user && (isInstructor() || onComment || recorded[i])" class="qs-btn ghost" @click="toggleCounts">{{ showCounts ? 'Hide class results' : 'Class results' }}</button>
+      <button v-if="auth.configured && auth.user && !onComment && (isInstructor() || recorded[i])" class="qs-btn ghost" @click="toggleCounts">{{ showCounts ? 'Hide class results' : 'Class results' }}</button>
     </div>
   </div>
   <div v-else class="qs"><p class="qs-stem">Question {{ id }} is missing from data/questions.json.</p></div>
