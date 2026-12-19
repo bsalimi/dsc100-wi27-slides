@@ -1,0 +1,15 @@
+<section class="v2" data-slide="dm-kv" id="dm-kv" style="gap:38px">
+<h2>The key-value model: one value per unique key</h2>
+<div class="row" style="gap:18px;align-items:center"><svg fill="none" height="80" stroke="#172033" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" style="min-width:72px" viewbox="0 0 24 24" width="80"><path d="M9.8007 1.2411C6.9479 0.8456 1.2422 0.6438 1.2422 3.0327C1.2422 6.0187 0.0195 22.1391 3.0741 22.7363C5.5194 23.2125 8.5781 22.934 9.8007 22.7363M14.1991 1.2411C17.0519 0.8456 22.7576 0.6438 22.7576 3.0327C22.7576 6.0187 23.9803 22.1391 20.9216 22.7363C18.4804 23.2125 15.4217 22.934 14.1991 22.7363"></path></svg><div class="box know" style="flex:1"><p>In the <span class="d">key-value model</span>, data is a set of pairs: each unique key maps to one value.</p></div></div>
+<div class="row" style="gap:40px;align-items:center">
+<div class="col" style="width:760px;gap:10px">
+<img alt="Redis docs: SET bike:1 Deimos, then GET bike:1 returns Deimos." class="shot" src="%BASE%_blob/9f7754cfc80e104abe626b2508f40b8f.png" style="width:760px;height:317px"/>
+<p class="cap"><a href="https://redis.io/docs/latest/develop/data-types/strings/">Redis docs, “Redis strings” · Dec 2026</a></p>
+</div>
+<pre class="code s28" style="flex:1"><span class="sq-k">EXPIRE</span> bike:1 <span class="sq-n">60</span>
+<span class="sq-s">(integer) 1</span></pre>
+</div>
+<div class="pts" style="gap:20px"><div class="b"><div class="sq"></div><p><span class="d">Structure:</span> unique keys, each mapped to one value (a string, list, hash…).</p></div><div class="b"><div class="sq"></div><p><span class="d">Constraints:</span> keys are unique and can expire; no schema, no links.</p></div><div class="b"><div class="sq"></div><p><span class="d">Query language:</span> commands on one key: <code>SET</code>, <code>GET</code>, <code>DEL</code>, <code>EXPIRE</code>.</p></div><div class="b"><div class="sq"></div><p><span class="d">Used for:</span> caches, sessions, message queues.</p></div><div class="b"><div class="sq"></div><p><span class="d">Systems:</span> Redis, Amazon DynamoDB, Memcached.</p></div></div>
+<p class="pn">36</p>
+
+</section>

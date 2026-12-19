@@ -40,6 +40,13 @@ clicks: 3
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l6-one" />
+
+---
+layout: deck
 clicks: 1
 ---
 
@@ -51,6 +58,13 @@ clicks: 1
 ---
 
 <DeckSlide deck="sql" id="l6-in" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l6-join" />
 
 ---
 layout: deck
@@ -142,6 +156,13 @@ clicks: 0
 ---
 
 <DeckSlide deck="sql" id="l6-unnest-q" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l6-unnest" />
 
 ---
 layout: deck
@@ -362,6 +383,13 @@ clicks: 0
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l6-mono" />
+
+---
+layout: deck
 clicks: 1
 ---
 
@@ -443,3 +471,10 @@ clicks: 4
 ---
 
 <DeckSlide deck="sql" id="l6-close" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/exit-l6" />

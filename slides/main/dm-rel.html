@@ -1,0 +1,16 @@
+<section class="v2" data-slide="dm-rel" id="dm-rel" style="gap:48px">
+<h2>The relational model: tables linked by keys</h2>
+<div class="row" style="gap:18px;align-items:center"><svg fill="none" height="80" stroke="#1D4ED8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" style="min-width:72px" viewbox="0 0 24 24" width="80"><path d="M1.0269 10.0075C1.1746 6.5372 1.9732 3.5512 4.6328 3.5512C10.4446 2.9056 22.1627 2.3003 22.54 4.9635C22.6828 5.9723 22.8692 7.8688 22.954 10.0075M1.0269 10.0075C0.9483 11.8233 1.0552 13.8005 1.1641 15.4953M1.0269 10.0075C3.9532 9.9268 8.099 9.8461 12.0001 9.8057M22.954 10.0075C23.0258 11.7829 23.0254 13.7602 22.8668 15.4953M22.954 10.0075C22.6965 9.7654 17.6005 9.725 12.0001 9.8057M22.8668 15.4953C22.5928 18.5216 21.8471 20.9024 20.1838 20.7006C18.6872 20.4989 15.4094 20.741 12.0001 20.9024M22.8668 15.4953C19.8994 15.576 15.7113 15.6567 11.8052 15.697M1.1641 15.4953C1.2485 16.8269 1.334 17.9567 1.334 18.7638C1.334 21.0638 6.819 21.1445 12.0001 20.9024M1.1641 15.4953C1.1787 15.7374 6.2024 15.7374 11.8052 15.697M11.8052 15.697C11.8464 13.6391 11.9291 11.3794 12.0001 9.8057M11.8052 15.697C11.7492 18.4813 11.7701 20.9024 12.0001 20.9024"></path></svg><div class="box know" style="flex:1"><p>In the <span class="d">relational model</span>, data is a set of tables: rows of values under named columns, linked by keys.</p></div></div>
+<div class="row" style="gap:40px;align-items:center">
+<div class="col" style="width:850px;gap:10px">
+<div class="outblk"><table class="res s30"><tr><th class="n">rental_id</th><th>rental_date</th><th class="n">inventory_id</th><th class="n">customer_id</th></tr><tr><td class="n">1</td><td>2022-05-24</td><td class="n">367</td><td class="n">130</td></tr><tr><td class="n">2</td><td>2022-05-24</td><td class="n">1525</td><td class="n">459</td></tr><tr><td class="n">3</td><td>2022-05-24</td><td class="n">1711</td><td class="n">408</td></tr></table><p class="tfoot">(3 rows)</p></div>
+<p class="cap">Pagila’s rental table, course database · Dec 2026</p>
+</div>
+<pre class="code s24" data-q="1" style="flex:1"><span class="sq-k">SELECT</span> rental_date
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> customer_id = <span class="sq-n">130</span>;</pre>
+</div>
+<div class="pts" style="gap:30px"><div class="b"><div class="sq"></div><p><span class="d">Structure:</span> tables of rows and columns; every row has the same columns.</p></div><div class="b"><div class="sq"></div><p><span class="d">Constraints:</span> a fixed schema with column types; keys identify rows and link tables.</p></div><div class="b"><div class="sq"></div><p><span class="d">Query language:</span> SQL, the standard language of relational systems.</p></div><div class="b"><div class="sq"></div><p><span class="d">Used for:</span> business records: sales, payments, accounts, enrollments.</p></div><div class="b"><div class="sq"></div><p><span class="d">Systems:</span> PostgreSQL, MySQL, Oracle, SQL Server.</p></div></div>
+<p class="pn">39</p>
+
+</section>

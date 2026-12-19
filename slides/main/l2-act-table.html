@@ -1,0 +1,10 @@
+<section class="v2 f40" data-act="sql" data-quiz='{"type": "sql", "id": "main/l2-act-table"}' data-slide="l2-act-table" id="l2-act-table" style="gap:18px"><h2>Practice: a table whose key is two columns</h2><div class="box q"><p class="boxt">Write it in the class environment (5 minutes, ungraded)</p><p>Create watchlist(<u>customer_id</u>, <u>film_id</u>, added_on): the films a customer wants to rent. Both ids point to Pagila's tables.</p><p>Add films 611 and 1 for Toni Holt (customer 291). Then add film 611 for her again. What happens, and why?</p></div><div class="col" data-click="1" style="gap:10px"><p class="tl r">Answer</p><pre class="code s24" data-q="1" style="white-space:pre-wrap"><span class="sq-k">CREATE TABLE</span> watchlist (
+  customer_id  <span class="sq-k">INTEGER REFERENCES</span> customer(customer_id),
+  film_id      <span class="sq-k">INTEGER REFERENCES</span> film(film_id),
+  added_on     <span class="sq-k">DATE</span>,
+  <span class="sq-k">PRIMARY KEY</span> (customer_id, film_id)
+);
+<span class="sq-k">INSERT INTO</span> watchlist <span class="sq-k">VALUES</span> (<span class="sq-n">291</span>, <span class="sq-n">611</span>, <span class="sq-s">'2026-01-06'</span>), (<span class="sq-n">291</span>, <span class="sq-n">1</span>, <span class="sq-s">'2026-01-06'</span>);
+<span class="sq-k">INSERT INTO</span> watchlist <span class="sq-k">VALUES</span> (<span class="sq-n">291</span>, <span class="sq-n">611</span>, <span class="sq-s">'2026-01-09'</span>);
+<span class="lv-out" data-out="1"><span class="sq-e">ERROR:  duplicate key value violates unique constraint "watchlist_pkey"</span>
+DETAIL:  Key (customer_id, film_id)=(291, 611) already exists.</span></pre><p>The key is the pair, so the same customer and film can't appear twice.</p></div><p class="pn">100</p></section>

@@ -119,11 +119,77 @@
  },
  {
   "deck": "main",
-  "slide": "c-json",
+  "slide": "dm-graph",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s28",
+  "sql": "CREATE CONSTRAINT FOR (b:Book)\nREQUIRE b.isbn IS UNIQUE"
+ },
+ {
+  "deck": "main",
+  "slide": "dm-rel",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s24",
+  "sql": "SELECT rental_date\nFROM rental\nWHERE customer_id = 130;"
+ },
+ {
+  "deck": "main",
+  "slide": "p-rows",
   "k": 1,
   "mode": "none",
   "cls": "code s30",
-  "sql": "SELECT jsonb_pretty(\n  jsonb_build_object(\n    'film_id', film_id,\n    'title', title,\n    'special_features',\n      special_features))\nFROM film WHERE film_id = 1;"
+  "sql": "SELECT film_id, title,\n  rating, rental_rate\nFROM film\nORDER BY film_id LIMIT 3;"
+ },
+ {
+  "deck": "main",
+  "slide": "p-rows",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT customer_id, first_name,\n  last_name, store_id\nFROM customer\nORDER BY customer_id LIMIT 3;"
+ },
+ {
+  "deck": "main",
+  "slide": "p-rows",
+  "k": 3,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT rental_id, rental_date::date,\n  inventory_id, customer_id\nFROM rental\nORDER BY rental_id LIMIT 3;"
+ },
+ {
+  "deck": "main",
+  "slide": "c-types",
+  "k": 1,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "UPDATE film SET rental_rate = 'cheap' WHERE film_id = 1;",
+  "printedOutput": "ERROR:  invalid input syntax for type numeric: \"cheap\"",
+  "static": {
+   "error": "ERROR:  invalid input syntax for type numeric: \"cheap\""
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "c-schema",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s26",
+  "sql": "SELECT film_id, title, rental_rate\nFROM film ORDER BY film_id LIMIT 3;"
+ },
+ {
+  "deck": "main",
+  "slide": "c-key",
+  "k": 1,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "INSERT INTO film (film_id, title, language_id)\nVALUES (1, 'TEST FILM', 1);",
+  "printedOutput": "ERROR:  duplicate key value violates unique constraint \"film_pkey\"\nDETAIL:  Key (film_id)=(1) already exists.",
+  "static": {
+   "error": "ERROR:  duplicate key value violates unique constraint \"film_pkey\"\nDETAIL:  Key (film_id)=(1) already exists."
+  },
+  "hlTexts": []
  },
  {
   "deck": "main",
@@ -131,7 +197,7 @@
   "k": 1,
   "mode": "table",
   "cls": "code s30",
-  "sql": "SELECT COUNT(*) AS films,\n       COUNT(DISTINCT title) AS titles,\n       COUNT(DISTINCT rating) AS ratings\nFROM film;",
+  "sql": "SELECT COUNT(*) AS films, COUNT(DISTINCT title) AS titles,\n       COUNT(DISTINCT rating) AS ratings FROM film;",
   "static": {
    "cols": [
     "films",
@@ -159,23 +225,141 @@
  },
  {
   "deck": "main",
-  "slide": "l2-where",
+  "slide": "c-multikey",
   "k": 1,
   "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT rental_id FROM rental\nWHERE rental_date = '2026-07-04';",
+  "cls": "code s22",
+  "sql": "SELECT actor_id, film_id\nFROM film_actor\nWHERE actor_id = 1\nORDER BY film_id LIMIT 4;",
   "static": {
    "cols": [
-    "rental_id"
+    "actor_id",
+    "film_id"
    ],
    "numCols": [
-    false
+    true,
+    true
    ],
-   "rows": [],
-   "rowCls": [],
-   "footer": "(0 rows)"
+   "rows": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "23"
+    ],
+    [
+     "1",
+     "25"
+    ],
+    [
+     "1",
+     "106"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "footer": null
   },
   "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "c-multikey",
+  "k": 2,
+  "mode": "table",
+  "cls": "code s22",
+  "sql": "SELECT actor_id, film_id\nFROM film_actor\nWHERE film_id = 1\nORDER BY actor_id LIMIT 5;",
+  "static": {
+   "cols": [
+    "actor_id",
+    "film_id"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "10",
+     "1"
+    ],
+    [
+     "20",
+     "1"
+    ],
+    [
+     "30",
+     "1"
+    ],
+    [
+     "40",
+     "1"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "c-multikey",
+  "k": 3,
+  "mode": "table",
+  "cls": "code s22",
+  "sql": "SELECT COUNT(*) AS rows,\n  COUNT(DISTINCT\n  (actor_id, film_id))\n  AS pairs FROM film_actor;",
+  "static": {
+   "cols": [
+    "rows",
+    "pairs"
+   ],
+   "numCols": [
+    true,
+    true
+   ],
+   "rows": [
+    [
+     "5462",
+     "5462"
+    ]
+   ],
+   "rowCls": [
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "c-twokeys",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*) AS countries,\n  COUNT(DISTINCT country) AS names\nFROM country;"
+ },
+ {
+  "deck": "main",
+  "slide": "c-twokeys",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT city_id, city, country_id\nFROM city\nWHERE city = 'London';"
  },
  {
   "deck": "main",
@@ -214,11 +398,7 @@
    ],
    "footer": null
   },
-  "hlTexts": [
-   "310",
-   "349",
-   "483"
-  ]
+  "hlTexts": []
  },
  {
   "deck": "main",
@@ -253,159 +433,6 @@
    "rowCls": [
     "",
     "",
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "l2-flat",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT film_id, special_features FROM film\nORDER BY film_id LIMIT 3;",
-  "static": {
-   "cols": [
-    "film_id",
-    "special_features"
-   ],
-   "numCols": [
-    true,
-    false
-   ],
-   "rows": [
-    [
-     "1",
-     "{\"Deleted Scenes\",\"Behind the Scenes\"}"
-    ],
-    [
-     "2",
-     "{Trailers,\"Deleted Scenes\"}"
-    ],
-    [
-     "3",
-     "{Trailers,\"Deleted Scenes\"}"
-    ]
-   ],
-   "rowCls": [
-    "",
-    "",
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "l2-impl",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT film_id, title, rating\nFROM film\nORDER BY film_id LIMIT 3;",
-  "static": {
-   "cols": [
-    "film_id",
-    "title",
-    "rating"
-   ],
-   "numCols": [
-    true,
-    false,
-    false
-   ],
-   "rows": [
-    [
-     "1",
-     "ACADEMY DINOSAUR",
-     "PG"
-    ],
-    [
-     "2",
-     "ACE GOLDFINGER",
-     "G"
-    ],
-    [
-     "3",
-     "ADAPTATION HOLES",
-     "NC-17"
-    ]
-   ],
-   "rowCls": [
-    "",
-    "",
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "l2-impl2",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT film_id, title, rating\nFROM film\nORDER BY film_id LIMIT 3;",
-  "static": {
-   "cols": [
-    "film_id",
-    "title",
-    "rating"
-   ],
-   "numCols": [
-    true,
-    false,
-    false
-   ],
-   "rows": [
-    [
-     "1",
-     "ACADEMY DINOSAUR",
-     "PG"
-    ],
-    [
-     "2",
-     "ACE GOLDFINGER",
-     "G"
-    ],
-    [
-     "3",
-     "ADAPTATION HOLES",
-     "NC-17"
-    ]
-   ],
-   "rowCls": [
-    "",
-    "",
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "l2-pdi",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT COUNT(*) FROM payment;",
-  "static": {
-   "cols": [
-    "count"
-   ],
-   "numCols": [
-    true
-   ],
-   "rows": [
-    [
-     "51061"
-    ]
-   ],
-   "rowCls": [
     ""
    ],
    "footer": null
@@ -633,7 +660,7 @@
   "k": 1,
   "mode": "table",
   "cls": "code s36",
-  "sql": "SELECT title, length,\n       ROUND(length / 60.0, 2) AS hours,\n       rental_rate * 2 AS two_nights\nFROM film\nWHERE film_id <= 3\nORDER BY film_id;",
+  "sql": "SELECT title, length,\n       ROUND(length / 60.0, 2) AS hours,\n       rental_rate * 2 AS two_nights\nFROM film\nWHERE film_id <= 5\nORDER BY film_id;",
   "static": {
    "cols": [
     "title",
@@ -665,9 +692,23 @@
      "50",
      "0.83",
      "5.98"
+    ],
+    [
+     "AFFAIR PREJUDICE",
+     "117",
+     "1.95",
+     "5.98"
+    ],
+    [
+     "AFRICAN EGG",
+     "130",
+     "2.17",
+     "5.98"
     ]
    ],
    "rowCls": [
+    "",
+    "",
     "",
     "",
     ""
@@ -846,7 +887,7 @@
   "slide": "l2-ww-res",
   "k": 1,
   "mode": "table",
-  "cls": "code s30",
+  "cls": "code s32",
   "sql": "SELECT title\nFROM film\nWHERE rating = 'G'\n  AND length > 100\n  AND film_id <= 6\nORDER BY film_id;",
   "static": {
    "cols": [
@@ -873,29 +914,41 @@
  },
  {
   "deck": "main",
-  "slide": "l2-andor-q",
+  "slide": "l2-how",
   "k": 1,
-  "mode": "table",
+  "mode": "plan",
   "cls": "code s30",
-  "sql": "SELECT COUNT(*)\nFROM film\nWHERE rating = 'G' OR rating = 'PG'\n  AND length > 180;",
+  "sql": "SELECT title FROM film\nWHERE film_id = 611;",
   "static": {
-   "cols": [
-    "count"
-   ],
-   "numCols": [
-    true
-   ],
-   "rows": [
-    [
-     "182"
-    ]
-   ],
-   "rowCls": [
-    ""
-   ],
-   "footer": null
+   "lines": [
+    "Index Scan using film_pkey on film",
+    "  Index Cond: (film_id = 611)"
+   ]
   },
   "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-how",
+  "k": 2,
+  "mode": "plan",
+  "cls": "code s30",
+  "sql": "SELECT title FROM film\nWHERE rating = 'G' AND length > 100;",
+  "static": {
+   "lines": [
+    "Seq Scan on film",
+    "  Filter: ((length > 100) AND (rating = 'G'))"
+   ]
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-andor-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT COUNT(*)\nFROM film\nWHERE rating = 'G' OR rating = 'PG'\n  AND length > 180;"
  },
  {
   "deck": "main",
@@ -1221,6 +1274,45 @@
  },
  {
   "deck": "main",
+  "slide": "l2-orderby",
+  "k": 1,
+  "mode": "table",
+  "cls": "code s30",
+  "sql": "SELECT title, length FROM film\nORDER BY length DESC, title\nLIMIT 3;",
+  "static": {
+   "cols": [
+    "title",
+    "length"
+   ],
+   "numCols": [
+    false,
+    true
+   ],
+   "rows": [
+    [
+     "CHICAGO NORTH",
+     "185"
+    ],
+    [
+     "CONTROL ANTHEM",
+     "185"
+    ],
+    [
+     "DARN FORRESTER",
+     "185"
+    ]
+   ],
+   "rowCls": [
+    "",
+    "",
+    ""
+   ],
+   "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
   "slide": "l2-distinct",
   "k": 1,
   "mode": "table",
@@ -1301,45 +1393,6 @@
  },
  {
   "deck": "main",
-  "slide": "l2-orderby",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT title, length FROM film\nORDER BY length DESC, title\nLIMIT 3;",
-  "static": {
-   "cols": [
-    "title",
-    "length"
-   ],
-   "numCols": [
-    false,
-    true
-   ],
-   "rows": [
-    [
-     "CHICAGO NORTH",
-     "185"
-    ],
-    [
-     "CONTROL ANTHEM",
-     "185"
-    ],
-    [
-     "DARN FORRESTER",
-     "185"
-    ]
-   ],
-   "rowCls": [
-    "",
-    "",
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
   "slide": "l2-ex",
   "k": 1,
   "mode": "table",
@@ -1379,6 +1432,108 @@
     ""
    ],
    "footer": null
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-create",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s32",
+  "sql": "CREATE TABLE film_review (\n  review_id    INTEGER PRIMARY KEY,\n  film_id      INTEGER NOT NULL REFERENCES film(film_id),\n  customer_id  INTEGER NOT NULL REFERENCES customer(customer_id),\n  stars        SMALLINT NOT NULL,\n  written_on   DATE\n);"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-insert",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "INSERT INTO film_review VALUES\n  (1, 611, 291, 5, '2026-01-06'),\n  (2,   1, 291, 3, '2026-01-07'),\n  (3,   2, 130, 4, NULL);\n\nSELECT * FROM film_review;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-refuse",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s28",
+  "sql": "INSERT INTO film_review\nVALUES (1, 2, 291, 4, NULL);",
+  "printedOutput": "ERROR:  duplicate key value violates unique constraint \"film_review_pkey\""
+ },
+ {
+  "deck": "main",
+  "slide": "l2-refuse",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s28",
+  "sql": "INSERT INTO film_review\nVALUES (NULL, 2, 291, 4, NULL);",
+  "printedOutput": "ERROR:  null value in column \"review_id\" of relation \"film_review\" violates not-null constraint"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-refuse",
+  "k": 3,
+  "mode": "none",
+  "cls": "code s28",
+  "sql": "INSERT INTO film_review\nVALUES (4, 99999, 291, 4, NULL);",
+  "printedOutput": "ERROR:  insert or update on table \"film_review\" violates foreign key constraint \"film_review_film_id_fkey\""
+ },
+ {
+  "deck": "main",
+  "slide": "l2-refuse",
+  "k": 4,
+  "mode": "none",
+  "cls": "code s28",
+  "sql": "INSERT INTO film_review\nVALUES (5, 2, 291, 'great', NULL);",
+  "printedOutput": "ERROR:  invalid input syntax for type smallint: \"great\""
+ },
+ {
+  "deck": "main",
+  "slide": "l2-change",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s32",
+  "sql": "UPDATE film_review\nSET stars = 4\nWHERE review_id = 2;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-change",
+  "k": 2,
+  "mode": "none",
+  "cls": "code s32",
+  "sql": "DELETE FROM film_review\nWHERE review_id = 3;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-alter",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s32",
+  "sql": "ALTER TABLE film_review ADD COLUMN body TEXT;\nSELECT * FROM film_review;"
+ },
+ {
+  "deck": "main",
+  "slide": "l2-alter",
+  "k": 2,
+  "mode": "error",
+  "cls": "code s30",
+  "sql": "DROP TABLE film_review;\nSELECT * FROM film_review;",
+  "printedOutput": "ERROR:  relation \"film_review\" does not exist",
+  "static": {
+   "error": "ERROR:  relation \"film_review\" does not exist"
+  },
+  "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-act-table",
+  "k": 1,
+  "mode": "error",
+  "cls": "code s24",
+  "sql": "CREATE TABLE watchlist (\n  customer_id  INTEGER REFERENCES customer(customer_id),\n  film_id      INTEGER REFERENCES film(film_id),\n  added_on     DATE,\n  PRIMARY KEY (customer_id, film_id)\n);\nINSERT INTO watchlist VALUES (291, 611, '2026-01-06'), (291, 1, '2026-01-06');\nINSERT INTO watchlist VALUES (291, 611, '2026-01-09');",
+  "printedOutput": "ERROR:  duplicate key value violates unique constraint \"watchlist_pkey\"\nDETAIL:  Key (customer_id, film_id)=(291, 611) already exists.",
+  "static": {
+   "error": "ERROR:  duplicate key value violates unique constraint \"watchlist_pkey\"\nDETAIL:  Key (customer_id, film_id)=(291, 611) already exists."
   },
   "hlTexts": []
  },
@@ -1575,10 +1730,10 @@
  },
  {
   "deck": "main",
-  "slide": "l3-where",
+  "slide": "l3-openq",
   "k": 1,
   "mode": "table",
-  "cls": "code s30",
+  "cls": "code s40",
   "sql": "SELECT rental_id, inventory_id\nFROM rental\nWHERE customer_id = 291\nORDER BY rental_id LIMIT 2;",
   "static": {
    "cols": [
@@ -2116,7 +2271,7 @@
   "slide": "l3-using",
   "k": 1,
   "mode": "table",
-  "cls": "code s30",
+  "cls": "code s32",
   "sql": "SELECT COUNT(*)\nFROM film_actor\nJOIN film USING (film_id);",
   "static": {
    "cols": [
@@ -2142,7 +2297,7 @@
   "slide": "l3-using",
   "k": 2,
   "mode": "table",
-  "cls": "code s30",
+  "cls": "code s32",
   "sql": "SELECT COUNT(*)\nFROM film_actor fa JOIN film f\n  ON f.film_id = fa.film_id;",
   "static": {
    "cols": [
@@ -2176,7 +2331,7 @@
   "slide": "l3-natural",
   "k": 1,
   "mode": "table",
-  "cls": "code s30",
+  "cls": "code s40",
   "sql": "SELECT COUNT(*)\nFROM film NATURAL JOIN film_actor;",
   "static": {
    "cols": [
@@ -2511,10 +2666,10 @@
  },
  {
   "deck": "main",
-  "slide": "l3-whereB",
+  "slide": "l3-openqB",
   "k": 1,
   "mode": "table",
-  "cls": "code s30",
+  "cls": "code s40",
   "sql": "SELECT actor_id FROM film_actor\nWHERE film_id = 1 AND film_id = 9;",
   "static": {
    "cols": [
@@ -2685,7 +2840,7 @@
   "slide": "l3-self",
   "k": 1,
   "mode": "list",
-  "cls": "code s30",
+  "cls": "code s32",
   "sql": "SELECT actor_id FROM film_actor\nWHERE film_id = 1;",
   "printedOutput": "1, 10, 20, 30, 40,\n53, 108, 162, 188, 198",
   "static": {
@@ -2717,7 +2872,7 @@
   "slide": "l3-self",
   "k": 2,
   "mode": "list",
-  "cls": "code s30",
+  "cls": "code s32",
   "sql": "SELECT actor_id FROM film_actor\nWHERE film_id = 9;",
   "printedOutput": "10, 22, 26, 53, 68,\n108, 130, 175, 194",
   "static": {
@@ -2867,7 +3022,7 @@
   "slide": "l3-swalk-res",
   "k": 1,
   "mode": "table",
-  "cls": "code s30",
+  "cls": "code s32",
   "sql": "SELECT a.actor_id\nFROM film_actor a JOIN film_actor b\n  ON b.actor_id = a.actor_id\nWHERE a.film_id = 1 AND b.film_id = 9\n  AND a.actor_id IN (10, 20)\n  AND b.actor_id IN (10, 20);",
   "static": {
    "cols": [
@@ -2935,7 +3090,7 @@
   "slide": "l3-selfex",
   "k": 1,
   "mode": "table",
-  "cls": "code s30",
+  "cls": "code s32",
   "sql": "SELECT a.film_id\nFROM film_actor a\n  JOIN film_actor b\n    ON b.film_id = a.film_id\nWHERE a.actor_id = 1\n  AND b.actor_id = 10\nORDER BY a.film_id;",
   "static": {
    "cols": [
@@ -2965,7 +3120,7 @@
   "slide": "l3-selfex",
   "k": 2,
   "mode": "table",
-  "cls": "code s30",
+  "cls": "code s32",
   "sql": "SELECT film_id, title\nFROM film\nWHERE film_id IN (1, 980)\nORDER BY film_id;",
   "static": {
    "cols": [

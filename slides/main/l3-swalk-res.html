@@ -1,14 +1,14 @@
-<section class="v2 f40" data-slide="l3-swalk-res" id="l3-swalk-res" style="gap:30px">
+<section class="v2 f48" data-slide="l3-swalk-res" id="l3-swalk-res" style="gap:44px">
 <h2 class="res">Each copy of the table plays its own role</h2>
 <p class="tl r">The real self join on the same 3 rows</p>
-<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> a.actor_id
+<div class="outblk"><pre class="code s32" data-q="1"><span class="sq-k">SELECT</span> a.actor_id
 <span class="sq-k">FROM</span> film_actor a <span class="sq-k">JOIN</span> film_actor b
   <span class="sq-k">ON</span> b.actor_id = a.actor_id
 <span class="sq-k">WHERE</span> a.film_id = <span class="sq-n">1</span> <span class="sq-k">AND</span> b.film_id = <span class="sq-n">9</span>
   <span class="sq-k">AND</span> a.actor_id <span class="sq-k">IN</span> (<span class="sq-n">10</span>, <span class="sq-n">20</span>)
-  <span class="sq-k">AND</span> b.actor_id <span class="sq-k">IN</span> (<span class="sq-n">10</span>, <span class="sq-n">20</span>);</pre><table class="res s30" data-out="1"><tr><th class="n">actor_id</th></tr><tr><td class="n">10</td></tr></table></div>
+  <span class="sq-k">AND</span> b.actor_id <span class="sq-k">IN</span> (<span class="sq-n">10</span>, <span class="sq-n">20</span>);</pre><table class="res s32" data-out="1"><tr><th class="n">actor_id</th></tr><tr><td class="n">10</td></tr></table></div>
 <div class="pts"><div class="b"><div class="sq"></div><p>Copy a finds a film 1 row, copy b a film 9 row, and <span class="m">ON</span> makes them the <span class="d">same actor</span>.</p></div>
 <div class="b" data-click="1"><div class="sq"></div><p>A row paired with itself never passes: it cannot be in film 1 and film 9 at once.</p></div></div>
-<p class="pn">149</p>
+<p class="pn">170</p>
 
 </section>

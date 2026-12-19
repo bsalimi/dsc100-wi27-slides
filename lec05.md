@@ -47,6 +47,13 @@ clicks: 0
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l5-nwalk" />
+
+---
+layout: deck
 clicks: 2
 ---
 
@@ -173,6 +180,13 @@ clicks: 0
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l5-mystery" />
+
+---
+layout: deck
 clicks: 2
 ---
 
@@ -184,6 +198,13 @@ clicks: 1
 ---
 
 <DeckSlide deck="sql" id="l5-mystery2" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l5-having" />
 
 ---
 layout: deck
@@ -233,6 +254,13 @@ clicks: 2
 ---
 
 <DeckSlide deck="sql" id="l5-sem4" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l5-wh" />
 
 ---
 layout: deck
@@ -373,3 +401,10 @@ clicks: 5
 ---
 
 <DeckSlide deck="sql" id="l5-close" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/exit-l5" />

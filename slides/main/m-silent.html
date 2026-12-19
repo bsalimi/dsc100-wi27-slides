@@ -1,4 +1,4 @@
-<section class="v2 f36" data-slide="m-silent" id="m-silent" style="gap:22px">
+<section class="v2 f36" data-slide="m-silent" id="m-silent" style="gap:16px">
 <h2 class="lim">A wrong query can return a plausible number</h2>
 <div class="row" style="gap:36px;align-items:center">
 <div class="col" style="width:460px;gap:10px">
@@ -12,7 +12,7 @@
 </div>
 <img alt="From the post: the query SELECT region, SUM(gross_amount) FROM fct_orders GROUP BY region returns $14.86 million, and it looks plausible. It's still wrong." class="shot" src="%BASE%_blob/c9b7bf60ff3bb7ca5a0f53edfc24296e.png" style="width:1296px;height:146px"/>
 <img alt="From the post: the actual revenue figure is $11.36 million, an overstatement of 30.8%, because gross_amount is a pre-discount, pre-refund number, refunds live in a table that never gets joined, cancelled and pending orders are still counted, and internal test accounts are flagged rather than excluded." class="shot" src="%BASE%_blob/b83d2f3abaa1577703e8f4eb82e0fbd4.png" style="width:1040px;height:160px"/>
-<p class="take" data-click="2"><span class="r">Takeaway:</span> the query runs and returns a number. <span class="w">Nothing tells you the number is wrong.</span></p>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> getting SQL right takes <span class="w">domain knowledge and a grasp of a large schema</span>. That's hard for AI: what gross_amount means and where refunds live aren't in the column names.</p>
 <p class="pn">9</p>
 
 </section>

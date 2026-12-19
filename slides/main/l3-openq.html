@@ -1,0 +1,11 @@
+<section class="v2 f52" data-slide="l3-openq" id="l3-openq" style="gap:56px">
+<h2 class="q">Which films did a customer rent?</h2>
+<div class="box q"><p class="boxt">Opening question, left open in Lecture 2</p>
+<p>Which films did Toni Holt rent? Her 64 rentals are in <span class="m">rental</span>; the titles are in <span class="m">film</span>. No single table has both.</p>
+<div class="outblk"><pre class="code s40" data-q="1"><span class="sq-k">SELECT</span> rental_id, inventory_id
+<span class="sq-k">FROM</span> rental
+<span class="sq-k">WHERE</span> customer_id = <span class="sq-n">291</span>
+<span class="sq-k">ORDER BY</span> rental_id <span class="sq-k">LIMIT</span> <span class="sq-n">2</span>;</pre><table class="res s40" data-out="1"><tr><th class="n">rental_id</th><th class="n">inventory_id</th></tr><tr><td class="n">54</td><td class="n">2787</td></tr><tr><td class="n">747</td><td class="n">1993</td></tr></table></div></div>
+<p class="pn">113</p>
+
+</section>

@@ -1,6 +1,6 @@
-<section class="v2 f40" data-slide="l3-general" id="l3-general" style="gap:26px">
+<section class="v2 f48" data-slide="l3-general" id="l3-general" style="gap:39px">
 <h2 class="how">Any number of tables: one loop per table</h2>
-<pre class="code s30">for each row r in rental:
+<pre class="code s32">for each row r in rental:
   for each row i in inventory:
     for each row f in film:
       if i.inventory_id = r.inventory_id
@@ -10,6 +10,6 @@
 <div class="pts"><div class="b"><div class="sq"></div><p>Toni Holt's query has three tables, so <span class="d">three loops</span>: rental, inventory, film.</p></div>
 <div class="b"><div class="sq"></div><p>The ON and WHERE conditions decide which <span class="d">combinations</span> stay: a rental, its copy, that copy's film.</p></div>
 <div class="b" data-click="1"><div class="sq"></div><p>For these joins, the order of the tables doesn't change the answer.</p></div></div>
-<p class="pn">128</p>
+<p class="pn">145</p>
 
 </section>

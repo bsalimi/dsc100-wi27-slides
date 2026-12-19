@@ -1,12 +1,13 @@
-<section class="v2 f40" data-quiz='{"type": "number", "label": "Your guess: how many rentals on July 4, 2026?", "id": "main/l2-where"}' data-slide="l2-where" id="l2-where" style="gap:40px">
-<h2>Last time: tables and keys. Today: first queries</h2>
-<div class="pts"><div class="b"><div class="sq"></div><p>Last lecture: Pagila's tables, their <span class="d">keys</span>, and the <span class="d">foreign keys</span> that link them.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>Today: what a table promises, then <span class="m">SELECT, FROM and WHERE</span>, the core of every query.</p></div>
-<div class="b" data-click="2"><div class="sq"></div><p>By the end you can write a one-table query and predict its result.</p></div></div>
-<div class="box q"><p class="boxt">Opening question</p>
-<p>How many rentals happened on July 4, 2026? A query like the ones AI tools write says: <span class="w">none</span>. Keep it in mind; we come back to it at the end.</p>
-<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rental_id <span class="sq-k">FROM</span> rental
-<span class="sq-k">WHERE</span> rental_date = <span class="sq-s">'2026-07-04'</span>;</pre><table class="res s30" data-out="1"><tr><th>rental_id</th></tr></table><p class="tfoot" data-outfoot="1">(0 rows)</p></div></div>
-<p class="pn">55</p>
+<section class="v2 f44" data-slide="l2-where" id="l2-where" style="gap:48px">
+<h2>Last time: tables and keys. Today: writing SQL</h2>
+<div class="col" style="gap:16px"><p class="tl">Last lecture</p>
+<div class="pts"><div class="b"><div class="sq"></div><p>A <span class="d">database</span> keeps related data; a <span class="d">DBMS</span> such as PostgreSQL manages it and answers SQL.</p></div>
+<div class="b"><div class="sq"></div><p>A <span class="d">data model</span> has structure, operations and constraints; relational databases lead.</p></div>
+<div class="b"><div class="sq"></div><p>Pagila's tables, their <span class="d">keys</span>, and the <span class="d">foreign keys</span> that link them.</p></div></div></div>
+<div class="col" data-click="1" style="gap:16px"><p class="tl">Today</p>
+<div class="pts"><div class="b"><div class="sq"></div><p>More properties of the <span class="d">relational data model</span>.</p></div>
+<div class="b"><div class="sq"></div><p><span class="m">Basic SQL queries</span>: SELECT, FROM and WHERE.</p></div>
+<div class="b"><div class="sq"></div><p>How to <span class="m">create</span> a table and <span class="m">change</span> its rows.</p></div></div></div>
+<p class="pn">60</p>
 
 </section>

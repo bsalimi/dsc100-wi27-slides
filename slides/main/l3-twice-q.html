@@ -1,4 +1,4 @@
-<section class="v2 f40" data-quiz='{"type": "text", "label": "Which query, and how many copies of rental?", "id": "main/l3-twice-q"}' data-slide="l3-twice-q" id="l3-twice-q" style="gap:34px">
+<section class="v2 f40" data-slide="l3-twice-q" id="l3-twice-q" style="gap:34px">
 <h2 class="q">Which query finds a film rented twice?</h2>
 <div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> rentals,
        <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> i.film_id) <span class="sq-k">AS</span> films
@@ -8,6 +8,6 @@
 <div class="box q"><p class="boxt">Think for 2 minutes with your neighbor</p>
 <p>64 rentals, but only 63 different films: one film appears twice. Which query finds it? How many copies of rental do you need, and why?</p></div>
 <div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: two rentals, <span class="d">same customer</span>, different rental_id, copies of the <span class="d">same film</span>.</p></div></div>
-<p class="pn">174</p>
+<p class="pn">195</p>
 
 </section>

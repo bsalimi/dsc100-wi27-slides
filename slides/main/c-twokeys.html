@@ -1,15 +1,21 @@
-<section class="v2 f40" data-slide="c-twokeys" id="c-twokeys" style="gap:24px">
+<section class="v2 f40" data-slide="c-twokeys" id="c-twokeys" style="gap:36px">
 <h2>A table can have more than one key</h2>
-<p class="tl">The rules declared on customer</p>
-<pre class="code s30">customer_pkey      <span class="sq-k">PRIMARY KEY</span> (customer_id)
-customer_uuid_key  <span class="sq-k">UNIQUE</span> (uuid)</pre>
-<p class="tl">Today's 999 customers</p>
-<div class="outblk"><table class="res s30"><tr><th class="n">customers</th><th class="n">distinct_uuids</th><th class="n">distinct_emails</th></tr><tr><td class="n">999</td><td class="n">999</td><td class="n">999</td></tr></table><p class="tfoot">(1 row)</p></div>
-<div class="pts">
-<div class="b"><div class="sq"></div><p><span class="d">customer_id</span> is the primary key: the designers chose it.</p></div>
-<div class="b"><div class="sq"></div><p><span class="d">uuid</span> (a long generated id) is UNIQUE and never empty: a second key.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p><span class="d">email</span> is unique today, but two customers could share one: <span class="w">not a key.</span></p></div>
+<p class="tl">Two of Pagila's tables about places</p>
+<div class="col" style="gap:4px"><p style="font-size:42px">country(<u>country_id</u>, country, last_update)</p>
+<p style="font-size:42px">city(<u>city_id</u>, city, country_id, last_update)</p></div>
+<div class="row" style="gap:24px;align-items:flex-start">
+<div class="col" style="gap:8px"><p class="tl">Every country has its own name</p><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">AS</span> countries,
+  <span class="sq-f">COUNT</span>(<span class="sq-k">DISTINCT</span> country) <span class="sq-k">AS</span> names
+<span class="sq-k">FROM</span> country;</pre><div class="outblk"><table class="res s30"><tr><th class="n">countries</th><th class="n">names</th></tr><tr><td class="n">109</td><td class="n">109</td></tr></table></div></div>
+<div class="col" style="gap:8px"><p class="tl">Two cities named London</p><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> city_id, city, country_id
+<span class="sq-k">FROM</span> city
+<span class="sq-k">WHERE</span> city = <span class="sq-s">'London'</span>;</pre><div class="outblk"><table class="res s30"><tr><th class="n">city_id</th><th>city</th><th class="n">country_id</th></tr><tr><td class="n">312</td><td>London</td><td class="n">102</td></tr><tr><td class="n">313</td><td>London</td><td class="n">20</td></tr></table></div></div>
 </div>
-<p class="pn">49</p>
+<div class="pts">
+<div class="b"><div class="sq"></div><p><span class="d">country_id</span> is the primary key: the designers chose it.</p></div>
+<div class="b"><div class="sq"></div><p><span class="d">country</span> is a second key: no two countries share a name.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="d">city</span> is <span class="w">not a key</span>: London is in the UK (102) and Canada (20).</p></div>
+</div>
+<p class="pn">50</p>
 
 </section>

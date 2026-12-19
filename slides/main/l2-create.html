@@ -1,0 +1,7 @@
+<section class="v2 f44" data-slide="l2-create" id="l2-create" style="gap:36px"><h2>CREATE TABLE: a name, typed columns and keys</h2><p style="font-size:44px">film_review(<u>review_id</u>, film_id, customer_id, stars, written_on)</p><pre class="code s32" data-q="1"><span class="sq-k">CREATE TABLE</span> film_review (
+  review_id    <span class="sq-k">INTEGER PRIMARY KEY</span>,
+  film_id      <span class="sq-k">INTEGER NOT NULL REFERENCES</span> film(film_id),
+  customer_id  <span class="sq-k">INTEGER NOT NULL REFERENCES</span> customer(customer_id),
+  stars        <span class="sq-k">SMALLINT NOT NULL</span>,
+  written_on   <span class="sq-k">DATE</span>
+);</pre><div class="pts"><div class="b"><div class="sq"></div><p>Each review is about one film, by one customer: two <span class="d">foreign keys</span>.</p></div><div class="b" data-click="1"><div class="sq"></div><p><span class="m">NOT NULL</span>: the column can never be empty. written_on has no NOT NULL, so it may be.</p></div><div class="b" data-click="2"><div class="sq"></div><p>The table starts out empty: a schema, and no rows yet.</p></div></div><p class="pn">93</p></section>

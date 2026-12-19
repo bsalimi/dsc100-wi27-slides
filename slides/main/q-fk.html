@@ -1,0 +1,13 @@
+<section class="v2 f44" data-act="choice" data-answer="c" data-slide="q-fk" id="q-fk" style="gap:34px">
+<h2 class="q">Can we delete a row that others point to?</h2>
+<div class="box q" style="gap:14px"><p class="boxt">Think for a minute, then vote</p>
+<p>Copy 2787 has been rented 12 times. The store tries to delete it from inventory. What does the DBMS do?</p>
+<p class="opt">(a) Deletes the copy; its 12 rentals stay as they are.</p>
+<p class="opt">(b) Deletes the copy and its 12 rentals.</p>
+<p class="opt">(c) Rejects the delete: rentals still point to the copy.</p>
+<p class="opt">(d) Deletes the copy and empties inventory_id in those rentals.</p>
+</div>
+<p data-click="1"><span class="r">Answer: (c).</span> rental.inventory_id is a foreign key to inventory, so the DBMS won’t leave rentals pointing to a copy that no longer exists. Pagila’s key is declared to <span class="w">restrict</span> deletes like this one.</p>
+<p class="pn">52</p>
+
+</section>

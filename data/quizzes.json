@@ -1,100 +1,5 @@
 [
  {
-  "type": "choice",
-  "label": "Have you used an AI tool to write code or SQL?",
-  "options": [
-   "Yes, often",
-   "A few times",
-   "Not yet"
-  ],
-  "id": "main/m-why",
-  "deck": "main",
-  "slide": "m-why"
- },
- {
-  "type": "text",
-  "label": "What data must it store, and what must it do?",
-  "id": "main/d-needs",
-  "deck": "main",
-  "slide": "d-needs"
- },
- {
-  "type": "number",
-  "label": "Guess first: how many rentals has customer 291 made?",
-  "id": "main/c-dbms",
-  "deck": "main",
-  "slide": "c-dbms"
- },
- {
-  "type": "choice",
-  "label": "\"Films similar to this one\": which model?",
-  "options": [
-   "Relational",
-   "Key-value",
-   "Vector"
-  ],
-  "id": "main/c-more",
-  "deck": "main",
-  "slide": "c-more"
- },
- {
-  "type": "choice",
-  "label": "Is it a key?",
-  "options": [
-   "title is a key",
-   "rating is a key",
-   "neither is a key"
-  ],
-  "id": "main/c-iskey",
-  "deck": "main",
-  "slide": "c-iskey"
- },
- {
-  "type": "exit",
-  "id": "main/p-schema",
-  "deck": "main",
-  "slide": "p-schema"
- },
- {
-  "type": "number",
-  "label": "Your guess: how many rentals on July 4, 2026?",
-  "id": "main/l2-where",
-  "deck": "main",
-  "slide": "l2-where"
- },
- {
-  "type": "text",
-  "label": "How would you lay them out?",
-  "id": "main/l2-impl",
-  "deck": "main",
-  "slide": "l2-impl"
- },
- {
-  "type": "choice",
-  "label": "Total one column over every row: which layout reads less?",
-  "options": [
-   "Row store",
-   "Column store"
-  ],
-  "id": "main/l2-when",
-  "deck": "main",
-  "slide": "l2-when"
- },
- {
-  "type": "number",
-  "label": "Guess first: how many titles come out?",
-  "id": "main/l2-ww0",
-  "deck": "main",
-  "slide": "l2-ww0"
- },
- {
-  "type": "text",
-  "label": "What did it actually count?",
-  "id": "main/l2-andor-q",
-  "deck": "main",
-  "slide": "l2-andor-q"
- },
- {
   "type": "sql",
   "id": "main/l2-like-q",
   "deck": "main",
@@ -109,15 +14,10 @@
   "slide": "l2-ex"
  },
  {
-  "type": "choice",
-  "label": "Will pandas accept a second film 483?",
-  "options": [
-   "Yes",
-   "No"
-  ],
-  "id": "main/l2-df-ops",
+  "type": "sql",
+  "id": "main/l2-act-table",
   "deck": "main",
-  "slide": "l2-df-ops"
+  "slide": "l2-act-table"
  },
  {
   "type": "sqlfix",
@@ -129,64 +29,12 @@
   "answerFrom": "activities.json"
  },
  {
-  "type": "exit",
-  "id": "main/l2-close",
-  "deck": "main",
-  "slide": "l2-close"
- },
- {
-  "type": "text",
-  "label": "How would you get her film titles?",
-  "id": "main/l3-where",
-  "deck": "main",
-  "slide": "l3-where"
- },
- {
-  "type": "number",
-  "label": "How many rows come back?",
-  "id": "main/l3-cross",
-  "deck": "main",
-  "slide": "l3-cross"
- },
- {
-  "type": "number",
-  "label": "Guess first: how many of the 12 pairs are kept?",
-  "id": "main/l3-sample",
-  "deck": "main",
-  "slide": "l3-sample"
- },
- {
-  "type": "poll",
-  "options": [
-   "a",
-   "b",
-   "c"
-  ],
-  "id": "main/l3-natural-q",
-  "deck": "main",
-  "slide": "l3-natural-q"
- },
- {
   "type": "sql",
   "id": "main/l3-ex",
   "deck": "main",
   "slide": "l3-ex",
   "answerFrom": "main/l3-ex/1",
   "answerSql": "SELECT c.first_name, c.last_name, r.rental_date::date\nFROM rental r\n  JOIN customer c ON c.customer_id = r.customer_id\nWHERE r.inventory_id = 2787\nORDER BY r.rental_date LIMIT 3;"
- },
- {
-  "type": "text",
-  "label": "Your plan: which joins, and what in WHERE?",
-  "id": "main/l3-late-q",
-  "deck": "main",
-  "slide": "l3-late-q"
- },
- {
-  "type": "text",
-  "label": "Why does it return nothing?",
-  "id": "main/l3-whereB",
-  "deck": "main",
-  "slide": "l3-whereB"
  },
  {
   "type": "sql",
@@ -197,57 +45,12 @@
   "answerSql": "SELECT DISTINCT c.name\nFROM rental r\n  JOIN inventory i ON i.inventory_id = r.inventory_id\n  JOIN film_category fc ON fc.film_id = i.film_id\n  JOIN category c ON c.category_id = fc.category_id\nWHERE r.customer_id = 291\nORDER BY c.name LIMIT 3;"
  },
  {
-  "type": "choice",
-  "label": "Guess first: which actor comes out?",
-  "options": [
-   "Actor 10",
-   "Actor 20",
-   "Both",
-   "Neither"
-  ],
-  "id": "main/l3-swalk",
-  "deck": "main",
-  "slide": "l3-swalk"
- },
- {
   "type": "sql",
   "id": "main/l3-selfex-q",
   "deck": "main",
   "slide": "l3-selfex-q",
   "answerFrom": "main/l3-selfex/1",
   "answerSql": "SELECT a.film_id\nFROM film_actor a\n  JOIN film_actor b\n    ON b.film_id = a.film_id\nWHERE a.actor_id = 1\n  AND b.actor_id = 10\nORDER BY a.film_id;"
- },
- {
-  "type": "choice",
-  "label": "Is 78 the answer?",
-  "options": [
-   "Yes",
-   "No"
-  ],
-  "id": "main/l3-both2-q",
-  "deck": "main",
-  "slide": "l3-both2-q"
- },
- {
-  "type": "text",
-  "label": "Which extra pairs?",
-  "id": "main/l3-self-lt",
-  "deck": "main",
-  "slide": "l3-self-lt"
- },
- {
-  "type": "number",
-  "label": "Guess first: how many of the 9 pairs does < keep?",
-  "id": "main/l3-dwalk",
-  "deck": "main",
-  "slide": "l3-dwalk"
- },
- {
-  "type": "text",
-  "label": "Which query, and how many copies of rental?",
-  "id": "main/l3-twice-q",
-  "deck": "main",
-  "slide": "l3-twice-q"
  },
  {
   "type": "sqlfix",
@@ -259,52 +62,12 @@
   "answerFrom": "activities.json"
  },
  {
-  "type": "exit",
-  "id": "main/l3-close",
-  "deck": "main",
-  "slide": "l3-close"
- },
- {
-  "type": "text",
-  "label": "Why only 51,564?",
-  "id": "sql/l4-where",
-  "deck": "sql",
-  "slide": "l4-where"
- },
- {
-  "type": "number",
-  "label": "How many rows does the right one keep?",
-  "id": "sql/l4-cover-q",
-  "deck": "sql",
-  "slide": "l4-cover-q"
- },
- {
   "type": "sql",
   "id": "sql/l4-ex1",
   "deck": "sql",
   "slide": "l4-ex1",
   "answerFrom": "sql/l4-ex1/1",
   "answerSql": "SELECT address_id, address FROM address\nWHERE address2 IS NULL ORDER BY address_id;"
- },
- {
-  "type": "choice",
-  "label": "Guess first: which film gets NULLs?",
-  "options": [
-   "Film 32",
-   "Film 33",
-   "Both",
-   "Neither"
-  ],
-  "id": "sql/l4-trace",
-  "deck": "sql",
-  "slide": "l4-trace"
- },
- {
-  "type": "number",
-  "label": "How many rows now?",
-  "id": "sql/l4-count",
-  "deck": "sql",
-  "slide": "l4-count"
  },
  {
   "type": "sql",
@@ -315,30 +78,6 @@
   "answerSql": "SELECT c.customer_id, c.first_name, c.last_name\nFROM customer c LEFT JOIN rental r\n  ON r.customer_id = c.customer_id\nWHERE r.rental_id IS NULL\nORDER BY c.customer_id;"
  },
  {
-  "type": "poll",
-  "options": [
-   "a",
-   "b",
-   "c"
-  ],
-  "id": "sql/l4-chain-q",
-  "deck": "sql",
-  "slide": "l4-chain-q"
- },
- {
-  "type": "choice",
-  "label": "How many rows?",
-  "options": [
-   "1",
-   "2",
-   "3",
-   "4"
-  ],
-  "id": "sql/l4-rf-full-q",
-  "deck": "sql",
-  "slide": "l4-rf-full-q"
- },
- {
   "type": "sqlfix",
   "label": "Fix the query",
   "answerSql": "SELECT c.customer_id, r.rental_id FROM customer c LEFT JOIN rental r ON r.customer_id = c.customer_id AND r.rental_date >= '2026-07-04' AND r.rental_date < '2026-07-05' ORDER BY c.customer_id LIMIT 3;",
@@ -346,82 +85,6 @@
   "deck": "sql",
   "slide": "l4-ai",
   "answerFrom": "activities.json"
- },
- {
-  "type": "exit",
-  "id": "sql/l4-close",
-  "deck": "sql",
-  "slide": "l4-close"
- },
- {
-  "type": "text",
-  "label": "How can 1,000 films give 2,367?",
-  "id": "sql/l5-where",
-  "deck": "sql",
-  "slide": "l5-where"
- },
- {
-  "type": "numbers",
-  "label": "Your three answers",
-  "fields": [
-   "COUNT(*)",
-   "COUNT(return_date)",
-   "MAX(return_date)"
-  ],
-  "id": "sql/l5-nwalk-q",
-  "deck": "sql",
-  "slide": "l5-nwalk-q"
- },
- {
-  "type": "numbers",
-  "label": "Your three numbers",
-  "fields": [
-   "COUNT(*)",
-   "COUNT(original_language_id)",
-   "MAX(original_language_id)"
-  ],
-  "id": "sql/l5-null",
-  "deck": "sql",
-  "slide": "l5-null"
- },
- {
-  "type": "number",
-  "label": "Guess: how many rows will GROUP BY rental_rate give?",
-  "id": "sql/l5-steps",
-  "deck": "sql",
-  "slide": "l5-steps"
- },
- {
-  "type": "number",
-  "label": "Guess first: how many rows will the query return?",
-  "id": "sql/l5-gw0",
-  "deck": "sql",
-  "slide": "l5-gw0"
- },
- {
-  "type": "text",
-  "label": "How many rows, and what is one row?",
-  "id": "sql/l5-mystery-q",
-  "deck": "sql",
-  "slide": "l5-mystery-q"
- },
- {
-  "type": "text",
-  "label": "Why does PostgreSQL refuse?",
-  "id": "sql/l5-having-q",
-  "deck": "sql",
-  "slide": "l5-having-q"
- },
- {
-  "type": "numbers",
-  "label": "Where does each condition go?",
-  "fields": [
-   "Condition A: WHERE or HAVING",
-   "Condition B: WHERE or HAVING"
-  ],
-  "id": "sql/l5-wh",
-  "deck": "sql",
-  "slide": "l5-wh"
  },
  {
   "type": "sql",
@@ -457,71 +120,12 @@
   "answerFrom": "activities.json"
  },
  {
-  "type": "text",
-  "label": "Your plan: tables, WHERE, HAVING",
-  "id": "sql/l5-jb-q",
-  "deck": "sql",
-  "slide": "l5-jb-q"
- },
- {
-  "type": "exit",
-  "id": "sql/l5-close",
-  "deck": "sql",
-  "slide": "l5-close"
- },
- {
-  "type": "text",
-  "label": "Why is it rejected, and how would you fix it?",
-  "id": "sql/l6-where",
-  "deck": "sql",
-  "slide": "l6-where"
- },
- {
-  "type": "poll",
-  "options": [
-   "a",
-   "b",
-   "c"
-  ],
-  "id": "sql/l6-one",
-  "deck": "sql",
-  "slide": "l6-one"
- },
- {
-  "type": "choice",
-  "label": "Which one counts films?",
-  "options": [
-   "The join (64)",
-   "IN (63)"
-  ],
-  "id": "sql/l6-join",
-  "deck": "sql",
-  "slide": "l6-join"
- },
- {
   "type": "sql",
   "id": "sql/l6-ex1",
   "deck": "sql",
   "slide": "l6-ex1",
   "answerFrom": "sql/l6-ex1/1",
   "answerSql": "SELECT first_name, last_name FROM customer\nWHERE customer_id IN\n  (SELECT r.customer_id FROM rental r\n     JOIN inventory i ON i.inventory_id = r.inventory_id\n   WHERE i.film_id = 611)\nORDER BY last_name, first_name LIMIT 3;"
- },
- {
-  "type": "text",
-  "label": "Your guess: which films?",
-  "id": "sql/l6-cw0",
-  "deck": "sql",
-  "slide": "l6-cw0"
- },
- {
-  "type": "poll",
-  "options": [
-   "a",
-   "b"
-  ],
-  "id": "sql/l6-unnest-q",
-  "deck": "sql",
-  "slide": "l6-unnest-q"
  },
  {
   "type": "sql",
@@ -532,63 +136,12 @@
   "answerSql": "SELECT c.customer_id,\n  (SELECT COUNT(*) FROM payment p\n   WHERE p.customer_id\n       = c.customer_id) AS n\nFROM customer c\nWHERE c.customer_id\n      IN (291, 647, 978)\nORDER BY c.customer_id;"
  },
  {
-  "type": "number",
-  "label": "Guess first: how many of customers 1-4 are kept?",
-  "id": "sql/l6-ew0",
-  "deck": "sql",
-  "slide": "l6-ew0"
- },
- {
-  "type": "text",
-  "label": "What goes wrong?",
-  "id": "sql/l6-where2",
-  "deck": "sql",
-  "slide": "l6-where2"
- },
- {
-  "type": "text",
-  "label": "Your guess: which films?",
-  "id": "sql/l6-nw0",
-  "deck": "sql",
-  "slide": "l6-nw0"
- },
- {
   "type": "sql",
   "id": "sql/l6-ex2",
   "deck": "sql",
   "slide": "l6-ex2",
   "answerFrom": "sql/l6-ex2/1",
   "answerSql": "SELECT f.film_id, f.title FROM film f\nWHERE NOT EXISTS\n  (SELECT 1 FROM inventory i JOIN rental r\n     ON r.inventory_id = i.inventory_id\n   WHERE i.film_id = f.film_id\n     AND r.rental_date >= '2025-01-01'\n     AND r.rental_date <  '2026-01-01')\nORDER BY f.film_id LIMIT 3;"
- },
- {
-  "type": "choice",
-  "label": "Same actors?",
-  "options": [
-   "Yes",
-   "No"
-  ],
-  "id": "sql/l6-atmost-q",
-  "deck": "sql",
-  "slide": "l6-atmost-q"
- },
- {
-  "type": "poll",
-  "options": [
-   "a",
-   "b",
-   "c",
-   "d"
-  ],
-  "id": "sql/l6-mono-q",
-  "deck": "sql",
-  "slide": "l6-mono-q"
- },
- {
-  "type": "text",
-  "label": "How would you list the films?",
-  "id": "sql/l6-wit-q",
-  "deck": "sql",
-  "slide": "l6-wit-q"
  },
  {
   "type": "sqlfix",
@@ -598,54 +151,6 @@
   "deck": "sql",
   "slide": "l6-ai",
   "answerFrom": "activities.json"
- },
- {
-  "type": "exit",
-  "id": "sql/l6-close",
-  "deck": "sql",
-  "slide": "l6-close"
- },
- {
-  "type": "text",
-  "label": "Where did 20 go?",
-  "id": "sql/l7-where",
-  "deck": "sql",
-  "slide": "l7-where"
- },
- {
-  "type": "numbers",
-  "label": "Your four predictions",
-  "fields": [
-   "UNION ALL",
-   "UNION",
-   "INTERSECT",
-   "EXCEPT"
-  ],
-  "id": "sql/l7-tw0",
-  "deck": "sql",
-  "slide": "l7-tw0"
- },
- {
-  "type": "choice",
-  "label": "Your vote",
-  "options": [
-   "A: it fails",
-   "B: it runs"
-  ],
-  "id": "sql/l7-compat-q",
-  "deck": "sql",
-  "slide": "l7-compat-q"
- },
- {
-  "type": "choice",
-  "label": "Same 7 actors?",
-  "options": [
-   "Yes",
-   "No"
-  ],
-  "id": "sql/l7-swap",
-  "deck": "sql",
-  "slide": "l7-swap"
  },
  {
   "type": "sql",
@@ -662,13 +167,6 @@
   "slide": "l7-new-q",
   "answerFrom": "sql/l7-new/1",
   "answerSql": "SELECT customer_id FROM rental\nWHERE rental_date >= '2022-10-01'\n  AND rental_date <  '2022-11-01'\nEXCEPT\nSELECT customer_id FROM rental\nWHERE rental_date < '2022-10-01'\nORDER BY customer_id LIMIT 3;"
- },
- {
-  "type": "text",
-  "label": "What's wrong?",
-  "id": "sql/l7-every-bug-q",
-  "deck": "sql",
-  "slide": "l7-every-bug-q"
  },
  {
   "type": "sql",
@@ -694,11 +192,5 @@
   "deck": "sql",
   "slide": "l7-ai",
   "answerFrom": "activities.json"
- },
- {
-  "type": "exit",
-  "id": "sql/l7-close",
-  "deck": "sql",
-  "slide": "l7-close"
  }
 ]

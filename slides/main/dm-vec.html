@@ -1,0 +1,16 @@
+<section class="v2" data-slide="dm-vec" id="dm-vec" style="gap:30px">
+<h2>The vector model: items found by similarity</h2>
+<div class="row" style="gap:18px;align-items:center"><svg fill="none" height="80" stroke="#172033" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" style="min-width:72px" viewbox="0 0 24 24" width="80"><path d="M20.9344 16.3216C20.9392 13.4889 21.3649 6.7421 22.9915 1.4843C23.0589 1.2664 22.7131 0.9355 22.4944 1.0082C19.1698 2.0977 11.6325 2.8321 6.8723 2.5657M21.7168 1.9524C16.1463 6.9681 5.4999 14.9981 0.9999 22.9998"></path></svg><div class="box know" style="flex:1"><p>In the <span class="d">vector model</span>, each item is stored as a vector: a list of numbers (an embedding) that captures its meaning.</p></div></div>
+<div class="row" style="gap:40px;align-items:center">
+<div class="col" style="width:760px;gap:10px">
+<img alt="Pinecone docs: records A and B, each with an embedding, a list of eight numbers; record A’s embedding is highlighted." class="shot" src="%BASE%_blob/5be66ecf96f0187a19f740098b822b73.png" style="width:760px;height:329px"/>
+<p class="cap"><a href="https://docs.pinecone.io/guides/index-data/upsert-data">Pinecone docs, “Upsert data” · Dec 2026</a></p>
+</div>
+<pre class="code s28" style="flex:1">index.<span class="sq-f">query</span>(
+  vector=[<span class="sq-n">0.1</span>, <span class="sq-n">0.3</span>, ...],
+  top_k=<span class="sq-n">3</span>)</pre>
+</div>
+<div class="pts" style="gap:14px"><div class="b"><div class="sq"></div><p><span class="d">Structure:</span> records with an id, a vector and optional metadata.</p></div><div class="b"><div class="sq"></div><p><span class="d">Constraints:</span> all vectors in an index have one length (its dimension).</p></div><div class="b"><div class="sq"></div><p><span class="d">Query language:</span> nearest-neighbor search: the <code>top_k</code> most similar records.</p></div><div class="b"><div class="sq"></div><p><span class="d">Used for:</span> semantic search, recommendations, AI chatbot retrieval.</p></div><div class="b"><div class="sq"></div><p><span class="d">Systems:</span> Pinecone, Milvus, pgvector in PostgreSQL.</p></div></div>
+<p class="pn">35</p>
+
+</section>

@@ -1,0 +1,15 @@
+<section class="v2" data-slide="dm-graph" id="dm-graph" style="gap:30px">
+<h2>The graph model: nodes connected by relationships</h2>
+<div class="row" style="gap:18px;align-items:center"><svg fill="none" height="80" stroke="#172033" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" style="min-width:72px" viewbox="0 0 24 24" width="80"><path d="M8.3218 2.1764C6.974 1.9141 2.7613 1.9666 1.5468 2.1764M19.3216 14.177C18.0223 13.9228 14.0557 13.9631 12.6838 14.1568C12.599 14.1689 12.5103 14.1366 12.4538 14.068L8.9916 9.9966C9.0158 9.2823 8.9835 7.6723 8.9392 5.9977C8.9028 4.7267 8.8625 3.4193 8.8302 2.4428M8.9392 5.9977H15.1856M8.6365 9.9966C8.1241 9.4841 3.3424 9.355 2.3175 9.355C1.2885 9.355 1.0262 9.5204 1.1594 8.8385C1.2724 8.2776 1.1917 4.6459 0.998 2.3177M19.83 14.4433C19.9027 16.707 20.0358 20.7422 19.9914 21.9971M19.6364 21.9971C19.1239 21.4806 14.3422 21.3515 13.3173 21.3515C12.2883 21.3515 12.0261 21.5169 12.1592 20.839C12.2722 20.2781 12.1915 16.6465 11.9978 14.3182M22.6345 9.9966C22.122 9.4841 17.3444 9.355 16.3154 9.355C15.2905 9.355 15.0242 9.5204 15.1614 8.8385C15.2179 8.5399 15.2259 7.3737 15.1856 5.9977C15.1533 4.7831 15.0887 3.4072 15 2.3177M22.3238 2.1764C20.976 1.9141 16.7593 1.9666 15.5447 2.1764M22.8282 2.4428C22.9048 4.7065 23.034 8.7416 22.9896 9.9966"></path></svg><div class="box know" style="flex:1"><p>In the <span class="d">graph model</span>, data is nodes (things) and relationships (links between two nodes), both with properties.</p></div></div>
+<div class="row" style="gap:40px;align-items:center">
+<div class="col" style="width:680px;gap:10px">
+<img alt="Neo4j docs figure: two Person nodes, Dan and Ann, joined by a LOVES relationship, with the Cypher pattern that matches it." class="shot" src="%BASE%_blob/c4c3e80f3b6b771532af21cba711dab9.png" style="width:680px;height:349px"/>
+<p class="cap"><a href="https://neo4j.com/docs/getting-started/graph-database/">Neo4j docs, “What is a graph database” · Dec 2026</a></p>
+</div>
+<pre class="code s28" data-q="1" style="flex:1"><span class="sq-k">CREATE CONSTRAINT</span> <span class="sq-k">FOR</span> (b:Book)
+<span class="sq-k">REQUIRE</span> b.isbn <span class="sq-k">IS UNIQUE</span></pre>
+</div>
+<div class="pts" style="gap:14px"><div class="b"><div class="sq"></div><p><span class="d">Structure:</span> nodes with labels and properties; typed, directed relationships.</p></div><div class="b"><div class="sq"></div><p><span class="d">Constraints:</span> no schema needed; optional rules, e.g. a unique property.</p></div><div class="b"><div class="sq"></div><p><span class="d">Query language:</span> Cypher, which matches patterns like the one in the figure.</p></div><div class="b"><div class="sq"></div><p><span class="d">Used for:</span> fraud detection, recommendations, knowledge graphs.</p></div><div class="b"><div class="sq"></div><p><span class="d">Systems:</span> Neo4j, Amazon Neptune.</p></div></div>
+<p class="pn">34</p>
+
+</section>

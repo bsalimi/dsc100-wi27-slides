@@ -1,20 +1,19 @@
-<section class="v2 f40" data-slide="c-schema" id="c-schema" style="gap:36px">
-<h2>Schema is the design; instance is today’s rows</h2>
-<div class="box know"><p>The name of a relation and its set of attributes is called the <span class="d">schema</span> of that relation. The rows it holds right now are its <span class="d">instance</span>.</p></div>
+<section class="v2 f40" data-act="choice" data-answer="a" data-slide="c-schema" id="c-schema" style="gap:16px">
+<h2>A schema is a table’s design; an instance is its current rows</h2>
+<div class="box know"><p>The name of a relation and the set of attributes for a relation is called the <span class="d">schema</span> for that relation. A set of tuples for a given relation is called an <span class="d">instance</span> of that relation.</p></div>
+<div class="col" style="gap:4px"><p class="tl">Schema: the table's name, then each attribute with its type</p><p style="font-size:44px">T(A<sub>1</sub>: type<sub>1</sub>, A<sub>2</sub>: type<sub>2</sub>, …, A<sub>n</sub>: type<sub>n</sub>)</p><p style="font-size:44px">film(<u>film_id</u>: integer, title: text, rental_rate: numeric)</p></div>
 <div class="row" style="gap:36px">
-<div class="col" style="width:472px;gap:8px">
-<p class="tl">Schema: 3 of film's columns</p>
-<div class="outblk"><table class="res s30"><tr><th>column_name</th><th>data_type</th></tr><tr><td>film_id</td><td>integer</td></tr><tr><td>title</td><td>text</td></tr><tr><td>rental_rate</td><td>numeric</td></tr></table><p class="tfoot">(3 rows)</p></div>
-</div>
 <div class="col" style="width:788px;gap:8px">
-<p class="tl">Instance: today's rows</p>
-<div class="outblk"><table class="res s30"><tr><th class="n">film_id</th><th>title</th><th class="n">rental_rate</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td><td class="n">0.99</td></tr><tr><td class="n">2</td><td>ACE GOLDFINGER</td><td class="n">4.99</td></tr><tr><td class="n">3</td><td>ADAPTATION HOLES</td><td class="n">2.99</td></tr></table><p class="tfoot">(3 rows)</p></div>
+<p class="tl">Instance: the rows film holds</p>
+<div class="outblk"><table class="res s24 tight"><tr><th class="n">film_id</th><th>title</th><th class="n">rental_rate</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td><td class="n">0.99</td></tr><tr><td class="n">2</td><td>ACE GOLDFINGER</td><td class="n">4.99</td></tr><tr><td class="n">3</td><td>ADAPTATION HOLES</td><td class="n">2.99</td></tr></table></div>
+</div>
+<div class="col" style="width:840px;gap:8px;min-width:0">
+<pre class="code s26" data-q="1" style="white-space:pre-wrap;box-sizing:border-box;max-width:840px"><span class="sq-k">SELECT</span> film_id, title, rental_rate
+<span class="sq-k">FROM</span> film <span class="sq-k">ORDER BY</span> film_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre>
 </div>
 </div>
-<div class="pts">
-<div class="b"><div class="sq"></div><p>The schema rarely changes; the <span class="d">instance</span> changes whenever a film is added, changed or removed.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>Each attribute has a <span class="d">type</span>: you cannot store "cheap" in rental_rate.</p></div>
-</div>
-<p class="pn">45</p>
+<div class="box q" style="gap:4px"><p class="boxt">In Python or Java terms, schema → instance is like:</p>
+<p class="opt">(a) class → its objects    (b) object → its class    (c) method → its variables</p></div>
+<p class="pn">46</p>
 
 </section>

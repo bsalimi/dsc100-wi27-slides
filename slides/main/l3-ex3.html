@@ -1,4 +1,4 @@
-<section class="v2 f40" data-quiz='{"type": "sql", "id": "main/l3-ex3"}' data-slide="l3-ex3" id="l3-ex3" style="gap:12px">
+<section class="v2 f40" data-act="sql" data-quiz='{"type": "sql", "id": "main/l3-ex3"}' data-slide="l3-ex3" id="l3-ex3" style="gap:12px">
 <h2 class="q">Your turn: a long join, then DISTINCT</h2>
 <div class="box q"><p class="boxt">Write it (6 minutes, ungraded)</p>
 <p>Category names of the films Toni Holt (customer 291) rented, each once. Plan the path first. How many rows before DISTINCT?</p></div>
@@ -10,8 +10,8 @@
   <span class="sq-k">JOIN</span> category c <span class="sq-k">ON</span> c.category_id = fc.category_id
 <span class="sq-k">WHERE</span> r.customer_id = <span class="sq-n">291</span>
 <span class="sq-k">ORDER BY</span> c.name <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="1"><tr><th>name</th></tr><tr><td>Action</td></tr><tr><td>Animation</td></tr><tr><td>Children</td></tr></table></div>
-<div class="box res"><p><span class="w">151 rows</span> before DISTINCT, more than her 64 rentals; <span class="r">16 categories</span>, all of them.</p></div>
+<p><span class="r">Answer:</span> <span class="w">151 rows</span> before DISTINCT, more than her 64 rentals; <span class="r">16 categories</span>, all of them.</p>
 </div>
-<p class="pn">136</p>
+<p class="pn">157</p>
 
 </section>

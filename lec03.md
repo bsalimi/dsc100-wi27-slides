@@ -26,6 +26,13 @@ clicks: 1
 
 ---
 layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l3-openq" />
+
+---
+layout: deck
 clicks: 3
 ---
 
@@ -65,6 +72,13 @@ clicks: 2
 ---
 
 <DeckSlide deck="main" id="l3-ambig" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-l3-cross" />
 
 ---
 layout: deck
@@ -208,6 +222,13 @@ clicks: 1
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-l3-natural" />
+
+---
+layout: deck
 clicks: 1
 ---
 
@@ -271,6 +292,20 @@ clicks: 2
 
 ---
 layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l3-demoA" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l3-exitA" />
+
+---
+layout: deck
 clicks: 3
 ---
 
@@ -278,10 +313,24 @@ clicks: 3
 
 ---
 layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l3-titleB" />
+
+---
+layout: deck
 clicks: 1
 ---
 
 <DeckSlide deck="main" id="l3-whereB" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l3-openqB" />
 
 ---
 layout: deck
@@ -425,6 +474,13 @@ clicks: 1
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-l3-both" />
+
+---
+layout: deck
 clicks: 2
 ---
 
@@ -485,6 +541,13 @@ clicks: 0
 ---
 
 <DeckSlide deck="main" id="l3-self-lt" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-l3-self" />
 
 ---
 layout: deck
@@ -593,7 +656,28 @@ clicks: 2
 
 ---
 layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l3-demoB" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l3-exitB" />
+
+---
+layout: deck
 clicks: 3
 ---
 
 <DeckSlide deck="main" id="l3-close" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/exit-l3" />

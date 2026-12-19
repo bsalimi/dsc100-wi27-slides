@@ -37,6 +37,10 @@ DECKS = {
 
 SQL_START = re.compile(r'^\s*(--[^\n]*\n\s*)*(SELECT|WITH|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|BEGIN|EXPLAIN|TABLE|VALUES|SHOW|COMMIT|ROLLBACK|TRUNCATE|\()\b', re.I)
 PSQL_SEP = re.compile(r'^-+(\+-+)*$')
+# first line of a PostgreSQL plan as EXPLAIN prints it
+PLAN_START = re.compile(r'^\s*(Index Only Scan|Index Scan|Seq Scan|Bitmap Heap Scan|Bitmap Index Scan|Hash Join|Hash|Nested Loop|Merge Join|'
+                        r'Sort|Aggregate|HashAggregate|GroupAggregate|Limit|Result|Append|Unique|Subquery Scan|CTE Scan|'
+                        r'Materialize|Gather|WindowAgg|Function Scan|Values Scan)\b')
 
 
 def sniff_ext(data):
@@ -208,6 +212,19 @@ def transform(deck, sid, raw, blobs_needed, queries):
                 tbl['data-out'] = str(k)
                 q.update(mode='table', static={'cols': hdr, 'numCols': numc, 'rows': rows,
                                                'rowCls': rcls, 'footer': foot})
+            # a query followed by its EXPLAIN plan (label naming EXPLAIN, then a <pre> holding the plan):
+            # Run shows the live plan in that <pre>
+            if q['mode'] == 'none':
+                plan = None
+                for sib in pre.find_next_siblings():
+                    if sib.name == 'pre':
+                        if 'code' in sib.get('class', []) and PLAN_START.match(sib.get_text()):
+                            plan = sib
+                        break
+                lab = plan.find_previous_sibling('p') if plan is not None else None
+                if lab is not None and 'EXPLAIN' in lab.get_text():
+                    plan['data-out'] = str(k)
+                    q.update(mode='plan', static={'lines': plan.get_text().rstrip('\n').split('\n')})
         pre['data-q'] = str(k)
         if re.search(r'\.\.\.|…', q.get('sql', '')) and '___' not in q.get('sql', ''):
             pre['data-norun'] = '1'; q['norun'] = True
@@ -241,10 +258,8 @@ def transform(deck, sid, raw, blobs_needed, queries):
         head = bt.get_text(' ', strip=True) if bt else ''
         body = box.get_text(' ', strip=True)
         quiz = None
-        if re.search(r'\bvote\b', head, re.I):
-            letters = sorted(set(re.findall(r'\(([a-f])\)', body)))
-            if len(letters) >= 2: quiz = {'type': 'poll', 'options': letters}
-        elif re.match(r'Write it', head):
+        # votes are question slides of their own now (tools/questions_src.py)
+        if re.match(r'Write it', head):
             quiz = {'type': 'sql'}
         if quiz:
             quiz['id'] = f'{deck}/{sid}'
@@ -388,3 +403,6 @@ clicks: {pages[0][1]}
 
 if __name__ == '__main__':
     main()
+    # question slides and exit tickets: insert them into the lecture files, rebuild the dashboard list
+    import questions
+    questions.run()

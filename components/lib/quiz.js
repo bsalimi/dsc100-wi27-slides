@@ -1,4 +1,5 @@
-// In-class activities on a slide. One bar along the bottom edge of the slide:
+// SQL exercises on a master slide: one button along the bottom edge opens a SQL box (other questions are QuizSlide slides).
+// The other types below are kept for older data only:
 //   poll / choice  - buttons
 //   number         - one number
 //   numbers        - several labelled answers
@@ -26,6 +27,9 @@ const KIND = { poll: 'poll', choice: 'poll', number: 'poll', numbers: 'poll', te
 
 export function mountQuiz(section, quiz, context, alive) {
   if (context === 'print' || context === 'overview') return () => {}
+  // Votes, short answers and exit tickets are question slides of their own (components/QuizSlide.vue);
+  // only the SQL exercises keep a box on their master slide.
+  if (quiz.type !== 'sql' && quiz.type !== 'sqlfix') return () => {}
   const bar = el('div', 'qz-bar')
   const status = el('span', 'qz-status')
   const stops = []
@@ -79,7 +83,7 @@ export function mountQuiz(section, quiz, context, alive) {
     bar.append(go)
   } else if (quiz.type === 'sql' || quiz.type === 'sqlfix') {
     label.remove()
-    const open = el('button', 'qz-btn', quiz.type === 'sqlfix' ? '✎ Fix the query here' : '✎ Write your answer here')
+    const open = el('button', 'qz-btn qz-main', quiz.type === 'sqlfix' ? '✎ Your turn: fix this query here' : '✎ Your turn: write your query here')
     open.onclick = () => openSqlPanel()
     bar.append(open)
   } else if (quiz.type === 'exit') {

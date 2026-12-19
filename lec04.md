@@ -54,6 +54,13 @@ clicks: 2
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l4-cover" />
+
+---
+layout: deck
 clicks: 1
 ---
 
@@ -152,6 +159,13 @@ clicks: 2
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l4-count" />
+
+---
+layout: deck
 clicks: 1
 ---
 
@@ -177,6 +191,13 @@ clicks: 1
 ---
 
 <DeckSlide deck="sql" id="l4-chain-q" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l4-chain" />
 
 ---
 layout: deck
@@ -232,6 +253,13 @@ layout: deck
 clicks: 0
 ---
 
+<QuizSlide id="sql/q-l4-full" />
+
+---
+layout: deck
+clicks: 0
+---
+
 <DeckSlide deck="sql" id="l4-rf-full" />
 
 ---
@@ -268,3 +296,10 @@ clicks: 5
 ---
 
 <DeckSlide deck="sql" id="l4-close" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/exit-l4" />

@@ -1,16 +1,16 @@
-<section class="v2 f40" data-slide="l3-using" id="l3-using" style="gap:40px">
+<section class="v2 f48" data-slide="l3-using" id="l3-using" style="gap:58px">
 <h2 class="how">USING shortens ON when column names match</h2>
 <div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:630px;gap:8px"><p class="tl">USING</p>
-<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<div class="outblk"><pre class="code s32" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
 <span class="sq-k">FROM</span> film_actor
-<span class="sq-k">JOIN</span> film <span class="sq-k">USING</span> (film_id);</pre><table class="res s30" data-out="1"><tr><th class="n">count</th></tr><tr><td class="n">5462</td></tr></table></div></div>
+<span class="sq-k">JOIN</span> film <span class="sq-k">USING</span> (film_id);</pre><table class="res s32" data-out="1"><tr><th class="n">count</th></tr><tr><td class="n">5462</td></tr></table></div></div>
 <div class="col" style="width:630px;gap:8px"><p class="tl">ON, as before</p>
-<div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<div class="outblk"><pre class="code s32" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
 <span class="sq-k">FROM</span> film_actor fa <span class="sq-k">JOIN</span> film f
-  <span class="sq-k">ON</span> f.film_id = fa.film_id;</pre><table class="res s30" data-out="2"><tr><th class="n">count</th></tr><tr><td class="n">5462</td></tr></table></div></div></div>
+  <span class="sq-k">ON</span> f.film_id = fa.film_id;</pre><table class="res s32" data-out="2"><tr><th class="n">count</th></tr><tr><td class="n">5462</td></tr></table></div></div></div>
 <div class="pts"><div class="b"><div class="sq"></div><p><span class="m">JOIN film USING (film_id)</span> means <span class="m">ON film.film_id = film_actor.film_id</span>.</p></div>
 <div class="b" data-click="1"><div class="sq"></div><p>Same <span class="r">5,462</span> rows as the ON version.</p></div>
 <div class="b" data-click="2"><div class="sq"></div><p>Only works when the column has the <span class="d">same name</span> in both tables. Otherwise, write ON.</p></div></div>
-<p class="pn">121</p>
+<p class="pn">138</p>
 
 </section>

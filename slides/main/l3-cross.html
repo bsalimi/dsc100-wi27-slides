@@ -1,11 +1,11 @@
-<section class="v2 f40" data-quiz='{"type": "number", "label": "How many rows come back?", "id": "main/l3-cross"}' data-slide="l3-cross" id="l3-cross" style="gap:40px">
+<section class="v2 f48" data-slide="l3-cross" id="l3-cross" style="gap:40px">
 <h2 class="q">A join with no condition: how many rows?</h2>
 <div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
 <pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> * <span class="sq-k">FROM</span> film_actor, film;</pre>
 <p>A comma between tables, and no condition at all. film_actor has 5,462 rows; film has 1,000. How many rows come back?</p></div>
-<div class="box res" data-click="1"><p class="boxt">Answer</p>
+<div class="col" data-click="1" style="gap:10px"><p class="tl r">Answer</p>
 <div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*) <span class="sq-k">FROM</span> film_actor, film;</pre><table class="res s30" data-out="2"><tr><th class="n">count</th></tr><tr><td class="n">5462000</td></tr></table></div>
 <p>Every pair: 5,462 × 1,000. With no condition, you get all pairs: the <span class="d">cross product</span>, also written <span class="m">CROSS JOIN</span>.</p></div>
-<p class="pn">103</p>
+<p class="pn">120</p>
 
 </section>

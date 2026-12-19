@@ -1,13 +1,13 @@
-<section class="v2 f40" data-quiz='{"type": "text", "label": "How would you get her film titles?", "id": "main/l3-where"}' data-slide="l3-where" id="l3-where" style="gap:36px">
-<h2>Last time: one table. Today: joining several</h2>
-<div class="pts"><div class="b"><div class="sq"></div><p>Last lecture: one-table queries with <span class="m">SELECT, FROM, WHERE</span>.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>Today: write a <span class="m">join</span>, check by hand which pairs of rows it keeps, and follow foreign keys across three tables.</p></div></div>
-<div class="box q"><p class="boxt">Opening question, left open in Lecture 2</p>
-<p>Which films did Toni Holt rent? Her 64 rentals are in <span class="m">rental</span>; the titles are in <span class="m">film</span>. No single table has both.</p>
-<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rental_id, inventory_id
-<span class="sq-k">FROM</span> rental
-<span class="sq-k">WHERE</span> customer_id = <span class="sq-n">291</span>
-<span class="sq-k">ORDER BY</span> rental_id <span class="sq-k">LIMIT</span> <span class="sq-n">2</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">rental_id</th><th class="n">inventory_id</th></tr><tr><td class="n">54</td><td class="n">2787</td></tr><tr><td class="n">747</td><td class="n">1993</td></tr></table></div></div>
-<p class="pn">96</p>
+<section class="v2 f44" data-slide="l3-where" id="l3-where" style="gap:56px">
+<h2>Last time: one table. Today: joins</h2>
+<div class="col" style="gap:16px"><p class="tl">Last lecture</p>
+<div class="pts"><div class="b"><div class="sq"></div><p>Tables have <span class="d">no row order</span>, hold <span class="d">one value per cell</span>, and hide how they are stored.</p></div>
+<div class="b"><div class="sq"></div><p>A query is <span class="m">SELECT … FROM … WHERE</span>; read it FROM, WHERE, SELECT.</p></div>
+<div class="b"><div class="sq"></div><p><span class="m">CREATE TABLE</span> defines a table; <span class="m">INSERT, UPDATE and DELETE</span> change its rows.</p></div></div></div>
+<div class="col" data-click="1" style="gap:16px"><p class="tl">Today</p>
+<div class="pts"><div class="b"><div class="sq"></div><p>A <span class="m">join</span>: one query over several tables.</p></div>
+<div class="b"><div class="sq"></div><p>Which pairs of rows a join keeps, checked by hand.</p></div>
+<div class="b"><div class="sq"></div><p>Following <span class="d">foreign keys</span> across three tables.</p></div></div></div>
+<p class="pn">112</p>
 
 </section>

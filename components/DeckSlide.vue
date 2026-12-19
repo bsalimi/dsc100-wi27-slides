@@ -39,6 +39,8 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
   const out = pre.querySelector<HTMLElement>(':scope > .lv-out')
   const table = section.querySelector<HTMLElement>(`table[data-out="${k}"]`)
   const foot = section.querySelector<HTMLElement>(`[data-outfoot="${k}"]`)
+  // a query whose EXPLAIN plan the slide prints: Run shows the live plan there
+  const plan = hint?.mode === 'plan' ? section.querySelector<HTMLElement>(`pre[data-out="${k}"]`) : null
 
   // editable SQL = everything in the <pre> before the printed output
   const sql = el('span', 'lv-sql')
@@ -53,8 +55,9 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
 
   const bar = el('div', 'lv-bar')
   const busyNote = el('span', 'lv-busy')
-  const runBtn = el('button', 'lv-btn', '▶ Run')
-  runBtn.title = 'Run this query (Ctrl or ⌘ + Enter). Changes are never saved.'
+  const runBtn = el('button', 'lv-btn', plan ? '▶ EXPLAIN' : '▶ Run')
+  runBtn.title = plan ? 'Show the plan the DBMS picks for this query (EXPLAIN; Ctrl or ⌘ + Enter)'
+    : 'Run this query (Ctrl or ⌘ + Enter). Changes are never saved.'
   const resetBtn = el('button', 'lv-btn ghost', '↺')
   resetBtn.title = 'Put the original query back'
   resetBtn.style.display = 'none'
@@ -95,8 +98,8 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
   })
   runBtn.addEventListener('click', () => run())
 
-  const slots = [out, table, foot].filter(Boolean) as HTMLElement[]
-  const slot = (hint?.mode === 'table' ? table : out) ?? table ?? out
+  const slots = [out, table, foot, plan].filter(Boolean) as HTMLElement[]
+  const slot = plan ?? (hint?.mode === 'table' ? table : out) ?? table ?? out
   let errBox: HTMLElement | null = null   // an error shown where a table result goes
 
   function panel(html: string, title: string) {
@@ -136,6 +139,11 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
 
   function showResult(r: any) {
     const same = !edited()
+    if (plan) {
+      const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      plan.innerHTML = `<span class="sq-c">${esc(r.rows.map((x: any) => String(x[0])).join('\n'))}</span>`
+      return
+    }
     if (!r.cols.length) { showError(null, `${r.note || 'Done.'} Nothing returned.`); return }
     if (hint.mode === 'table' && table) {
       const fit = same ? hint.shown : Math.max(hint.shown ?? 1, rowsThatFit(table, (hint.shown ?? 1) + 1))
@@ -152,6 +160,7 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
   }
   function showError(msg: string | null, note?: string) {
     const text = note ?? `ERROR:  ${msg}`
+    if (plan) { msg ? renderError(plan, msg) : (plan.textContent = text); return }
     if (out) { msg ? renderError(out, msg) : (out.textContent = text) }
     else if (table) {
       table.style.display = 'none'
@@ -170,7 +179,7 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
     busyNote.classList.remove('idle')
     busyNote.textContent = dbState.status === 'ready' ? 'running…' : 'loading the database…'
     try {
-      const r: any = await runSql(textOf(), { cached: true })
+      const r: any = await runSql(plan ? `EXPLAIN (COSTS OFF) ${textOf()}` : textOf(), { cached: true })
       if (!alive) return
       if (slot && hint) {
         // the result appears where the slide shows it, for the slide's query or a changed one

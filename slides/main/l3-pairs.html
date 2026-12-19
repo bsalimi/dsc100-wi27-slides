@@ -1,12 +1,12 @@
-<section class="v2 f40" data-slide="l3-pairs" id="l3-pairs" style="gap:90px">
+<section class="v2 f48" data-slide="l3-pairs" id="l3-pairs" style="gap:90px">
 <h2 class="how">A join checks every pair and keeps the matches</h2>
 <pre class="code s30">for each row fa in film_actor:
     for each row f in film:
         if f.film_id = fa.film_id:
             output the pair (fa, f)</pre>
 <div class="pts"><div class="b"><div class="sq"></div><p>Two loops: every film_actor row meets every film row, and the <span class="m">condition</span> decides which pairs stay.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>This is the <span class="d">meaning</span> of a join: how to check one by hand. PostgreSQL finds the matches far faster (week 7).</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>This is the <span class="d">meaning</span> of a join: how to check one by hand. The DBMS finds the matches far faster (week 7).</p></div>
 <div class="b" data-click="2"><div class="sq"></div><p>Next: run these loops by hand on a few real rows.</p></div></div>
-<p class="pn">105</p>
+<p class="pn">122</p>
 
 </section>

@@ -66,7 +66,11 @@ if (!(CFG.url && CFG.anonKey && CFG.googleClientId)) {
     main.innerHTML = acts.map(a => {
       const rs = data.filter(r => r.quiz_id === a.id)
       let body = `<p class="meta">Slide ${a.slide}${a.page ? ` (page ${esc(a.page)})` : ''} · ${esc(a.label || a.type)} · ${rs.length} answer${rs.length === 1 ? '' : 's'}</p>`
-      if (['poll', 'choice', 'number', 'numbers'].includes(a.type)) {
+      if (a.type === 'mc') {
+        const L = ['A', 'B', 'C', 'D', 'E', 'F'], counts = {}; rs.forEach(r => { counts[r.answer] = (counts[r.answer] || 0) + 1 })
+        body += a.options.map((o, i) => { const n = counts[L[i]] || 0, pct = rs.length ? Math.round(100 * n / rs.length) : 0
+          return `<div class="row"><span class="k" title="${esc(o)}">${i === a.answer ? '✓ ' : ''}${L[i]}. ${esc(o)}</span><span class="track"><span class="fill" style="width:${pct}%"></span></span><span class="n">${n}</span></div>` }).join('')
+      } else if (['poll', 'choice', 'number', 'numbers'].includes(a.type)) {
         const counts = {}; rs.forEach(r => { counts[r.answer] = (counts[r.answer] || 0) + 1 })
         const keys = a.type === 'poll' || a.type === 'choice' ? a.options : Object.keys(counts).sort((x, y) => counts[y] - counts[x]).slice(0, 12)
         body += keys.map(k => { const n = counts[k] || 0, pct = rs.length ? Math.round(100 * n / rs.length) : 0

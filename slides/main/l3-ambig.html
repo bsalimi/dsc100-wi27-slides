@@ -1,6 +1,6 @@
 <section class="v2 f40" data-slide="l3-ambig" id="l3-ambig" style="gap:77px">
 <h2>Prefix shared column names with the table</h2>
-<p class="tl w">Without a prefix: <span class="e">PostgreSQL rejects it</span></p>
+<p class="tl w">Without a prefix: <span class="e">the DBMS rejects it</span></p>
 <pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> film_id
 <span class="sq-k">FROM</span> film_actor fa <span class="sq-k">JOIN</span> film f
   <span class="sq-k">ON</span> f.film_id = fa.film_id
@@ -9,6 +9,6 @@
 <div class="pts"><div class="b"><div class="sq"></div><p>Both film_actor and film have a <span class="d">film_id</span> column. Which one?</p></div>
 <div class="b" data-click="1"><div class="sq"></div><p>Prefix it: <span class="m">f.film_id</span> or <span class="m">fa.film_id</span>. Here they're equal, by the join condition, so either works.</p></div>
 <div class="b" data-click="2"><div class="sq"></div><p>Habit: prefix every column in a join, even when the name is unique.</p></div></div>
-<p class="pn">102</p>
+<p class="pn">119</p>
 
 </section>

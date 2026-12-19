@@ -1,12 +1,15 @@
-<section class="v2 f40" data-quiz='{"type": "text", "label": "What did it actually count?", "id": "main/l2-andor-q"}' data-slide="l2-andor-q" id="l2-andor-q" style="gap:40px">
+<section class="v2 f40" data-act="choice" data-answer="b" data-slide="l2-andor-q" id="l2-andor-q" style="gap:30px">
 <h2 class="q">Mixing AND and OR: what does this query count?</h2>
-<div class="box q"><p class="boxt">Think for a minute, then tell your neighbor</p>
-<p>The request: films rated G or PG that run longer than 180 minutes. This query returns <span class="w">182</span> films. Does that look right? What did it actually count?</p></div>
-<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
 <span class="sq-k">FROM</span> film
 <span class="sq-k">WHERE</span> rating = <span class="sq-s">'G'</span> <span class="sq-k">OR</span> rating = <span class="sq-s">'PG'</span>
-  <span class="sq-k">AND</span> length &gt; <span class="sq-n">180</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">count</th></tr><tr><td class="n">182</td></tr></table></div>
-<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: only 13 films are longer than 3 hours and rated G or PG. Which condition does AND attach to?</p></div></div>
-<p class="pn">78</p>
+  <span class="sq-k">AND</span> length &gt; <span class="sq-n">180</span>;</pre>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote: which sentence says what this query counts?</p>
+<p class="opt">(a) Films rated G or PG that are longer than 180 minutes</p>
+<p class="opt">(b) All G films, plus the PG films longer than 180 minutes</p>
+<p class="opt">(c) The G films longer than 180 minutes, plus all PG films</p>
+<p class="opt">(d) Films rated both G and PG that are longer than 180 minutes</p></div>
+<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: it returns <span class="w">182</span>, but only 13 films are G or PG and over 3 hours. Which condition does AND attach to?</p></div></div>
+<p class="pn">82</p>
 
 </section>

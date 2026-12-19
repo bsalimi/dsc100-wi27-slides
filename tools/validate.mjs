@@ -16,7 +16,18 @@ for (const q of qs) {
   const key = `${q.deck}/${q.slide}/${q.k}`
   let r, e = ''
   if (process.env.TRACE) console.error(key)
-  try { r = await run(q.sql) } catch (x) { e = x.message }
+  try { r = await run(q.mode === 'plan' ? `EXPLAIN (COSTS OFF) ${q.sql}` : q.sql) } catch (x) { e = x.message }
+  if (q.mode === 'plan') {
+    // the slide prints EXPLAIN's plan: the live plan must use the same first node (Index Scan, Seq Scan, ...)
+    if (e) { err++; report.push(`- **${key}** EXPLAIN error: ${e}`); continue }
+    const norm = t => String(t).replace(/::\w+/g, '').replace(/\s+/g, ' ').trim()
+    const got = r.rows.map(x => norm(x[0])), want = q.static.lines.map(norm).filter(Boolean)
+    if (got[0] === want[0]) {
+      ok++; verified[key] = { mode: 'plan' }
+      if (got.join(' | ') !== want.join(' | ')) report.push(`- ${key} plan node matches (${got[0]}); other lines differ: slide "${want.join(' | ')}" vs live "${got.join(' | ')}"`)
+    } else { bad++; report.push(`- **${key}** plan differs: slide "${want[0]}" vs live "${got[0]}"`) }
+    continue
+  }
   if (q.mode === 'none') { plain++; if (e) report.push(`- ${key} (no result on slide) errors: ${e}`); continue }
   if (q.mode === 'error') {
     const want = q.static.error.replace(/^ERROR:\s*/, '').trim()

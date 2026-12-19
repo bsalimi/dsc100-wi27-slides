@@ -54,6 +54,13 @@ clicks: 0
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l7-four" />
+
+---
+layout: deck
 clicks: 1
 ---
 
@@ -89,6 +96,13 @@ clicks: 0
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l7-compat" />
+
+---
+layout: deck
 clicks: 1
 ---
 
@@ -107,6 +121,13 @@ clicks: 1
 ---
 
 <DeckSlide deck="sql" id="l7-except" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l7-swap" />
 
 ---
 layout: deck
@@ -215,6 +236,13 @@ clicks: 1
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/q-l7-bug" />
+
+---
+layout: deck
 clicks: 2
 ---
 
@@ -261,3 +289,10 @@ clicks: 4
 ---
 
 <DeckSlide deck="sql" id="l7-close" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="sql/exit-l7" />

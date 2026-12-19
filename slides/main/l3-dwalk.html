@@ -1,4 +1,4 @@
-<section class="v2 f40" data-quiz='{"type": "number", "label": "Guess first: how many of the 9 pairs does &lt; keep?", "id": "main/l3-dwalk"}' data-slide="l3-dwalk" id="l3-dwalk" style="gap:14px">
+<section class="v2 f40" data-slide="l3-dwalk" id="l3-dwalk" style="gap:14px">
 <h2 class="how">Checking the &lt; filter by hand on 3 rows</h2>
 <p class="tl">All actors named DAVIS</p>
 <div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> actor_id <span class="sq-k">AS</span> id, first_name, last_name
@@ -12,6 +12,6 @@
  <span class="sq-k">AND</span> a1.actor_id &lt; a2.actor_id
 <span class="sq-k">WHERE</span> a1.last_name = <span class="sq-s">'DAVIS'</span>;</pre>
 <div class="pts"><div class="b"><div class="sq"></div><p>Every pair has the same last name. Only <span class="m">a1.actor_id &lt; a2.actor_id</span> decides: 9 pairs to check.</p></div></div>
-<p class="pn">163</p>
+<p class="pn">184</p>
 
 </section>

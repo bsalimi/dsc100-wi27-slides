@@ -1,13 +1,13 @@
 <section class="v2 f40" data-slide="l2-distinct" id="l2-distinct" style="gap:34px">
 <h2>DISTINCT removes repeated rows</h2>
 <div class="box know"><p>A query result <span class="d">can repeat a row</span>. <span class="m">DISTINCT</span> keeps one copy of each.</p></div>
-<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:560px;gap:8px"><p class="tl">Without DISTINCT: 1,000 rows</p>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:560px;gap:8px"><p class="tl">Without DISTINCT: a bag, 1,000 rows</p>
 <div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> rating <span class="sq-k">FROM</span> film
 <span class="sq-k">ORDER BY</span> film_id <span class="sq-k">LIMIT</span> <span class="sq-n">4</span>;</pre><table class="res s30" data-out="1"><tr><th>rating</th></tr><tr><td>PG</td></tr><tr class="hl"><td>G</td></tr><tr><td>NC-17</td></tr><tr class="hl"><td>G</td></tr></table></div></div>
-<div class="col" style="width:700px;gap:8px"><p class="tl r">With DISTINCT: 5 rows</p>
+<div class="col" style="width:700px;gap:8px"><p class="tl r">With DISTINCT: a set, 5 rows</p>
 <div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-k">DISTINCT</span> rating <span class="sq-k">FROM</span> film;</pre><table class="res s30" data-out="2"><tr><th>rating</th></tr><tr><td>R</td></tr><tr><td>PG-13</td></tr><tr><td>PG</td></tr><tr><td>NC-17</td></tr><tr><td>G</td></tr></table></div></div></div>
 <div class="pts"><div class="b"><div class="sq"></div><p>DISTINCT does not sort: R came first. Want an order? Say <span class="m">ORDER BY</span>.</p></div>
 <div class="b" data-click="1"><div class="sq"></div><p>DISTINCT applies to whole rows: SELECT DISTINCT rating, rental_rate keeps <span class="d">15</span> different pairs.</p></div></div>
-<p class="pn">84</p>
+<p class="pn">90</p>
 
 </section>

@@ -1,4 +1,4 @@
-<section class="v2 f40" data-quiz='{"type": "choice", "label": "Guess first: which actor comes out?", "options": ["Actor 10", "Actor 20", "Both", "Neither"], "id": "main/l3-swalk"}' data-slide="l3-swalk" id="l3-swalk" style="gap:12px">
+<section class="v2 f40" data-slide="l3-swalk" id="l3-swalk" style="gap:12px">
 <h2 class="how">Running a self join by hand on 3 rows</h2>
 <p class="tl">3 rows of film_actor: actors 10 and 20 in films 1 and 9</p>
 <div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> actor_id, film_id
@@ -12,6 +12,6 @@
   <span class="sq-k">ON</span> b.actor_id = a.actor_id
 <span class="sq-k">WHERE</span> a.film_id = <span class="sq-n">1</span> <span class="sq-k">AND</span> b.film_id = <span class="sq-n">9</span>;</pre>
 <div class="pts"><div class="b"><div class="sq"></div><p>a and b both run over the <span class="d">same 3 rows</span>: 3 × 3 = <span class="d">9 pairs</span>, including a row paired with itself.</p></div></div>
-<p class="pn">139</p>
+<p class="pn">160</p>
 
 </section>

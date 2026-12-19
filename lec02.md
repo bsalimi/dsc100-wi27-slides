@@ -19,7 +19,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 2
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="l2-where" />
@@ -40,35 +40,28 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-impl" />
 
 ---
 layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-impl2" />
-
----
-layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-when" />
 
 ---
 layout: deck
-clicks: 4
+clicks: 0
 ---
 
-<DeckSlide deck="main" id="l2-which" />
+<QuizSlide id="main/q-l2-col" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
 <DeckSlide deck="main" id="l2-pdi" />
@@ -82,7 +75,7 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 2
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="l2-declarative" />
@@ -128,6 +121,13 @@ clicks: 0
 ---
 
 <DeckSlide deck="main" id="l2-ww0" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-l2-ww" />
 
 ---
 layout: deck
@@ -180,6 +180,20 @@ clicks: 1
 
 ---
 layout: deck
+clicks: 2
+---
+
+<DeckSlide deck="main" id="l2-how" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-l2-andor" />
+
+---
+layout: deck
 clicks: 1
 ---
 
@@ -222,13 +236,6 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-distinct" />
-
----
-layout: deck
 clicks: 3
 ---
 
@@ -239,7 +246,84 @@ layout: deck
 clicks: 1
 ---
 
+<DeckSlide deck="main" id="l2-orderby-q" />
+
+---
+layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="l2-distinct" />
+
+---
+layout: deck
+clicks: 1
+---
+
 <DeckSlide deck="main" id="l2-ex" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l2-sqlkinds" />
+
+---
+layout: deck
+clicks: 2
+---
+
+<DeckSlide deck="main" id="l2-create" />
+
+---
+layout: deck
+clicks: 3
+---
+
+<DeckSlide deck="main" id="l2-insert" />
+
+---
+layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="l2-keys-sql" />
+
+---
+layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="l2-fk-dir" />
+
+---
+layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="l2-refuse" />
+
+---
+layout: deck
+clicks: 3
+---
+
+<DeckSlide deck="main" id="l2-change" />
+
+---
+layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="l2-alter" />
+
+---
+layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="l2-act-table" />
 
 ---
 layout: deck
@@ -254,6 +338,13 @@ clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-df-types" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-l2-pandas" />
 
 ---
 layout: deck
@@ -292,7 +383,28 @@ clicks: 0
 
 ---
 layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l2-demo" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l2-exit" />
+
+---
+layout: deck
 clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-close" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/exit-l2" />

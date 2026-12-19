@@ -75,6 +75,13 @@ clicks: 2
 
 ---
 layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="m-check" />
+
+---
+layout: deck
 clicks: 2
 ---
 
@@ -82,7 +89,7 @@ clicks: 2
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
 <DeckSlide deck="main" id="m-course-for" />
@@ -194,7 +201,7 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 3
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="c-txn-why" />
@@ -205,13 +212,6 @@ clicks: 2
 ---
 
 <DeckSlide deck="main" id="c-sql2" />
-
----
-layout: deck
-clicks: 2
----
-
-<DeckSlide deck="main" id="c-data" />
 
 ---
 layout: deck
@@ -229,14 +229,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 3
----
-
-<DeckSlide deck="main" id="c-dbms-does" />
-
----
-layout: deck
-clicks: 3
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="c-datamodel" />
@@ -246,49 +239,63 @@ layout: deck
 clicks: 0
 ---
 
-<DeckSlide deck="main" id="c-dm-rental" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="c-models" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="c-json" />
+<DeckSlide deck="main" id="dm-today" />
 
 ---
 layout: deck
 clicks: 0
 ---
 
-<DeckSlide deck="main" id="c-kv" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="c-array" />
-
----
-layout: deck
-clicks: 3
----
-
-<DeckSlide deck="main" id="c-more" />
+<DeckSlide deck="main" id="dm-graph" />
 
 ---
 layout: deck
 clicks: 0
 ---
 
-<DeckSlide deck="main" id="c-models-look" />
+<DeckSlide deck="main" id="dm-vec" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="dm-kv" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="dm-doc" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="dm-df" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="dm-rel" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-l1-model" />
+
+---
+layout: deck
+clicks: 5
+---
+
+<DeckSlide deck="main" id="dm-match" />
 
 ---
 layout: deck
@@ -299,14 +306,14 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 2
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="c-relation" />
 
 ---
 layout: deck
-clicks: 3
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="d-dbms-used" />
@@ -323,6 +330,13 @@ layout: deck
 clicks: 1
 ---
 
+<DeckSlide deck="main" id="c-types" />
+
+---
+layout: deck
+clicks: 0
+---
+
 <DeckSlide deck="main" id="c-schema" />
 
 ---
@@ -331,6 +345,13 @@ clicks: 1
 ---
 
 <DeckSlide deck="main" id="c-key" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-l1-key" />
 
 ---
 layout: deck
@@ -365,6 +386,20 @@ layout: deck
 clicks: 0
 ---
 
+<QuizSlide id="main/q-l1-fk" />
+
+---
+layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="q-fk" />
+
+---
+layout: deck
+clicks: 0
+---
+
 <DeckSlide deck="main" id="p-trace" />
 
 ---
@@ -380,3 +415,31 @@ clicks: 1
 ---
 
 <DeckSlide deck="main" id="p-schema" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/exit-l1" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l1-demo" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l1-exit" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l1-close" />

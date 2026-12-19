@@ -1,12 +1,25 @@
 # SQL check
 
-239 results match the master slides and are generated live; 20 differ; 0 fail to run; 109 blocks have no printed result.
+240 results match the master slides and are generated live; 22 differ; 0 fail to run; 126 blocks have no printed result.
 
 - **main/c-sql2/1** rows differ (unordered): slide "87605" vs live "87560"
 - **main/c-dbms/1** rows differ (unordered): slide "64" vs live "65"
-- **main/l2-pdi/1** rows differ (unordered): slide "51061" vs live "51062"
+- main/dm-graph/1 (no result on slide) errors: syntax error at or near "FOR"
+- **main/c-key/1** expected error "duplicate key value violates unique constraint "film_pkey"
+DETAIL:  Key (film_id)=(1) already exists.", got "duplicate key value violates unique constraint "film_pkey""
 - main/l2-sfw/1 (no result on slide) errors: syntax error at or near "["
 - **main/l2-like-q/1** row count differs: slide shows 4, live 2
+- main/l2-insert/1 (no result on slide) errors: relation "film_review" does not exist
+- main/l2-refuse/1 (no result on slide) errors: relation "film_review" does not exist
+- main/l2-refuse/2 (no result on slide) errors: relation "film_review" does not exist
+- main/l2-refuse/3 (no result on slide) errors: relation "film_review" does not exist
+- main/l2-refuse/4 (no result on slide) errors: relation "film_review" does not exist
+- main/l2-change/1 (no result on slide) errors: relation "film_review" does not exist
+- main/l2-change/2 (no result on slide) errors: relation "film_review" does not exist
+- main/l2-alter/1 (no result on slide) errors: relation "film_review" does not exist
+- **main/l2-alter/2** expected error "relation "film_review" does not exist", got "table "film_review" does not exist"
+- **main/l2-act-table/1** expected error "duplicate key value violates unique constraint "watchlist_pkey"
+DETAIL:  Key (customer_id, film_id)=(291, 611) already exists.", got "duplicate key value violates unique constraint "watchlist_pkey""
 - main/l3-selfex-q/1 (no result on slide) errors: syntax error at or near "["
 - **main/l3-twice-q/1** rows differ (unordered): slide "6463" vs live "6563"
 - **main/l3-twice/1** row count differs: slide shows 1, live 2

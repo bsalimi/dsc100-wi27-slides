@@ -1,7 +1,7 @@
-<section class="v2 f40" data-slide="l2-declarative" id="l2-declarative" style="gap:36px">
+<section class="v2 f44" data-slide="l2-declarative" id="l2-declarative" style="gap:90px">
 <h2>SQL is declarative: you say what, not how</h2>
-<div class="box know"><p>A <span class="d">declarative</span> language describes the result you want, and the DBMS decides how to compute it. An <span class="d">imperative</span> program spells out every step.</p></div>
-<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:640px;gap:8px"><p class="tl m">Imperative: Python-style steps</p>
+<div class="box know"><p>A query in a <span class="d">declarative</span> language specifies which data to retrieve rather than how to retrieve it. A <span class="d">procedural</span> language uses loops to retrieve and process each record.</p></div>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:640px;gap:8px"><p class="tl m">Procedural: Python-style steps</p>
 <pre class="code s30">result = []
 for row in film:
     if row.rental_rate == 4.99:
@@ -10,8 +10,7 @@ for row in film:
 <pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> title <span class="sq-k">FROM</span> film
 <span class="sq-k">WHERE</span> rental_rate = <span class="sq-n">4.99</span>;</pre></div></div>
 <div class="pts"><div class="b"><div class="sq"></div><p>Both give the titles of the <span class="d">336 films</span> that rent for $4.99.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>In SQL you never write the loop: <span class="m">PostgreSQL picks the steps</span>.</p></div>
-<div class="b" data-click="2"><div class="sq"></div><p>So the same SQL keeps working when storage changes: physical data independence again.</p></div></div>
-<p class="pn">64</p>
+<div class="b" data-click="1"><div class="sq"></div><p>In SQL you never write the loop: <span class="m">the DBMS picks the steps</span>.</p></div></div>
+<p class="pn">67</p>
 
 </section>

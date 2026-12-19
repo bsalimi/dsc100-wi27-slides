@@ -1,14 +1,11 @@
-<section class="v2 f40" data-quiz='{"type": "text", "label": "Which extra pairs?", "id": "main/l3-self-lt"}' data-slide="l3-self-lt" id="l3-self-lt" style="gap:40px">
+<section class="v2 f48" data-act="choice" data-answer="c" data-slide="l3-self-lt" id="l3-self-lt" style="gap:82px">
 <h2 class="q">Self pairs and mirror pairs need a filter</h2>
 <div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
-<p>Without it, what extra pairs would the query return?</p></div>
+<p>Without it, what extra pairs would the query return?</p><p class="opt">(a) each actor paired with <span class="d">themselves</span></p><p class="opt">(b) each pair <span class="d">twice</span>, once in each order</p><p class="opt">(c) both</p></div>
 <div class="codebox"><pre class="code s30 seg"><span class="sq-k">SELECT</span> a1.first_name <span class="sq-k">AS</span> first1, a2.first_name <span class="sq-k">AS</span> first2,
        a1.last_name
 <span class="sq-k">FROM</span> actor a1 <span class="sq-k">JOIN</span> actor a2
   <span class="sq-k">ON</span> a1.last_name = a2.last_name</pre><pre class="code s30 seg row-hl"> <span class="sq-k">AND</span> a1.actor_id &lt; a2.actor_id</pre><pre class="code s30 seg"><span class="sq-k">ORDER BY</span> a1.last_name, a1.actor_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre></div>
-<div class="pts"><div class="b"><div class="sq"></div><p>A: each actor paired with <span class="d">themselves</span>.</p></div>
-<div class="b"><div class="sq"></div><p>B: each pair <span class="d">twice</span>, once in each order.</p></div>
-<div class="b"><div class="sq"></div><p>C: both.</p></div></div>
-<p class="pn">162</p>
+<p class="pn">183</p>
 
 </section>

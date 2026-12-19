@@ -1,4 +1,4 @@
-<section class="v2 f40" data-quiz='{"type": "sql", "id": "main/l2-ex"}' data-slide="l2-ex" id="l2-ex" style="gap:28px">
+<section class="v2 f40" data-act="sql" data-quiz='{"type": "sql", "id": "main/l2-ex"}' data-slide="l2-ex" id="l2-ex" style="gap:28px">
 <h2 class="q">Your turn: filter, search, sort and limit</h2>
 <div class="box q"><p class="boxt">Write it in the class environment (5 minutes, ungraded)</p>
 <p>Titles, ratings and lengths of films rated PG or PG-13 whose description mentions a Dog, shortest first. Show the first 3.</p></div>
@@ -9,8 +9,8 @@
   <span class="sq-k">AND</span> description <span class="sq-k">LIKE</span> <span class="sq-s">'%Dog%'</span>
 <span class="sq-k">ORDER BY</span> length
 <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="1"><tr><th>title</th><th>rating</th><th class="n">length</th></tr><tr><td>CHAMPION FLATLINERS</td><td>PG</td><td class="n">51</td></tr><tr><td>GOODFELLAS SALUTE</td><td>PG</td><td class="n">56</td></tr><tr><td>VISION TORQUE</td><td>PG-13</td><td class="n">59</td></tr></table></div>
-<div class="box res"><p>35 films in all; these are the 3 shortest. IN for the two ratings, LIKE for the word, ORDER BY and LIMIT for the first 3.</p></div>
+<p><span class="r">Answer:</span> 35 films in all; these are the 3 shortest. IN for the two ratings, LIKE for the word, ORDER BY and LIMIT for the first 3.</p>
 </div>
-<p class="pn">86</p>
+<p class="pn">91</p>
 
 </section>

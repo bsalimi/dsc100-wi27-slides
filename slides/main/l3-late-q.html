@@ -1,4 +1,4 @@
-<section class="v2 f40" data-quiz='{"type": "text", "label": "Your plan: which joins, and what in WHERE?", "id": "main/l3-late-q"}' data-slide="l3-late-q" id="l3-late-q" style="gap:20px">
+<section class="v2 f40" data-slide="l3-late-q" id="l3-late-q" style="gap:20px">
 <h2 class="q">Plan a join that compares two tables</h2>
 <div class="box q"><p class="boxt">Plan it with your neighbor (2 minutes)</p>
 <p>Late: back more than <span class="d">rental_duration</span> days after it went out. rental has the dates, film has rental_duration. What path joins them? What goes in WHERE?</p><p>New: <span class="m">f.rental_duration * INTERVAL '1 day'</span> is that many days.</p></div>
@@ -12,6 +12,6 @@
 <span class="sq-k">FROM</span> film
 <span class="sq-k">WHERE</span> title = <span class="sq-s">'HORROR REIGN'</span>;</pre><table class="res s30" data-out="2"><tr><th>title</th><th class="n">rental_duration</th></tr><tr><td>HORROR REIGN</td><td class="n">3</td></tr></table></div></div></div>
 <div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>Hint, if you need one: the path we built for Toni Holt's films, rental → inventory → film.</p></div></div>
-<p class="pn">129</p>
+<p class="pn">146</p>
 
 </section>

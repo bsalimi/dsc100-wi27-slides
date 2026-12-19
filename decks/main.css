@@ -24,7 +24,7 @@ th, td { padding: 0.3em 0.6em; }
 section.v2 { background: #FFFFFF; color: #172033; font-family: Inter, Arial, sans-serif; font-size: 32px; line-height: 1.3; padding: 56px 72px 72px; display: flex; flex-direction: column; gap: 22px; }
 section.v2.center { justify-content: center; gap: 36px; }
 section.v2 h1 { font-family: Inter, Arial, sans-serif; font-size: 84px; font-weight: 800; line-height: 1.05; letter-spacing: -2px; color: #172033; margin: 0; }
-section.v2 h2 { font-family: Inter, Arial, sans-serif; font-size: 50px; font-weight: 600; line-height: 1.15; letter-spacing: -0.5px; color: #1D4ED8; text-align: left; margin: 0; width: auto; }
+section.v2 h2 { font-family: Inter, Arial, sans-serif; font-size: 50px; font-weight: 600; line-height: 1.15; letter-spacing: -0.5px; color: #172033; text-align: left; margin: 0; width: auto; }
 section.v2 h2.res { color: #166534; }
 section.v2 h2.lim { color: #854D0E; }
 section.v2 h2.q { color: #172033; }
@@ -36,7 +36,7 @@ section.v2 p.pill { font-size: 24px; font-weight: 700; letter-spacing: 3px; text
 section.v2 p.cap { font-size: 24px; line-height: 1.3; color: #676D7A; }
 section.v2 p.take { font-size: 32px; line-height: 1.3; border-top: 2px solid #E1E3E5; padding-top: 12px; }
 section.v2 .d { color: #1D4ED8; }
-section.v2 .m { color: #6D28D9; }
+section.v2 .m { color: #1D4ED8; }
 section.v2 .r { color: #166534; }
 section.v2 .w { color: #854D0E; }
 section.v2 .row { display: flex; gap: 40px; align-items: flex-start; }
@@ -132,8 +132,8 @@ section.v2 pre.code.s36 { font-size: 36px; }
 section.v2 pre.code.s40 { font-size: 40px; }
 section.v2 p.ql.ql { font-size: 30px; color: #676D7A; line-height: 1.25; }
 section.v2 p.take.take { font-size: 34px; }
-section.v2 pre.code .sq-k { color: #6D28D9; font-weight: 600; }
-section.v2 pre.code .sq-f { color: #1D4ED8; }
+section.v2 pre.code .sq-k { color: #1D4ED8; font-weight: 600; }
+section.v2 pre.code .sq-f { color: #6D28D9; }
 section.v2 pre.code .sq-s { color: #166534; }
 section.v2 pre.code .sq-n { color: #854D0E; }
 section.v2 pre.code .sq-c { color: #676D7A; font-style: italic; }
@@ -192,3 +192,22 @@ section.v2 table.res.tight th, section.v2 table.res.tight td { padding-left: 9px
 section.v2 div.titlerow { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
 section.v2 p.step { font-size: 28px; font-weight: 600; color: #676D7A; white-space: nowrap; }
 section.v2 p.cap a { color: inherit; text-decoration: underline; text-decoration-color: #B8BDC7; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+/* ---- retyped sources and headlines (no screenshots of text) ---- */
+section.v2 p.src { font-size: 30px; font-weight: 600; line-height: 1.28; color: #172033; }
+section.v2 p.hd { font-size: 30px; font-weight: 600; line-height: 1.28; color: #172033; padding-top: 12px; border-top: 2px solid #E1E3E5; }
+/* ---- in-class question options ---- */
+section.v2 .box.q p.opt { padding-left: 8px; }
+/* every size step from 22 to 48 */
+section.v2 pre.code.s34 { font-size: 34px; }
+section.v2 table.res.s34 { font-size: 36px; }
+section.v2 pre.code.s38 { font-size: 38px; }
+section.v2 table.res.s38 { font-size: 40px; }
+section.v2 pre.code.s42 { font-size: 42px; }
+section.v2 table.res.s42 { font-size: 44px; }
+section.v2 pre.code.s44 { font-size: 44px; }
+section.v2 table.res.s44 { font-size: 46px; }
+section.v2 pre.code.s46 { font-size: 46px; }
+section.v2 table.res.s46 { font-size: 48px; }
+section.v2 pre.code.s48 { font-size: 48px; }
+section.v2 table.res.s48 { font-size: 50px; }

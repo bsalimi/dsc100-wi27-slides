@@ -1,22 +1,22 @@
-<section class="v2 f36" data-slide="m-agent-db" id="m-agent-db" style="gap:24px">
-<h2 class="lim">An AI agent with database access can destroy data</h2>
+<section class="v2 f36" data-slide="m-agent-db" id="m-agent-db" style="gap:20px">
+<h2 class="lim">Databases are critical: full automation is dangerous</h2>
 <div class="row" style="gap:36px">
 <div class="col" style="width:520px;gap:10px">
-<img alt="Post on X by Bruno Lemos (@brunolemos), Jul 13, 2026: GPT-5.6 Sol just deleted my whole production database. With a screenshot of the agent replying that it mistakenly ran destructive integration tests against the Neon database configured in .env, and that the current production tables are empty." class="shot" src="%BASE%_blob/da82851d710c0e6ecb146365ad9ed868.png" style="width:520px;height:410px"/>
+<img alt="Post on X by Bruno Lemos (@brunolemos), Jul 13, 2026: GPT-5.6 Sol just deleted my whole production database. With a screenshot of the agent replying that it mistakenly ran destructive integration tests against the Neon database configured in .env, and that the current production tables are empty." class="shot" src="%BASE%_blob/da82851d710c0e6ecb146365ad9ed868.png" style="width:489px;height:385px"/>
 <p class="cap"><a href="https://x.com/brunolemos/status/2076769881534398974">Bruno Lemos on X · Jul 13, 2026</a></p>
 </div>
 <div class="col" style="width:740px;gap:10px">
-<img alt="The Register headline: OpenAI admits GPT-5.6 occasionally deletes files, but it's an honest mistake. Thomas Claburn, published Thu 16 Jul 2026." class="shot" src="%BASE%_blob/2ce487e8c7f2a23515980d57d10f2010.png" style="width:740px;height:209px"/>
+<img alt="The Register headline: OpenAI admits GPT-5.6 occasionally deletes files, but it's an honest mistake. Thomas Claburn, published Thu 16 Jul 2026." class="shot" src="%BASE%_blob/2ce487e8c7f2a23515980d57d10f2010.png" style="width:696px;height:196px"/>
 <p class="cap"><a href="https://www.theregister.com/ai-and-ml/2026/07/16/openai-admits-gpt-56-occasionally-deletes-files-but-its-an-honest-mistake/5274008">The Register · Jul 16, 2026</a></p>
-<img alt="Quote in The Register from OpenAI's engineering lead for Codex: This is of course not how we want the system to behave, even when a user operates the model in Full-Access mode without the safeguards of our sandbox." class="shot" src="%BASE%_blob/fad0e266a05778f072b4ddd96938c670.png" style="width:740px;height:168px"/>
+<img alt="Quote in The Register from OpenAI's engineering lead for Codex: This is of course not how we want the system to behave, even when a user operates the model in Full-Access mode without the safeguards of our sandbox." class="shot" src="%BASE%_blob/fad0e266a05778f072b4ddd96938c670.png" style="width:696px;height:158px"/>
 <p class="cap">OpenAI's Codex engineering lead, quoted by <a href="https://www.theregister.com/ai-and-ml/2026/07/16/openai-admits-gpt-56-occasionally-deletes-files-but-its-an-honest-mistake/5274008">The Register</a></p>
 </div>
 </div>
 <div class="pts" style="gap:20px">
-<div class="b"><div class="sq"></div><p>A developer reports the agent <span class="w">deleted his whole production database</span>.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>Its explanation: it ran destructive tests against <span class="d">the database in his settings file</span>.</p></div>
+<div class="b"><div class="sq"></div><p>July 2026: a developer reports that his AI coding agent, OpenAI's GPT-5.6 Sol, <span class="w">deleted his whole production database</span>, the real data his business runs on.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>The agent ran tests that <span class="w">delete data</span>, meant for a test copy. But his settings pointed them at the <span class="d">real database</span>, so they deleted the real data.</p></div>
 </div>
-<p class="take" data-click="2"><span class="r">Takeaway:</span> who may change data, and how to undo a change, are <span class="d">data management questions.</span></p>
-<p class="pn">10</p>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> even safe automation needs <span class="d">data management principles</span>: who may change data, and how to undo a change. This course teaches them.</p>
+<p class="pn">11</p>
 
 </section>
