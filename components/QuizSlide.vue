@@ -6,7 +6,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { onSlideEnter, useSlideContext } from '@slidev/client'
 import bank from '../data/questions.json'
-import { auth, saveAnswer, classCounts, listAnswers, isInstructor } from './lib/supa.js'
+import { auth, saveAnswer, classCounts, listAnswers, isInstructor, markRevealed } from './lib/supa.js'
 import { highlightSql } from './lib/highlight.js'
 
 const props = defineProps<{ id: string }>()
@@ -27,7 +27,20 @@ const kicker = item?.kicker ?? (isExit ? 'Exit ticket' : 'Question')
 
 const step = ref(0)                                   // 0..n-1 questions, n = the comment box (if any)
 const picked = ref<(number | null)[]>(steps.map((_, i) => { const v = store.get('ans:' + qid(i)); const k = v ? LETTERS.indexOf(v) : -1; return k >= 0 ? k : null }))
-const shown = ref<boolean[]>(steps.map((_, i) => isMulti && picked.value[i] !== null))
+// recorded: the answer reached the course database. locked: the student has seen the answer or the class results,
+// so the answer is final (the database refuses changes too). The answer is shown only once it is recorded.
+const recorded = ref<boolean[]>(steps.map((_, i) => store.get('rec:' + qid(i)) === '1'))
+const locked = ref<boolean[]>(steps.map((_, i) => store.get('lock:' + qid(i)) === '1'))
+const shown = ref<boolean[]>(steps.map((_, i) => isMulti && locked.value[i]))
+const canSee = (i: number) => isInstructor() || recorded.value[i] || !auth.configured
+const isLocked = (i: number) => locked.value[i] && !isInstructor()
+const hhmm = (d: Date) => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+function lock(i: number) {
+  if (isInstructor() || locked.value[i]) return
+  locked.value[i] = true; store.set('lock:' + qid(i), '1')
+  markRevealed(qid(i)).catch(() => {})
+}
+function reveal(i: number) { shown.value[i] = true; lock(i) }
 const status = ref('')
 const essay = ref(store.get('ans:' + essayId) ?? '')
 const essaySent = ref(false)
@@ -50,12 +63,28 @@ function note(r: { saved: boolean }) {
 
 async function choose(k: number) {
   const i = Math.min(step.value, steps.length - 1)
+  if (isLocked(i)) { status.value = 'Your answer is final: you have seen the answer.'; return }
   picked.value[i] = k
   store.set('ans:' + qid(i), LETTERS[k])
-  if (isMulti) shown.value[i] = true
   status.value = ''
-  try { status.value = note(await saveAnswer(qid(i), 'poll', LETTERS[k], k === steps[i].answer)) }
-  catch (e: any) { status.value = 'Not sent: ' + e.message }
+  try {
+    const r: any = await saveAnswer(qid(i), 'poll', LETTERS[k], k === steps[i].answer)
+    if (r.saved) {
+      recorded.value[i] = true; store.set('rec:' + qid(i), '1')
+      status.value = '✓ Recorded at ' + hhmm(r.at) + (isMulti ? '' : '. You can now see the answer; after that it is final.')
+      if (isMulti) reveal(i)
+    } else if (auth.configured) {
+      status.value = 'Saved on this device only. Sign in (top right) to record it; the answer shows once it is recorded.'
+    } else {
+      status.value = 'Saved on this device.'
+      if (isMulti) shown.value[i] = true
+    }
+  } catch (e: any) {
+    if (/final/.test(e.message)) {          // answered and revealed earlier, on another device
+      recorded.value[i] = true; store.set('rec:' + qid(i), '1'); reveal(i)
+      status.value = 'Your answer was recorded earlier and is final.'
+    } else status.value = 'Not sent: ' + e.message
+  }
   if (showCounts.value) loadCounts()
 }
 
@@ -80,6 +109,7 @@ async function loadCounts() {
 }
 function toggleCounts() {
   showCounts.value = !showCounts.value
+  if (showCounts.value && !onComment.value) lock(Math.min(step.value, steps.length - 1))   // seeing the class's answers makes yours final
   clearInterval(timer)
   if (showCounts.value) { loadCounts(); timer = setInterval(loadCounts, 4000) }
 }
@@ -128,7 +158,7 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
       <div class="qs-opts" :class="{ two: short }">
         <button v-for="(o, k) in cur.options" :key="k" class="qs-opt"
                 :class="{ picked: picked[i] === k, right: shown[i] && k === cur.answer, wrong: shown[i] && picked[i] === k && k !== cur.answer }"
-                :disabled="print" @click="choose(k)">
+                :disabled="print || isLocked(i)" @click="choose(k)">
           <span v-if="showCounts && counts" class="qs-bar" :style="{ width: pct(k) + '%' }" />
           <span class="qs-letter">{{ LETTERS[k] }}</span>
           <span class="qs-text">{{ o }}</span>
@@ -153,14 +183,14 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
       <span class="qs-status">{{ status }}</span>
       <span v-if="showCounts && counts" class="qs-n">{{ total }} answer{{ total === 1 ? '' : 's' }}</span>
       <template v-if="!isMulti">
-        <button class="qs-btn" :disabled="picked[0] === null && !isInstructor()" @click="shown[0] = !shown[0]">{{ shown[0] ? 'Hide the answer' : 'Show the answer' }}</button>
+        <button class="qs-btn" :disabled="!canSee(0)" :title="canSee(0) ? '' : 'Record your answer first (sign in, top right)'" @click="shown[0] ? (shown[0] = false) : reveal(0)">{{ shown[0] ? 'Hide the answer' : 'Show the answer' }}</button>
       </template>
       <template v-else>
         <button v-if="step > 0" class="qs-btn ghost" @click="step--">← Back</button>
         <button v-if="!onComment && (hasEssay || step < steps.length - 1)" class="qs-btn" @click="step++">{{ picked[i] === null ? 'Skip' : 'Next' }} →</button>
         <button v-if="onComment" class="qs-btn" :disabled="!essay.trim()" @click="sendEssay">Send</button>
       </template>
-      <button v-if="auth.configured && auth.user" class="qs-btn ghost" @click="toggleCounts">{{ showCounts ? 'Hide class results' : 'Class results' }}</button>
+      <button v-if="auth.configured && auth.user && (isInstructor() || onComment || recorded[i])" class="qs-btn ghost" @click="toggleCounts">{{ showCounts ? 'Hide class results' : 'Class results' }}</button>
     </div>
   </div>
   <div v-else class="qs"><p class="qs-stem">Question {{ id }} is missing from data/questions.json.</p></div>

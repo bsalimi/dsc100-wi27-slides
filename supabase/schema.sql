@@ -17,11 +17,13 @@ create table if not exists public.responses (
   answer      text not null,                       -- vote, number(s), short answer, exit ticket (JSON), or the submitted SQL
   correct     boolean,                             -- SQL: result matched the expected answer
   detail      jsonb,                               -- SQL: columns, row count
-  created_at  timestamptz not null default now(),
-  updated_at  timestamptz not null default now(),
-  unique (course, quiz_id, user_id)                -- one answer per student per question; the latest wins
+  created_at  timestamptz not null default now(),  -- when the answer was first recorded
+  updated_at  timestamptz not null default now(),  -- when it was last changed
+  revealed_at timestamptz,                         -- when its owner first saw the answer or the class results: then it is final
+  unique (course, quiz_id, user_id)                -- one answer per student per question; the latest wins until revealed_at
 );
 
+alter table public.responses add column if not exists revealed_at timestamptz;   -- for projects made before Dec 19 2026
 alter table public.responses enable row level security;
 
 -- Students (signed in with a ucsd.edu Google account) write only their own answer
@@ -30,7 +32,7 @@ create policy responses_insert on public.responses for insert to authenticated
   with check (user_id = auth.uid() and email = (auth.jwt() ->> 'email') and (auth.jwt() ->> 'email') like '%@ucsd.edu');
 drop policy if exists responses_update on public.responses;
 create policy responses_update on public.responses for update to authenticated
-  using (user_id = auth.uid())
+  using (user_id = auth.uid() and revealed_at is null)
   with check (user_id = auth.uid() and email = (auth.jwt() ->> 'email'));
 -- Students read their own answers; instructors read everything
 drop policy if exists responses_select on public.responses;
@@ -42,7 +44,7 @@ begin new.updated_at := now(); return new; end $$;
 drop trigger if exists responses_touch on public.responses;
 create trigger responses_touch before update on public.responses for each row execute function public.touch_updated_at();
 
--- Class-wide counts for one question, without names: any signed-in user may see them
+-- Class-wide counts for one question, without names: to instructors, and to students who have recorded an answer to it
 create or replace function public.poll_counts(p_course text, p_quiz text)
 returns table (answer text, n bigint, correct bigint)
 language sql stable security definer set search_path = public as $$
@@ -50,7 +52,10 @@ language sql stable security definer set search_path = public as $$
               when kind in ('text', 'exit') then 'answers'
               else answer end,
          count(*), count(*) filter (where correct)
-  from responses where course = p_course and quiz_id = p_quiz
+  from responses
+  where course = p_course and quiz_id = p_quiz
+    and (exists (select 1 from responses r where r.course = p_course and r.quiz_id = p_quiz and r.user_id = auth.uid())
+         or exists (select 1 from instructors i where i.email = auth.jwt() ->> 'email'))
   group by 1 order by 1
 $$;
 revoke all on function public.poll_counts(text, text) from public;

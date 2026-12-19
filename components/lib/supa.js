@@ -73,8 +73,17 @@ export async function saveAnswer(quizId, kind, answer, correct = null, detail = 
   const { error } = await c.from('responses').upsert(
     { course, quiz_id: quizId, kind, answer, correct, detail, user_id: auth.user.id, email: auth.email },
     { onConflict: 'course,quiz_id,user_id' })
-  if (error) throw new Error(error.message)
-  return { saved: true }
+  if (error) throw new Error(/row-level security/i.test(error.message) ? 'this answer is final: you already saw the answer' : error.message)
+  return { saved: true, at: new Date() }
+}
+
+// The student has now seen the answer or the class results: from here on the answer cannot change
+// (the database refuses updates once revealed_at is set).
+export async function markRevealed(quizId) {
+  const c = await getClient()
+  if (!c || !auth.user) return
+  await c.from('responses').update({ revealed_at: new Date().toISOString() })
+    .eq('course', course).eq('quiz_id', quizId).eq('user_id', auth.user.id).is('revealed_at', null)
 }
 
 export async function classCounts(quizId) {
@@ -89,7 +98,7 @@ export async function classCounts(quizId) {
 export async function listAnswers(quizId, limit = 200) {
   const c = await getClient()
   if (!c || !auth.user) return []
-  const { data, error } = await c.from('responses').select('email, answer, correct, updated_at')
+  const { data, error } = await c.from('responses').select('email, answer, correct, created_at, updated_at, revealed_at')
     .eq('course', course).eq('quiz_id', quizId).order('updated_at', { ascending: false }).limit(limit)
   if (error) throw new Error(error.message)
   return data
