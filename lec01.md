@@ -138,7 +138,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 3
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l1p1-08" />
@@ -152,7 +152,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l1p1-10" />
@@ -166,14 +166,14 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l1p1-12q" />
 
 ---
 layout: deck
-clicks: 5
+clicks: 6
 ---
 
 <DeckSlide deck="main" id="l1p1-13" />
@@ -236,7 +236,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="c-datamodel" />
@@ -348,7 +348,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="c-key" />
@@ -425,7 +425,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l1-close" />

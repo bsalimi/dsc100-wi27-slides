@@ -82,7 +82,7 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 3
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l2-sfw" />
@@ -334,7 +334,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 3
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l2-close" />
