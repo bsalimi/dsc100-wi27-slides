@@ -7,6 +7,7 @@ import { useSlideContext } from '@slidev/client'
 import live from '../data/live.json'
 import { getDb, runSql, dbState } from './lib/db.js'
 import { highlightSql } from './lib/highlight.js'
+import { attachUndo } from './lib/undo.js'
 import { renderTable, renderPsql, renderList, renderError, renderPanelResult } from './lib/render.js'
 import { mountQuiz } from './lib/quiz.js'
 import mainCss from '../decks/main.css?raw'
@@ -97,6 +98,10 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
     e.preventDefault(); document.execCommand('insertText', false, e.clipboardData?.getData('text/plain') ?? '')
   })
   runBtn.addEventListener('click', () => run())
+  const undo = attachUndo(sql, textOf, (t: string) => {
+    sql.innerHTML = highlightSql(t)
+    resetBtn.style.display = edited() ? '' : 'none'
+  })
 
   const slots = [out, table, foot, plan].filter(Boolean) as HTMLElement[]
   const slot = plan ?? (hint?.mode === 'table' ? table : out) ?? table ?? out
@@ -123,6 +128,7 @@ function wire(section: HTMLElement, pre: HTMLElement, context: string) {
   }
   resetBtn.addEventListener('click', () => {
     sql.innerHTML = original.html; resetBtn.style.display = 'none'
+    undo.record()                                   // so Ctrl/⌘ + Z can bring the edited query back
     section.querySelector('.lv-panel')?.remove()
     if (slot && hint) waitForRun()
   })

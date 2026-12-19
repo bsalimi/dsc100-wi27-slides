@@ -23,7 +23,7 @@ const store = {
 }
 const qid = (i: number) => (isMulti ? `${item.id}/q${i + 1}` : item.id)
 const essayId = hasEssay ? `${item.id}/essay` : ''
-const kicker = item?.kicker ?? (isExit ? 'Exit ticket · ungraded · one minute' : 'Question · answer on your laptop · ungraded')
+const kicker = item?.kicker ?? (isExit ? 'Exit ticket' : 'Question')
 
 const step = ref(0)                                   // 0..n-1 questions, n = the comment box (if any)
 const picked = ref<(number | null)[]>(steps.map((_, i) => { const v = store.get('ans:' + qid(i)); const k = v ? LETTERS.indexOf(v) : -1; return k >= 0 ? k : null }))
@@ -39,7 +39,7 @@ let timer: any = null
 const cur = computed(() => steps[Math.min(step.value, steps.length - 1)])
 const onComment = computed(() => hasEssay && step.value >= steps.length)
 const short = computed(() => cur.value && cur.value.options.every((o: string) => o.length <= 34))
-const ctx = computed(() => (cur.value?.context ?? []).map((c: any) => c.sql ? { html: highlightSql(c.sql), sql: true } : { html: esc(c.out ?? c.text ?? ''), sql: false }))
+const ctx = computed(() => (cur.value?.context ?? []).map((c: any) => c.table ? { table: c.table } : c.sql ? { html: highlightSql(c.sql), sql: true } : { html: esc(c.out ?? c.text ?? ''), sql: false }))
 const print = computed(() => ['print', 'overview'].includes($renderContext.value))
 
 function esc(s: string) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }
@@ -118,7 +118,13 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
 
     <template v-if="!onComment">
       <p class="qs-stem">{{ cur.stem }}</p>
-      <pre v-for="(c, k) in ctx" :key="k" class="qs-code" :class="{ out: !c.sql }" v-html="c.html" />
+      <template v-for="(c, k) in ctx" :key="k">
+        <table v-if="c.table" class="qs-table">
+          <thead><tr><th v-for="(h, j) in c.table.cols" :key="j" :class="{ n: c.table.num?.includes(j) }">{{ h }}</th></tr></thead>
+          <tbody><tr v-for="(r, i2) in c.table.rows" :key="i2"><td v-for="(v, j) in r" :key="j" :class="{ n: c.table.num?.includes(j) }">{{ v }}</td></tr></tbody>
+        </table>
+        <pre v-else class="qs-code" :class="{ out: !c.sql }" v-html="c.html" />
+      </template>
       <div class="qs-opts" :class="{ two: short }">
         <button v-for="(o, k) in cur.options" :key="k" class="qs-opt"
                 :class="{ picked: picked[i] === k, right: shown[i] && k === cur.answer, wrong: shown[i] && picked[i] === k && k !== cur.answer }"
@@ -205,6 +211,10 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
 .qs-dot { font: 600 calc(24px * var(--k, 1))/1 Inter, Arial, sans-serif; color: #4B5363; background: #F3F4F6; border: 2px solid #D3D7DE; border-radius: 999px; padding: calc(12px * var(--k, 1)) calc(20px * var(--k, 1)); cursor: pointer; }
 .qs-dot.done { color: #166534; border-color: #B7E0C4; background: #EEF8F1; }
 .qs-dot.on { color: #FFFFFF; background: #1D4ED8; border-color: #1D4ED8; }
+.qs-table { align-self: flex-start; border-collapse: collapse; font: 400 calc(30px * var(--k, 1))/1.3 Inter, Arial, sans-serif; color: #172033; border: 1px solid #E1E3E5; border-radius: 8px; overflow: hidden; }
+.qs-table th { font-weight: 600; background: #F3F4F6; text-align: left; padding: calc(8px * var(--k, 1)) calc(18px * var(--k, 1)); border-bottom: 2px solid #D3D7DE; }
+.qs-table td { padding: calc(6px * var(--k, 1)) calc(18px * var(--k, 1)); border-top: 1px solid #ECEEF1; }
+.qs-table .n { text-align: right; font-variant-numeric: tabular-nums; }
 .qs-essay { width: 100%; font: 400 calc(32px * var(--k, 1))/1.4 Inter, Arial, sans-serif; color: #172033; border: 2px solid #C9D2DE; border-radius: 14px; padding: calc(14px * var(--k, 1)) calc(18px * var(--k, 1)); resize: none; }
 .qs-essay:focus { outline: none; border-color: #1D4ED8; }
 .qs-list { max-height: 300px; overflow: auto; border-top: 1px solid #E8EBEF; padding-top: 8px; }

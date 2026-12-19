@@ -14,6 +14,7 @@ import { resultHash } from './check.js'
 import { renderPanelResult } from './render.js'
 import { highlightSql } from './highlight.js'
 import answers from '../../data/answers.json'
+import { attachUndo } from './undo.js'
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 function el(tag, cls, text = '') { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e }
@@ -180,6 +181,7 @@ export function mountQuiz(section, quiz, context, alive) {
     const textOf = () => code.innerText.replace(/ /g, ' ').replace(/\n$/, '')
     code.addEventListener('blur', () => { code.innerHTML = highlightSql(textOf()); store.set('sql:' + quiz.id, textOf()) })
     code.addEventListener('keydown', (e) => { e.stopPropagation(); if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); doRun(false) } })
+    attachUndo(code, textOf, (txt) => { code.innerHTML = highlightSql(txt) })
     code.focus()
     run.onclick = () => doRun(false)
     check.onclick = () => doRun(true)

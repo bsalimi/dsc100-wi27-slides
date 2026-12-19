@@ -42,6 +42,13 @@ for _cfg in DECKS.values():
 for _d in [d for d, c in DECKS.items() if not c['lectures']]:
     del DECKS[_d]
 
+def _quiz_neighbors():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('questions_src', os.path.join(HERE, 'questions_src.py'))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return {(it['deck'], it['anchor']) for it in mod.Q + mod.E if it['place'] in ('before', 'after')}
+QUIZ_NEIGHBORS = _quiz_neighbors()
+
 # Code that is not Pagila SQL: shown, never run (another company's schema, a graph query, a syntax template)
 NORUN_SLIDES = {('main', 'm-silent'), ('main', 'dm-graph')}
 
@@ -138,6 +145,11 @@ def transform(deck, sid, raw, blobs_needed, queries):
     if aside:
         notes = aside.get_text()
         aside.decompose()
+    # a master slide that has its own question slide next to it (tools/questions_src.py, place before/after):
+    # drop the slide's question box, so the question is asked once, on the question slide
+    if (deck, sid) in QUIZ_NEIGHBORS:
+        for box in sec.select('div.box.q'):
+            box.decompose()
     clicks = fragment_clicks(sec)
 
     for img in sec.find_all('img'):

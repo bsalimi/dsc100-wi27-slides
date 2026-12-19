@@ -71,7 +71,33 @@
    "explain": "Both are possible, and real systems use each: a row store keeps each film's values together, a column store keeps each column's values together. The next slide shows both layouts.",
    "context": [
     {
-     "out": " film_id | title            | rating\n---------+------------------+--------\n       1 | ACADEMY DINOSAUR | PG\n       2 | ACE GOLDFINGER   | G\n       3 | ADAPTATION HOLES | NC-17"
+     "table": {
+      "cols": [
+       "film_id",
+       "title",
+       "rating"
+      ],
+      "rows": [
+       [
+        1,
+        "ACADEMY DINOSAUR",
+        "PG"
+       ],
+       [
+        2,
+        "ACE GOLDFINGER",
+        "G"
+       ],
+       [
+        3,
+        "ADAPTATION HOLES",
+        "NC-17"
+       ]
+      ],
+      "num": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -312,7 +338,37 @@
    "explain": "COUNT(*) counts rows: 5. COUNT(return_date) and MAX skip NULLs: 3 dates, the latest August 30.",
    "context": [
     {
-     "out": " rental_id | return_date\n-----------+-------------\n     11033 | 2022-08-09\n     11496 | [NULL]\n     11951 | 2022-08-26\n     12352 | [NULL]\n     14324 | 2022-08-30"
+     "table": {
+      "cols": [
+       "rental_id",
+       "return_date"
+      ],
+      "rows": [
+       [
+        11033,
+        "2022-08-09"
+       ],
+       [
+        11496,
+        "NULL"
+       ],
+       [
+        11951,
+        "2022-08-26"
+       ],
+       [
+        12352,
+        "NULL"
+       ],
+       [
+        14324,
+        "2022-08-30"
+       ]
+      ],
+      "num": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -640,7 +696,25 @@
        "sql": "SELECT COUNT(*) AS films, COUNT(DISTINCT title) AS titles,\n       COUNT(DISTINCT rating) AS ratings FROM film;"
       },
       {
-       "out": " films | titles | ratings\n-------+--------+---------\n  1000 |   1000 |       5"
+       "table": {
+        "cols": [
+         "films",
+         "titles",
+         "ratings"
+        ],
+        "rows": [
+         [
+          1000,
+          1000,
+          5
+         ]
+        ],
+        "num": [
+         0,
+         1,
+         2
+        ]
+       }
       }
      ]
     },
@@ -657,7 +731,25 @@
        "sql": "SELECT COUNT(*) AS films, COUNT(DISTINCT title) AS titles,\n       COUNT(DISTINCT rating) AS ratings FROM film;"
       },
       {
-       "out": " films | titles | ratings\n-------+--------+---------\n  1000 |   1000 |       5"
+       "table": {
+        "cols": [
+         "films",
+         "titles",
+         "ratings"
+        ],
+        "rows": [
+         [
+          1000,
+          1000,
+          5
+         ]
+        ],
+        "num": [
+         0,
+         1,
+         2
+        ]
+       }
       }
      ]
     }

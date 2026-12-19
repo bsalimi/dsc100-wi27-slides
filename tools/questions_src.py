@@ -44,7 +44,7 @@ q(1, 'main', 'c-schema', ('after', 'c-schema'), 'Schema and instance, in program
   ['class → its objects', 'object → its class', 'method → its variables'], 0,
   'The schema is like a class: it says what every row must look like. Each row is like one object of that class, and the instance is all the objects that exist right now. The analogy stops there: rows have no methods, and a table has no inheritance.')
 KEYCTX = [{'sql': 'SELECT COUNT(*) AS films, COUNT(DISTINCT title) AS titles,\n       COUNT(DISTINCT rating) AS ratings FROM film;'},
-          {'out': ' films | titles | ratings\n-------+--------+---------\n  1000 |   1000 |       5'}]
+          {'table': {'cols': ['films', 'titles', 'ratings'], 'rows': [[1000, 1000, 5]], 'num': [0, 1, 2]}}]
 multi(1, 'main', 'c-iskey', ('replace', 'c-iskey'), 'Is a column with unique values a key?', [
   m('Is rating a key for the film table, given the counts below?', ['Yes', 'No'], 1,
     'rating: not a key. 1,000 films share only 5 ratings.', KEYCTX),
@@ -74,7 +74,7 @@ q(2, 'main', 'l2-impl', ('before', 'l2-impl'), 'How do you think a DBMS stores y
   "A DBMS keeps your data on disk. How would you lay these three rows of film out on disk?",
   ['row by row', 'column by column', 'both are possible'], 2,
   'Both are possible, and real systems use each: a row store keeps each film\'s values together, a column store keeps each column\'s values together. The next slide shows both layouts.',
-  [{'out': ' film_id | title            | rating\n---------+------------------+--------\n       1 | ACADEMY DINOSAUR | PG\n       2 | ACE GOLDFINGER   | G\n       3 | ADAPTATION HOLES | NC-17'}])
+  [{'table': {'cols': ['film_id', 'title', 'rating'], 'rows': [[1, 'ACADEMY DINOSAUR', 'PG'], [2, 'ACE GOLDFINGER', 'G'], [3, 'ADAPTATION HOLES', 'NC-17']], 'num': [0]}}])
 q(2, 'main', 'l2-andor-q', ('replace', 'l2-andor-q'), 'Mixing AND and OR: what does this query count?',
   'Which sentence says what this query counts?',
   ['Films rated G or PG that are longer than 180 minutes', 'All G films, plus the PG films longer than 180 minutes',
@@ -176,7 +176,7 @@ q(5, 'sql', 'l5-nwalk', ('after', 'l5-nwalk-q'), 'What aggregates do with NULL',
   'Five rentals; two are still out. What do COUNT(*), COUNT(return_date) and MAX(return_date) return on these rows?',
   ['5, 5 and NULL', '5, 3 and 2022-08-30', '3, 3 and 2022-08-30', '5, 3 and NULL'], 1,
   'COUNT(*) counts rows: 5. COUNT(return_date) and MAX skip NULLs: 3 dates, the latest August 30.',
-  [{'out': ' rental_id | return_date\n-----------+-------------\n     11033 | 2022-08-09\n     11496 | [NULL]\n     11951 | 2022-08-26\n     12352 | [NULL]\n     14324 | 2022-08-30'}])
+  [{'table': {'cols': ['rental_id', 'return_date'], 'rows': [[11033, '2022-08-09'], [11496, 'NULL'], [11951, '2022-08-26'], [12352, 'NULL'], [14324, '2022-08-30']], 'num': [0]}}])
 q(5, 'sql', 'l5-mystery', ('after', 'l5-mystery-q'), 'Groups without the group column',
   'What does this query return?',
   ['One row: 1,000', 'Five rows: the number of films of each rating, without saying which rating', '1,000 rows', 'An error: rating must be in SELECT'], 1,
