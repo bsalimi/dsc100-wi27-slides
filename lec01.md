@@ -26,14 +26,14 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="m-devs" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
 <DeckSlide deck="main" id="m-uses" />
@@ -75,10 +75,10 @@ clicks: 2
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
-<DeckSlide deck="main" id="m-check" />
+<QuizSlide id="main/q-m-check" />
 
 ---
 layout: deck
@@ -163,6 +163,13 @@ clicks: 1
 ---
 
 <DeckSlide deck="main" id="l1p1-12" />
+
+---
+layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="l1p1-12q" />
 
 ---
 layout: deck
@@ -288,14 +295,7 @@ layout: deck
 clicks: 0
 ---
 
-<QuizSlide id="main/q-l1-model" />
-
----
-layout: deck
-clicks: 5
----
-
-<DeckSlide deck="main" id="dm-match" />
+<QuizSlide id="main/q-dm-match" />
 
 ---
 layout: deck
@@ -341,6 +341,13 @@ clicks: 0
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-c-schema" />
+
+---
+layout: deck
 clicks: 1
 ---
 
@@ -351,14 +358,7 @@ layout: deck
 clicks: 0
 ---
 
-<QuizSlide id="main/q-l1-key" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="c-iskey" />
+<QuizSlide id="main/q-c-iskey" />
 
 ---
 layout: deck
@@ -386,14 +386,7 @@ layout: deck
 clicks: 0
 ---
 
-<QuizSlide id="main/q-l1-fk" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="q-fk" />
+<QuizSlide id="main/q-q-fk" />
 
 ---
 layout: deck
@@ -421,13 +414,6 @@ layout: deck
 clicks: 0
 ---
 
-<QuizSlide id="main/exit-l1" />
-
----
-layout: deck
-clicks: 0
----
-
 <DeckSlide deck="main" id="l1-demo" />
 
 ---
@@ -435,7 +421,7 @@ layout: deck
 clicks: 0
 ---
 
-<DeckSlide deck="main" id="l1-exit" />
+<QuizSlide id="main/exit-l1" />
 
 ---
 layout: deck

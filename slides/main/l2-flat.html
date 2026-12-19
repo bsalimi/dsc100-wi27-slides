@@ -1,12 +1,12 @@
-<section class="v2 f40" data-slide="l2-flat" id="l2-flat" style="gap:20px">
+<section class="v2 f44" data-slide="l2-flat" id="l2-flat" style="gap:54px">
 <h2>A table is flat: one value in each cell</h2>
 <div class="box know"><p><span class="d">First normal form</span> (1NF): every cell holds <span class="d">one atomic value</span>, no lists.</p></div>
 <p class="tl w">This design is <span class="w">not in 1NF</span></p>
-<div class="outblk"><table class="res s30"><tr><th class="n">film_id</th><th>title</th><th>actors</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td><td>{PENELOPE GUINESS, CHRISTIAN GABLE, MENA TEMPLE, …}</td></tr></table></div>
+<div class="outblk"><table class="res s32" style="width:1240px;table-layout:fixed"><colgroup><col style="width:150px"/><col style="width:390px"/><col style="width:700px"/></colgroup><tr><th class="n">film_id</th><th>title</th><th>actors</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td><td style="white-space:normal">{PENELOPE GUINESS, CHRISTIAN GABLE, MENA TEMPLE, …}</td></tr></table></div>
 <p class="tl r" data-click="1">In 1NF: the nested information stored in multiple tables, using keys and foreign keys</p>
-<div class="row" data-click="1" style="gap:24px;align-items:flex-start"><div class="col" style="gap:8px;flex:none"><p class="ql">film (key: <u>film_id</u>)</p><div class="outblk"><table class="res s26 tight"><tr><th class="n"><u>film_id</u></th><th>title</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td></tr></table></div></div>
+<div class="row" data-click="1" style="gap:16px;align-items:flex-start"><div class="col" style="gap:8px;flex:none"><p class="ql">film (key: <u>film_id</u>)</p><div class="outblk"><table class="res s26 tight"><tr><th class="n"><u>film_id</u></th><th>title</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td></tr></table></div></div>
 <div class="col" style="gap:8px;flex:none"><p class="ql">film_actor (→ film, → actor)</p><div class="outblk"><table class="res s26 tight"><tr><th class="n">actor_id</th><th class="n">film_id</th></tr><tr><td class="n">1</td><td class="n"><span class="mk-hl">1</span></td></tr><tr><td class="n">10</td><td class="n"><span class="mk-hl">1</span></td></tr><tr><td class="n">53</td><td class="n"><span class="mk-hl">1</span></td></tr></table></div></div>
 <div class="col" style="gap:8px;flex:none"><p class="ql">actor (key: <u>actor_id</u>)</p><div class="outblk"><table class="res s26 tight"><tr><th class="n"><u>actor_id</u></th><th>first_name</th><th>last_name</th></tr><tr><td class="n">1</td><td>PENELOPE</td><td>GUINESS</td></tr><tr><td class="n">10</td><td>CHRISTIAN</td><td>GABLE</td></tr><tr><td class="n">53</td><td>MENA</td><td>TEMPLE</td></tr></table></div></div></div>
-<p class="pn">62</p>
+<p class="pn">63</p>
 
 </section>

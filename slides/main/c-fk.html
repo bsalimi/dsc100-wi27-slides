@@ -1,13 +1,15 @@
-<section class="v2 f40" data-slide="c-fk" id="c-fk" style="gap:26px">
+<section class="v2 f40" data-slide="c-fk" id="c-fk" style="gap:16px">
 <h2>A foreign key points to a row in another table</h2>
 <div class="box know"><p>A <span class="d">foreign key</span> says that the values in a column must <span class="d">match the values in some row of another table</span>.</p></div>
 <p style="font-size:44px">rental(<u>rental_id</u>, rental_date, inventory_id, customer_id, …)</p>
 <p style="font-size:44px">inventory(<u>inventory_id</u>, film_id, store_id, …)</p>
 <p>rental.<span class="d">inventory_id</span> is a foreign key: it must match an inventory_id in inventory.</p>
 <p class="ql">We try to record a rental of copy 999999, which does not exist. <span class="e">The DBMS rejects it:</span></p>
-<pre class="code s30" style="white-space:pre-wrap"><span class="sq-e">ERROR:  insert or update on table "rental" violates foreign key constraint "rental_inventory_id_fkey"</span>
-DETAIL:  Key (inventory_id)=(999999) is not present in table "inventory".</pre>
+<pre class="code s30" data-q="1" style="white-space:pre-wrap"><span class="sq-k">INSERT INTO</span> rental (rental_date, inventory_id, customer_id, staff_id)
+<span class="sq-k">VALUES</span> (<span class="sq-f">now</span>(), <span class="sq-n">999999</span>, <span class="sq-n">291</span>, <span class="sq-n">1</span>);
+<span class="lv-out" data-out="1"><span class="sq-e">ERROR:  insert or update on table "rental" violates foreign key constraint "rental_inventory_id_fkey"</span>
+DETAIL:  Key (inventory_id)=(999999) is not present in table "inventory".</span></pre>
 <p class="take" data-click="1"><span class="r">Takeaway:</span> keys identify rows; foreign keys connect tables, so we can follow a rental from table to table.</p>
-<p class="pn">51</p>
+<p class="pn">52</p>
 
 </section>

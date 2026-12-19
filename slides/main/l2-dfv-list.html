@@ -1,0 +1,22 @@
+<section class="v2 f40" data-slide="l2-dfv-list" id="l2-dfv-list" style="gap:34px">
+<h2>A DataFrame labels its rows; a relation does not</h2>
+<p>In a DataFrame, rows are <span class="d">in order</span>, and you find a row by its <span class="d">label</span> or its <span class="d">position</span>. In a relation, rows have no order, and you find a row by its <span class="d">key</span>. A label can repeat, so <span class="w">a label is not a key</span>.</p>
+<div class="row" style="gap:36px;align-items:flex-start">
+<div class="col" style="width:600px;gap:8px"><p class="tl">SQL: find the row by its key</p>
+<div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> title <span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> film_id = <span class="sq-n">310</span>;</pre><table class="res s30" data-out="1"><tr><th>title</th></tr><tr><td>FEVER EMPIRE</td></tr></table></div></div>
+<div class="col" style="width:692px;gap:8px"><p class="tl m">pandas: by its label, or by its position</p>
+<pre class="code s30">film.<span class="sq-f">loc</span>[<span class="sq-n">1</span>, <span class="sq-s">"title"</span>]  <span class="sq-c"># label</span>
+'FEVER EMPIRE'
+film.<span class="sq-f">iloc</span>[<span class="sq-n">1</span>, <span class="sq-n">1</span>]       <span class="sq-c"># position</span>
+'FEVER EMPIRE'</pre></div>
+</div>
+<p class="tl w">Labels can repeat: stack the first film twice</p>
+<pre class="code s30">two = pd.<span class="sq-f">concat</span>([film.<span class="sq-f">head</span>(<span class="sq-n">1</span>), film.<span class="sq-f">head</span>(<span class="sq-n">1</span>)])
+two.<span class="sq-f">loc</span>[<span class="sq-n">0</span>, <span class="sq-s">"title"</span>]
+0    JERICHO MULAN
+0    JERICHO MULAN
+Name: title, dtype: str</pre>
+<p class="pn">98</p>
+
+</section>

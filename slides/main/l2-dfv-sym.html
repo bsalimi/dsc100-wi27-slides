@@ -1,0 +1,21 @@
+<section class="v2 f40" data-slide="l2-dfv-sym" id="l2-dfv-sym" style="gap:18px">
+<h2>A DataFrame can swap rows and columns; a relation cannot</h2>
+<p>In a matrix, rows and columns are alike, so pandas can <span class="d">transpose</span>: swap them. In a relation, columns are the <span class="d">schema</span> and rows are the <span class="d">data</span>; standard SQL has no transpose.</p>
+<pre class="code s28">t = film.<span class="sq-f">head</span>(<span class="sq-n">3</span>).T
+t
+                         0             1            2
+film_id                483           310          349
+title        JERICHO MULAN  FEVER EMPIRE  GANGS PRIDE
+rating               NC-17             R        PG-13
+rental_rate           2.99          4.99         2.99
+t.dtypes
+0    object
+1    object
+2    object
+dtype: object</pre>
+<div class="pts">
+<div class="b"><div class="sq"></div><p>After the swap, each column mixes an id, a title, a rating and a price: <span class="w">object</span> (pandas's catch-all type for any Python value).</p></div>
+</div>
+<p class="pn">100</p>
+
+</section>

@@ -1,14 +1,14 @@
-<section class="v2 f44" data-slide="l2-ww-res" id="l2-ww-res" style="gap:44px">
+<section class="v2 f44" data-slide="l2-ww-res" id="l2-ww-res" style="gap:56px">
 <h2 class="res">Selection picks the rows, projection the column</h2>
-<p class="tl r">The same query, run in PostgreSQL on the 6 rows</p>
-<div class="outblk"><pre class="code s32" data-q="1"><span class="sq-k">SELECT</span> title
+<p class="tl r">The same query, run in PostgreSQL on films 1 to 6</p>
+<div class="outblk"><pre class="code s34" data-q="1"><span class="sq-k">SELECT</span> title
 <span class="sq-k">FROM</span> film
 <span class="sq-k">WHERE</span> rating = <span class="sq-s">'G'</span>
   <span class="sq-k">AND</span> length &gt; <span class="sq-n">100</span>
   <span class="sq-k">AND</span> film_id &lt;= <span class="sq-n">6</span>
-<span class="sq-k">ORDER BY</span> film_id;</pre><table class="res s32" data-out="1"><tr><th>title</th></tr><tr><td>AFFAIR PREJUDICE</td></tr><tr><td>AFRICAN EGG</td></tr></table></div>
+<span class="sq-k">ORDER BY</span> film_id;</pre><table class="res s34" data-out="1"><tr><th>title</th></tr><tr><td>AFFAIR PREJUDICE</td></tr><tr><td>AFRICAN EGG</td></tr></table></div>
 <div class="pts"><div class="b"><div class="sq"></div><p><span class="m">WHERE</span> picked the rows (selection); <span class="m">SELECT title</span> picked the column (projection).</p></div>
 <div class="b" data-click="1"><div class="sq"></div><p>Films 2 and 6 each passed <span class="d">one</span> test: AND needs <span class="w">both</span>.</p></div></div>
-<p class="pn">80</p>
+<p class="pn">81</p>
 
 </section>

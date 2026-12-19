@@ -1,4 +1,4 @@
-<section class="v2 f40" data-slide="l2-pandas" id="l2-pandas" style="gap:26px">
+<section class="v2 f44" data-slide="l2-pandas" id="l2-pandas" style="gap:48px">
 <h2>The same question in SQL and in pandas</h2>
 <div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:560px;gap:8px"><p class="tl">SQL</p>
 <div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> title, rental_rate
@@ -16,9 +16,8 @@ g.<span class="sq-f">head</span>(<span class="sq-n">2</span>)
 3  JAPANESE RUN         0.99
 6   GLASS DYING         0.99</pre></div></div>
 <div class="pts"><div class="b"><div class="sq"></div><p>Both return the same <span class="r">64 films</span>; here, the first two.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>A DataFrame lives in <span class="d">your program's memory</span>, for one run; a table lives in the <span class="d">DBMS</span>, shared and kept for years.</p></div>
-<div class="b" data-click="2"><div class="sq"></div><p>To use both, pull a query's result into pandas with <span class="m">pandas.read_sql</span>.</p></div></div>
-<p class="take" data-click="3"><span class="r">Takeaway:</span> analyze in pandas; keep the data itself in the DBMS.</p>
-<p class="pn">105</p>
+<div class="b" data-click="1"><div class="sq"></div><p>To use both, pull a query's result into pandas with <span class="m">pandas.read_sql</span>, as we did for film.</p></div></div>
+<p class="take" data-click="2"><span class="r">Takeaway:</span> the same filter in SQL and in pandas returns the same rows.</p>
+<p class="pn">101</p>
 
 </section>

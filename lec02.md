@@ -40,6 +40,13 @@ clicks: 1
 
 ---
 layout: deck
+clicks: 0
+---
+
+<QuizSlide id="main/q-l2-impl" />
+
+---
+layout: deck
 clicks: 2
 ---
 
@@ -51,13 +58,6 @@ clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-when" />
-
----
-layout: deck
-clicks: 0
----
-
-<QuizSlide id="main/q-l2-col" />
 
 ---
 layout: deck
@@ -124,13 +124,6 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 0
----
-
-<QuizSlide id="main/q-l2-ww" />
-
----
-layout: deck
 clicks: 1
 ---
 
@@ -190,14 +183,7 @@ layout: deck
 clicks: 0
 ---
 
-<QuizSlide id="main/q-l2-andor" />
-
----
-layout: deck
-clicks: 0
----
-
-<DeckSlide deck="main" id="l2-andor-q" />
+<QuizSlide id="main/q-l2-andor-q" />
 
 ---
 layout: deck
@@ -229,10 +215,10 @@ clicks: 3
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
-<DeckSlide deck="main" id="l2-orderby-q" />
+<QuizSlide id="main/q-l2-orderby-q" />
 
 ---
 layout: deck
@@ -257,13 +243,6 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-keys-sql" />
-
----
-layout: deck
 clicks: 3
 ---
 
@@ -285,80 +264,59 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
-<DeckSlide deck="main" id="l2-df-hist" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-df" />
+<DeckSlide deck="main" id="l2-dfv-post" />
 
 ---
 layout: deck
 clicks: 1
 ---
 
-<DeckSlide deck="main" id="l2-df-kinds" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-df-limits" />
+<DeckSlide deck="main" id="l2-dfv-model" />
 
 ---
 layout: deck
 clicks: 0
 ---
 
-<DeckSlide deck="main" id="l2-df-adds" />
+<DeckSlide deck="main" id="l2-dfv-both" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l2-dfv-list" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l2-dfv-types" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l2-dfv-sym" />
 
 ---
 layout: deck
 clicks: 2
 ---
 
-<DeckSlide deck="main" id="l2-df-types" />
-
----
-layout: deck
-clicks: 0
----
-
-<QuizSlide id="main/q-l2-pandas" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-df-ops" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-df-cmp" />
+<DeckSlide deck="main" id="l2-pandas" />
 
 ---
 layout: deck
 clicks: 3
 ---
 
-<DeckSlide deck="main" id="l2-pandas" />
-
----
-layout: deck
-clicks: 0
----
-
-<DeckSlide deck="main" id="l2-bridge" />
+<DeckSlide deck="main" id="l2-dfv-trade" />
 
 ---
 layout: deck
@@ -372,7 +330,7 @@ layout: deck
 clicks: 0
 ---
 
-<DeckSlide deck="main" id="l2-exit" />
+<QuizSlide id="main/exit-l2" />
 
 ---
 layout: deck
@@ -380,10 +338,3 @@ clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-close" />
-
----
-layout: deck
-clicks: 0
----
-
-<QuizSlide id="main/exit-l2" />

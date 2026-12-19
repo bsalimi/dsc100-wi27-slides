@@ -6,10 +6,10 @@
 <img alt="Neo4j docs figure: two Person nodes, Dan and Ann, joined by a LOVES relationship, with the Cypher pattern that matches it." class="shot" src="%BASE%_blob/c4c3e80f3b6b771532af21cba711dab9.png" style="width:680px;height:349px"/>
 <p class="cap"><a href="https://neo4j.com/docs/getting-started/graph-database/">Neo4j docs, “What is a graph database” · Dec 2026</a></p>
 </div>
-<pre class="code s28" data-q="1" style="flex:1"><span class="sq-k">CREATE CONSTRAINT</span> <span class="sq-k">FOR</span> (b:Book)
+<pre class="code s28" data-norun="1" data-q="1" style="flex:1"><span class="sq-k">CREATE CONSTRAINT</span> <span class="sq-k">FOR</span> (b:Book)
 <span class="sq-k">REQUIRE</span> b.isbn <span class="sq-k">IS UNIQUE</span></pre>
 </div>
 <div class="pts" style="gap:14px"><div class="b"><div class="sq"></div><p><span class="d">Structure:</span> nodes with labels and properties; typed, directed relationships.</p></div><div class="b"><div class="sq"></div><p><span class="d">Constraints:</span> no schema needed; optional rules, e.g. a unique property.</p></div><div class="b"><div class="sq"></div><p><span class="d">Query language:</span> Cypher, which matches patterns like the one in the figure.</p></div><div class="b"><div class="sq"></div><p><span class="d">Used for:</span> fraud detection, recommendations, knowledge graphs.</p></div><div class="b"><div class="sq"></div><p><span class="d">Systems:</span> Neo4j, Amazon Neptune.</p></div></div>
-<p class="pn">34</p>
+<p class="pn">35</p>
 
 </section>

@@ -29,14 +29,22 @@ def insert_slides(items, warn):
     for it in items: by_lec.setdefault(it['lecture'], []).append(it)
     for lec, its in sorted(by_lec.items()):
         path = os.path.join(SITE, f'lec{lec:02d}.md')
+        if not os.path.exists(path): continue      # lecture not hosted (data/hosted.json)
         md = QS_RE.sub('', open(path, encoding='utf8').read())
         for it in its:
             m = re.search(r'<DeckSlide deck="%s" id="%s" />\n' % (re.escape(it['deck']), re.escape(it['anchor'])), md)
             if not m: warn.append(f"{it['id']}: anchor slide {it['deck']}/{it['anchor']} is not in lec{lec:02d}.md"); continue
+            # the anchor's block starts at the '---' that opens its headmatter
+            start = md.rfind('\n---\n', 0, md.rfind('\n---\n', 0, m.start()))
             if it['place'] == 'after':
                 pos = m.end()
-            else:   # the anchor's block starts at the '---' that opens its headmatter
-                pos = md.rfind('\n---\n', 0, md.rfind('\n---\n', 0, m.start()))
+            elif it['place'] == 'replace':   # the question slide takes the master slide's place
+                if start < 0: warn.append(f"{it['id']}: cannot replace the first slide"); continue
+                end = md.find('\n---\n', m.end())
+                md = md[:start] + BLOCK.format(id=it['id']) + (md[end:] if end >= 0 else '')
+                continue
+            else:
+                pos = start
                 if pos < 0: warn.append(f"{it['id']}: cannot go before the first slide"); continue
             md = md[:pos] + BLOCK.format(id=it['id']) + md[pos:]
         open(path, 'w', encoding='utf8').write(md)
@@ -91,8 +99,9 @@ def run(quiet=False):
         for k, x in enumerate(it['questions'], 1):
             dash.append({'id': f"{it['id']}/q{k}", 'lecture': lec, 'slide': n, 'page': str(n), 'title': f"{it['title']}, question {k}",
                          'type': 'mc', 'label': x['stem'], 'options': x['options'], 'answer': x['answer'], 'fields': None, 'checked': True})
-        dash.append({'id': f"{it['id']}/essay", 'lecture': lec, 'slide': n, 'page': str(n), 'title': f"{it['title']}, comments",
-                     'type': 'text', 'label': it['essay'], 'options': None, 'fields': None, 'checked': False})
+        if it.get('essay'):
+            dash.append({'id': f"{it['id']}/essay", 'lecture': lec, 'slide': n, 'page': str(n), 'title': f"{it['title']}, comments",
+                         'type': 'text', 'label': it['essay'], 'options': None, 'fields': None, 'checked': False})
     dash.sort(key=lambda d: (d['lecture'], d['slide'], d['id']))
     json.dump(dash, open(os.path.join(SITE, 'data', 'dashboard.json'), 'w'), indent=1, ensure_ascii=False)
     if not quiet:

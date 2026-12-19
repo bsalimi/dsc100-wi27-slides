@@ -1,0 +1,19 @@
+<section class="v2 f40" data-slide="l2-dfv-types" id="l2-dfv-types" style="gap:14px">
+<h2>A DataFrame can mix types in a column; a relation cannot</h2>
+<p>In a DataFrame, a value that doesn't fit a column's <span class="d">dtype</span> <span class="w">widens it to object</span>. In a relation, each column has a <span class="d">domain</span>, and the DBMS <span class="d">rejects</span> any value outside it.</p>
+<p class="tl m">pandas: a fourth film whose rate is the text 'free'</p>
+<pre class="code s28">f3 = film.<span class="sq-f">head</span>(<span class="sq-n">3</span>).<span class="sq-f">copy</span>()
+f3.loc[<span class="sq-n">3</span>] = [<span class="sq-n">1001</span>, <span class="sq-s">'NEW RELEASE'</span>, <span class="sq-s">'PG'</span>, <span class="sq-s">'free'</span>]
+f3.dtypes
+film_id         int64
+title             str
+rating            str
+rental_rate    object
+dtype: object</pre>
+<p class="tl">SQL: the same film into the table</p>
+<pre class="code s28" data-q="1"><span class="sq-k">INSERT INTO</span> film (title, language_id, rental_rate)
+<span class="sq-k">VALUES</span> (<span class="sq-s">'NEW RELEASE'</span>, <span class="sq-n">1</span>, <span class="sq-s">'free'</span>);
+<span class="lv-out" data-out="1"><span class="sq-e">ERROR:  invalid input syntax for type numeric: "free"</span></span></pre>
+<p class="pn">99</p>
+
+</section>

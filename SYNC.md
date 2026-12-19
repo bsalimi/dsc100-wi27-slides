@@ -1,5 +1,7 @@
 # Keeping this repository in step with the master decks
 
+**Which lectures are on the site.** `data/hosted.json` lists the lectures that are generated, built and published (Lectures 1 and 2 since Dec 19, 2026: week 1). `gen.py` skips the others and removes their `lecNN.md`; `build-all.mjs` builds the `lecNN.md` files that exist. To publish more lectures, add their numbers there and run steps 2–5.
+
 Masters (Claude Slides artifacts):
 - `ee987628-a511-4732-971a-d785132c3b92`: "DSC 100 original slides: Lecture 1 and SQL" → Lectures 1–3
 - `8ae469ff-d069-4ae4-bb9e-c362c0c2a31b`: "DSC 100 SQL: Lectures 4–7" → Lectures 4–7

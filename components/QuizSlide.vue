@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // A question on a slide of its own: an in-class multiple-choice question, or the end-of-lecture exit ticket
-// (multiple-choice questions, one at a time, then an optional comment). Data: data/questions.json.
+// (multiple-choice questions, one at a time, then a comment box), or several in-class questions on one slide
+// (one at a time, no comment box). Data: data/questions.json.
 // Answers stay on the device; once the student signs in they also reach the course database.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { onSlideEnter, useSlideContext } from '@slidev/client'
@@ -12,18 +13,21 @@ const props = defineProps<{ id: string }>()
 const { $renderContext } = useSlideContext()
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 const item: any = (bank as any).questions.find((q: any) => q.id === props.id) ?? (bank as any).exits.find((q: any) => q.id === props.id)
-const isExit = !!item?.questions
-const steps: any[] = item ? (isExit ? item.questions : [item]) : []
+const isMulti = !!item?.questions                     // several questions, answered one at a time
+const isExit = isMulti && item.exit !== false         // an exit ticket (green), not an in-class activity
+const hasEssay = isMulti && !!item.essay
+const steps: any[] = item ? (isMulti ? item.questions : [item]) : []
 const store = {
   get: (k: string) => { try { return localStorage.getItem('dsc100:' + k) } catch { return null } },
   set: (k: string, v: string) => { try { localStorage.setItem('dsc100:' + k, v) } catch {} },
 }
-const qid = (i: number) => (isExit ? `${item.id}/q${i + 1}` : item.id)
-const essayId = isExit ? `${item.id}/essay` : ''
+const qid = (i: number) => (isMulti ? `${item.id}/q${i + 1}` : item.id)
+const essayId = hasEssay ? `${item.id}/essay` : ''
+const kicker = item?.kicker ?? (isExit ? 'Exit ticket · ungraded · one minute' : 'Question · answer on your laptop · ungraded')
 
-const step = ref(0)                                   // exit ticket: 0..n-1 questions, n = comment
+const step = ref(0)                                   // 0..n-1 questions, n = the comment box (if any)
 const picked = ref<(number | null)[]>(steps.map((_, i) => { const v = store.get('ans:' + qid(i)); const k = v ? LETTERS.indexOf(v) : -1; return k >= 0 ? k : null }))
-const shown = ref<boolean[]>(steps.map((_, i) => isExit && picked.value[i] !== null))
+const shown = ref<boolean[]>(steps.map((_, i) => isMulti && picked.value[i] !== null))
 const status = ref('')
 const essay = ref(store.get('ans:' + essayId) ?? '')
 const essaySent = ref(false)
@@ -33,7 +37,7 @@ const answers = ref<any[]>([])
 let timer: any = null
 
 const cur = computed(() => steps[Math.min(step.value, steps.length - 1)])
-const onComment = computed(() => isExit && step.value >= steps.length)
+const onComment = computed(() => hasEssay && step.value >= steps.length)
 const short = computed(() => cur.value && cur.value.options.every((o: string) => o.length <= 34))
 const ctx = computed(() => (cur.value?.context ?? []).map((c: any) => c.sql ? { html: highlightSql(c.sql), sql: true } : { html: esc(c.out ?? c.text ?? ''), sql: false }))
 const print = computed(() => ['print', 'overview'].includes($renderContext.value))
@@ -48,7 +52,7 @@ async function choose(k: number) {
   const i = Math.min(step.value, steps.length - 1)
   picked.value[i] = k
   store.set('ans:' + qid(i), LETTERS[k])
-  if (isExit) shown.value[i] = true
+  if (isMulti) shown.value[i] = true
   status.value = ''
   try { status.value = note(await saveAnswer(qid(i), 'poll', LETTERS[k], k === steps[i].answer)) }
   catch (e: any) { status.value = 'Not sent: ' + e.message }
@@ -104,15 +108,12 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
 
 <template>
   <div v-if="item" ref="root" class="qs" :class="{ exit: isExit }" :style="{ '--k': k }">
-    <p class="qs-kicker">
-      <template v-if="isExit">Exit ticket · optional · ungraded · about 2 minutes</template>
-      <template v-else>Question · answer on your laptop · ungraded</template>
-    </p>
-    <h2 class="qs-title">{{ isExit ? item.title : item.title }}</h2>
+    <p class="qs-kicker">{{ kicker }}</p>
+    <h2 class="qs-title">{{ item.title }}</h2>
 
-    <div v-if="isExit" class="qs-steps">
+    <div v-if="isMulti" class="qs-steps">
       <button v-for="(s, k) in steps" :key="k" class="qs-dot" :class="{ on: step === k, done: picked[k] !== null }" @click="step = k">Question {{ k + 1 }}</button>
-      <button class="qs-dot" :class="{ on: onComment, done: essaySent }" @click="step = steps.length">Your comments</button>
+      <button v-if="hasEssay" class="qs-dot" :class="{ on: onComment, done: essaySent }" @click="step = steps.length">Your comments</button>
     </div>
 
     <template v-if="!onComment">
@@ -136,7 +137,7 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
 
     <template v-else>
       <p class="qs-stem">{{ item.essay }}</p>
-      <textarea v-model="essay" class="qs-essay" rows="6" maxlength="1500" placeholder="Optional. A sentence or two is plenty." @keydown="quiet" />
+      <textarea v-model="essay" class="qs-essay" rows="6" maxlength="1500" placeholder="A sentence or two is plenty." @keydown="quiet" />
       <div v-if="showCounts && answers.length" class="qs-list">
         <p v-for="(a, k) in answers" :key="k"><b>{{ a.email.replace('@ucsd.edu', '') }}</b>: {{ a.answer }}</p>
       </div>
@@ -145,13 +146,13 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
     <div class="qs-foot" v-if="!print">
       <span class="qs-status">{{ status }}</span>
       <span v-if="showCounts && counts" class="qs-n">{{ total }} answer{{ total === 1 ? '' : 's' }}</span>
-      <template v-if="!isExit">
+      <template v-if="!isMulti">
         <button class="qs-btn" :disabled="picked[0] === null && !isInstructor()" @click="shown[0] = !shown[0]">{{ shown[0] ? 'Hide the answer' : 'Show the answer' }}</button>
       </template>
       <template v-else>
         <button v-if="step > 0" class="qs-btn ghost" @click="step--">← Back</button>
-        <button v-if="!onComment" class="qs-btn" @click="step++">{{ picked[i] === null ? 'Skip' : 'Next' }} →</button>
-        <button v-else class="qs-btn" :disabled="!essay.trim()" @click="sendEssay">Send</button>
+        <button v-if="!onComment && (hasEssay || step < steps.length - 1)" class="qs-btn" @click="step++">{{ picked[i] === null ? 'Skip' : 'Next' }} →</button>
+        <button v-if="onComment" class="qs-btn" :disabled="!essay.trim()" @click="sendEssay">Send</button>
       </template>
       <button v-if="auth.configured && auth.user" class="qs-btn ghost" @click="toggleCounts">{{ showCounts ? 'Hide class results' : 'Class results' }}</button>
     </div>

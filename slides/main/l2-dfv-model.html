@@ -1,0 +1,27 @@
+<section class="v2 f40" data-slide="l2-dfv-model" id="l2-dfv-model" style="gap:16px">
+<h2>A DataFrame labels its rows and its columns</h2>
+<div class="box know"><p>A <span class="d">DataFrame</span> is a two-dimensional array of values with an ordered list of <span class="d">row labels</span>, an ordered list of <span class="d">column labels</span>, and a <span class="d">type</span> for each column.</p></div>
+<div class="row" style="gap:34px;align-items:flex-start">
+<div class="col" style="width:470px;gap:8px">
+<img alt="The post's diagram of a dataframe: a gray Array, Row Labels on its left, Column Labels above it, and Column Domains above those. Caption: Dataframes: Mixed type-array, w/ row and column labels." class="shot" src="%BASE%_blob/550a9383628c3ee796a11ef63806c295.png" style="width:470px;height:420px"/>
+<p class="cap">Parameswaran · Ponder blog · Jun 2022</p>
+</div>
+<div class="col" style="width:836px;gap:8px">
+<p class="tl m">Load the film table into pandas, then show its first 3 rows</p>
+<pre class="code s28">film = pd.<span class="sq-f">read_sql</span>(<span class="sq-s">"""</span>
+  <span class="sq-s">SELECT film_id, title, rating, rental_rate</span>
+  <span class="sq-s">FROM film"""</span>, engine)
+film.<span class="sq-f">head</span>(<span class="sq-n">3</span>)
+   film_id          title rating  rental_rate
+0      483  JERICHO MULAN  NC-17         2.99
+1      310   FEVER EMPIRE      R         4.99
+2      349    GANGS PRIDE  PG-13         2.99</pre>
+<div class="pts">
+<div class="b"><div class="sq"></div><p>Row labels <span class="d">0, 1, 2</span>, the <span class="m">index</span>: <span class="w">not a primary key</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>The rows keep the order they came in, though the query had no ORDER BY.</p></div>
+</div>
+</div>
+</div>
+<p class="pn">96</p>
+
+</section>

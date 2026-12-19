@@ -1,0 +1,4 @@
+{
+  "_about": "Lectures published on the live site. gen.py generates and build-all.mjs builds only these. Week 1 = Lectures 1 and 2 (set Dec 19 2026).",
+  "lectures": [1, 2]
+}

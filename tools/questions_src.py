@@ -1,6 +1,6 @@
 # Source of data/questions.json: the in-class questions and exit tickets shown on their own slides.
 # Edit here, then run: python3 tools/questions.py   (writes data/questions.json, inserts the slides, rebuilds the dashboard list)
-# place: ('before' | 'after', master slide id). answer: index into options (0 = A).
+# place: ('before' | 'after' | 'replace', master slide id). 'replace' puts the question slide in the master slide's place. answer: index into options (0 = A).
 ESSAY = "What did you think of today's lecture? What worked for you, what was confusing, and what would help you most?"
 
 Q = []
@@ -9,75 +9,95 @@ def q(lec, deck, qid, place, title, stem, options, answer, explain, context=None
                   stem=stem, options=options, answer=answer, explain=explain, context=context or []))
 
 E = []
-def exit_(lec, deck, anchor, items):
-    E.append(dict(id=f'{deck}/exit-l{lec}', lecture=lec, deck=deck, place='after', anchor=anchor,
-                  title=f'Lecture {lec} in three questions', questions=items, essay=ESSAY))
+def exit_(lec, deck, anchor, items, place='after', title=None, essay=ESSAY):
+    E.append(dict(id=f'{deck}/exit-l{lec}', lecture=lec, deck=deck, place=place, anchor=anchor,
+                  title=title or f'Lecture {lec} in three questions', questions=items, essay=essay))
+def multi(lec, deck, qid, place, title, items):
+    # several questions on one slide, answered one at a time, with no comment box (an in-class activity, not an exit ticket)
+    E.append(dict(id=f'{deck}/q-{qid}', lecture=lec, deck=deck, place=place[0], anchor=place[1], title=title,
+                  questions=items, essay=None, exit=False))
 def m(stem, options, answer, explain, context=None):
     return dict(stem=stem, options=options, answer=answer, explain=explain, context=context or [])
 
 # ---------------- Lecture 1 ----------------
-q(1, 'main', 'l1-model', ('after', 'dm-rel'), 'Which data model fits the question?',
-  "An online store keeps each shopper's cart. The app only ever fetches a whole cart by the shopper's session id, or replaces it. Which data model fits this best?",
-  ['Relational: tables joined with SQL', 'Key-value: the session id is the key, the cart is the value',
-   'Array: values found by their position', 'Vector: carts that are similar sit close together'], 1,
-  'Every request is "look up one value by its key": exactly what a key-value store does. No question here joins carts or searches across them, which is what the relational model adds.')
-q(1, 'main', 'l1-key', ('before', 'c-iskey'), 'Is a column with unique values a key?',
-  'film has 1,000 rows, 1,000 different titles and 5 different ratings. Which column is a key of film?',
-  ['title', 'rating', 'Both title and rating', 'Neither'], 3,
-  'rating repeats: 1,000 films share 5 ratings. title is unique today, but a key must be unique for every row the table could ever hold, and the store can add a second film with an existing title. A key is a rule the database enforces, not an accident of today\'s data.',
-  [{'sql': 'SELECT COUNT(*) AS films,\n       COUNT(DISTINCT title) AS titles,\n       COUNT(DISTINCT rating) AS ratings\nFROM film;'},
-   {'out': ' films | titles | ratings\n-------+--------+---------\n  1000 |   1000 |       5'}])
-q(1, 'main', 'l1-fk', ('after', 'c-fk'), 'What a foreign key allows and refuses',
-  'rental.customer_id is a foreign key to customer.customer_id. Which change does PostgreSQL refuse?',
-  ['A rental for customer 9,999, when no customer 9,999 exists', 'A 65th rental for customer 291',
-   'A new customer who has no rentals yet', 'None of these: all three are accepted'], 0,
-  'A foreign key value must match a key that exists in the table it points to. Many rentals may point to the same customer, and nothing requires a customer to have rentals.')
-exit_(1, 'main', 'p-schema', [
-  m('Which change alters the schema of Pagila, not just its instance?',
-    ['A customer rents a film: one new row in rental', 'The store adds a column phone_verified to customer',
-     "A film's rental_rate goes from 2.99 to 3.99", 'A payment is deleted'], 1,
-    "The schema is the design: tables, columns, types and rules. Adding a column changes it. The other three change only the rows stored today, the instance."),
-  m('film_actor has one row for each actor in each film. What is a key of film_actor?',
-    ['actor_id', 'film_id', 'actor_id and film_id together', 'It has no key'], 2,
-    'An actor is in many films and a film has many actors, so neither column alone is unique. Each (actor, film) pair appears once: the primary key is the two columns together.'),
-  m('In country, country_id is the primary key, and no two countries can share a name. Which are keys of country?',
-    ['country_id only', 'country_id and country (the name)', 'country (the name) only', 'It has no key'], 1,
-    'A key must stay unique for every row the table could ever hold. country_id is the primary key the designers chose, and a country\'s name is unique for every country, so it is a second key. A city name is not a key: Pagila has two cities named London.'),
+# Transcribed from the master slides (Dec 19 2026): each question slide replaces the master's static version.
+q(1, 'main', 'm-check', ('replace', 'm-check'), 'Which check catches a wrong AI-written query?',
+  'An AI agent writes a monthly revenue query. It runs without errors and returns a plausible total. Which check is most likely to catch a wrong number?',
+  ['Run it again and check that it returns the same total.', "Check that the total is within 5% of last month's.",
+   'Check its joins and filters against the schema and what revenue means.', 'Ask the AI how confident it is in the total.'], 2,
+  "A rerun repeats the same logic, last month's total may share the error, and an AI's confidence isn't evidence. Only checking the SQL against the schema catches the last slide's missed refunds.")
+APPS = ['Relational', 'Document', 'Key-value', 'Graph', 'Vector']
+multi(1, 'main', 'dm-match', ('replace', 'dm-match'), 'Which kind of database fits each application?', [
+  m('A social network that suggests "people you may know" from friends of friends.', APPS, 3,
+    'Graph, for example Neo4j. "Friends of friends" follows connections two steps out, and a graph database stores those connections directly.'),
+  m("A bank's accounts and payments, where every transfer and monthly statement must add up.", APPS, 0,
+    'Relational, for example PostgreSQL. Business records in tables, with keys and constraints that keep every transfer and statement consistent.'),
+  m("A help-desk chatbot that finds the articles closest in meaning to a customer's question.", APPS, 4,
+    'Vector, for example Pinecone or pgvector. Each article is stored as a vector, and the search returns the vectors closest to the question\'s vector.'),
+  m("A busy website's logins and carts, each fetched by its session id, millions of times a second.", APPS, 2,
+    'Key-value, for example Redis. Every request looks up one value by its key, the session id, and nothing more.'),
+  m("An online store's catalog: a TV has screen sizes, a shirt has sizes and colors, a book has authors.", APPS, 1,
+    'Document, for example MongoDB. Each product is a document with its own fields, so a TV and a shirt need not share columns.'),
 ])
+q(1, 'main', 'c-schema', ('after', 'c-schema'), 'Schema and instance, in programming terms',
+  'In Python or Java terms, schema → instance is like:',
+  ['class → its objects', 'object → its class', 'method → its variables'], 0,
+  'The schema is like a class: it says what every row must look like. Each row is like one object of that class, and the instance is all the objects that exist right now. The analogy stops there: rows have no methods, and a table has no inheritance.')
+KEYCTX = [{'sql': 'SELECT COUNT(*) AS films, COUNT(DISTINCT title) AS titles,\n       COUNT(DISTINCT rating) AS ratings FROM film;'},
+          {'out': ' films | titles | ratings\n-------+--------+---------\n  1000 |   1000 |       5'}]
+multi(1, 'main', 'c-iskey', ('replace', 'c-iskey'), 'Is a column with unique values a key?', [
+  m('Is rating a key for the film table, given the counts below?', ['Yes', 'No'], 1,
+    'rating: not a key. 1,000 films share only 5 ratings.', KEYCTX),
+  m('Is title a key for the film table, given the counts below?', ['Yes', 'No'], 1,
+    'title: not a key, even though all 1,000 titles differ today. The store can add a second film with an existing title, so title is not unique for every possible row.', KEYCTX),
+])
+q(1, 'main', 'q-fk', ('replace', 'q-fk'), 'Can we delete a row that others point to?',
+  'Copy 2787 has been rented 12 times. The store tries to delete it from inventory. What does the DBMS do?',
+  ['Deletes the copy; its 12 rentals stay as they are.', 'Deletes the copy and its 12 rentals.',
+   'Rejects the delete: rentals still point to the copy.', 'Deletes the copy and empties inventory_id in those rentals.'], 2,
+  "rental.inventory_id is a foreign key to inventory, so the DBMS won't leave rentals pointing to a copy that no longer exists. Pagila's key is declared to restrict deletes like this one.")
+exit_(1, 'main', 'l1-exit', [
+  m('"Every rental gets its own number." Which part of a data model is that?', ['structure', 'operations', 'constraints'], 2,
+    'Constraints. A constraint limits what the data can be; "every rental gets its own number" is the rental key.'),
+  m('All 1,000 film titles differ today. Is title a key for film?',
+    ['Yes: every title is different.', 'No: a key must stay unique for every row the table could ever hold.',
+     "Only if title is the table's first column."], 1,
+    "No. A key must stay unique for every row the table could ever hold. Today's titles happen to differ, but the store could add a second film with an existing title."),
+  m('rental.customer_id is a foreign key to customer. What does that guarantee?',
+    ["Every rental's customer_id matches a real customer.", 'Every customer has rented at least one film.',
+     'No customer rents the same film twice.'], 0,
+    "Every rental's customer_id matches a real customer. A foreign key says the values must match a row in the other table; it says nothing about customers without rentals or repeat rentals."),
+], place='replace', title='Exit ticket (one minute)', essay='What was clear today, what was confusing, and what would help?')
 
 # ---------------- Lecture 2 ----------------
-q(2, 'main', 'l2-col', ('after', 'l2-when'), 'Which work suits a column store?',
-  'Which of these queries gains the most if film is stored by column instead of by row?',
-  ['Show every column of film 133', 'The average length of all 1,000 films', 'Insert one new film', "Change one film's title"], 1,
-  'A column store keeps all the length values together, so the average reads one column and skips the rest. The other three touch one whole row, which a row store keeps together.')
-q(2, 'main', 'l2-ww', ('after', 'l2-ww0'), 'WHERE tests one row at a time',
-  "Six rows of film: (1, PG, 86), (2, G, 48), (3, NC-17, 50), (4, G, 117), (5, G, 130), (6, PG, 169), as (film_id, rating, length). Which films does this query return?",
-  ['Films 4 and 5', 'Films 2, 4 and 5', 'Films 4, 5 and 6', 'Film 6 only'], 0,
-  'WHERE checks each row on its own: rating must be G and length over 100. Film 2 is G but 48 minutes; film 6 is long but PG. Only films 4 and 5 pass both tests.',
-  [{'sql': "SELECT title\nFROM film\nWHERE rating = 'G' AND length > 100;"}])
-q(2, 'main', 'l2-andor', ('before', 'l2-andor-q'), 'Mixing AND and OR',
-  'The request: films rated G or PG that run longer than 180 minutes. Which rows does this WHERE keep?',
-  ['G and PG films longer than 180 minutes, as asked', 'Every G film, plus PG films longer than 180 minutes',
-   'Every G and PG film, of any length', 'None: it is an error without parentheses'], 1,
-  "AND binds before OR, so PostgreSQL reads it as rating = 'G' OR (rating = 'PG' AND length > 180). Write (rating = 'G' OR rating = 'PG') AND length > 180.",
+q(2, 'main', 'l2-impl', ('before', 'l2-impl'), 'How do you think a DBMS stores your data?',
+  "A DBMS keeps your data on disk. How would you lay these three rows of film out on disk?",
+  ['row by row', 'column by column', 'both are possible'], 2,
+  'Both are possible, and real systems use each: a row store keeps each film\'s values together, a column store keeps each column\'s values together. The next slide shows both layouts.',
+  [{'out': ' film_id | title            | rating\n---------+------------------+--------\n       1 | ACADEMY DINOSAUR | PG\n       2 | ACE GOLDFINGER   | G\n       3 | ADAPTATION HOLES | NC-17'}])
+q(2, 'main', 'l2-andor-q', ('replace', 'l2-andor-q'), 'Mixing AND and OR: what does this query count?',
+  'Which sentence says what this query counts?',
+  ['Films rated G or PG that are longer than 180 minutes', 'All G films, plus the PG films longer than 180 minutes',
+   'The G films longer than 180 minutes, plus all PG films', 'Films rated both G and PG that are longer than 180 minutes'], 1,
+  "AND is applied before OR, so the query reads: G, or (PG and longer than 180 minutes). That is 178 G films plus 4 long PG films: 182. The meaning in the first option needs parentheses: next slide.",
   [{'sql': "SELECT COUNT(*)\nFROM film\nWHERE rating = 'G' OR rating = 'PG'\n  AND length > 180;"}])
-q(2, 'main', 'l2-pandas', ('before', 'l2-df-ops'), 'A table enforces its key; a DataFrame does not',
-  'You add a second row with film_id 483 to a pandas DataFrame of films, and you INSERT a second film 483 into the film table. What happens?',
-  ['Both accept it', 'Both refuse it', 'pandas accepts it; PostgreSQL refuses it', 'pandas refuses it; PostgreSQL accepts it'], 2,
-  "film_id is film's primary key, and the DBMS checks it on every insert. A DataFrame has no keys: pandas keeps both rows without complaint.")
-exit_(2, 'main', 'l2-close', [
-  m('In what order does SQL apply the clauses of this query?',
-    ['SELECT, FROM, WHERE', 'FROM, WHERE, SELECT', 'WHERE, SELECT, FROM', 'FROM, SELECT, WHERE'], 1,
-    'Take the rows FROM film, keep those WHERE length > 180 holds, then SELECT the title column. Reading in this order tells you what a query means.',
-    [{'sql': 'SELECT title FROM film WHERE length > 180;'}]),
-  m("rental_date holds a date and a time. Why does WHERE rental_date = '2026-07-04' return no rows, though 31 rentals happened that day?",
-    ['Dates must be written without quotes', "'2026-07-04' means exactly midnight, and no rental happened at 00:00:00",
-     'PostgreSQL cannot compare dates', 'The rentals of that day were deleted'], 1,
-    "Compared with a timestamp, the date means midnight. Use a range: rental_date >= '2026-07-04' AND rental_date < '2026-07-05'. The wrong query looked fine: no error, just 0 rows."),
-  m("Which condition finds every film whose description contains 'astronaut', in any capitalization?",
-    ["description LIKE '%astronaut%'", "description ILIKE '%astronaut%'", "description = 'astronaut'", "description LIKE 'astronaut'"], 1,
-    "LIKE is case-sensitive: lower-case '%astronaut%' finds 0 films, because the descriptions say Astronaut. ILIKE ignores case and finds 78. % stands for any characters."),
-])
+q(2, 'main', 'l2-orderby-q', ('replace', 'l2-orderby-q'), 'WHERE, ORDER BY and LIMIT together: what comes back?',
+  'What does this query return?',
+  ['The 3 shortest films overall, then only the G ones among them', 'The 3 shortest G films',
+   'Any 3 G films, then sorted by length', 'The 3 longest G films'], 1,
+  'WHERE keeps the G films, ORDER BY sorts them shortest first, and LIMIT comes last.',
+  [{'sql': "SELECT title, length FROM film\nWHERE rating = 'G'\nORDER BY length, title\nLIMIT 3;"}])
+exit_(2, 'main', 'l2-exit', [
+  m("In what order does SQL apply a query's clauses, by meaning?", ['SELECT, FROM, WHERE', 'FROM, WHERE, SELECT', 'WHERE, FROM, SELECT'], 1,
+    "FROM, WHERE, SELECT: start from the table's rows, keep the rows that pass, then keep the columns. We write SELECT first, but it is applied last (then ORDER BY and LIMIT)."),
+  m('SELECT rating FROM film returns 1,000 rows; with DISTINCT, 5. Why?',
+    ['DISTINCT drops films whose rating is empty.', 'Without DISTINCT, the result keeps one row per film, repeats included.',
+     'DISTINCT keeps only the first five rows.'], 1,
+    'Without DISTINCT the result is a bag: one row per film, so each rating repeats. DISTINCT keeps one copy of each, giving the 5 ratings.'),
+  m('What does UPDATE film_review SET stars = 1; do, with no WHERE?',
+    ['It fails: UPDATE needs a WHERE.', 'It gives every review 1 star.', 'It changes only the first review.'], 1,
+    'Every review gets 1 star. WHERE picks which rows change; with no WHERE, all of them do. SQL does not require a WHERE, which is why it is worth running the condition with SELECT first.'),
+], place='replace', title='Exit ticket (one minute)', essay='What was clear today, what was confusing, and what would help?')
 
 # ---------------- Lecture 3 ----------------
 q(3, 'main', 'l3-cross', ('before', 'l3-cross'), 'A join with no condition',

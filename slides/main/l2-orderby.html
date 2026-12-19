@@ -1,4 +1,4 @@
-<section class="v2 f40" data-slide="l2-orderby" id="l2-orderby" style="gap:24px">
+<section class="v2 f40" data-slide="l2-orderby" id="l2-orderby" style="gap:16px">
 <h2 class="how">Top-k: ORDER BY sorts, then LIMIT keeps k rows</h2>
 <p style="font-size:34px">A top-k query returns the k rows with the largest (or smallest) values in a column, for example the 3 longest films.</p>
 <div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> title, length <span class="sq-k">FROM</span> film
@@ -8,6 +8,6 @@
 <div class="b" data-click="1"><div class="sq"></div><p><span class="m">LIMIT 3</span> keeps the first three rows <span class="d">after</span> sorting.</p></div>
 <div class="b" data-click="2"><div class="sq"></div><p>Full order of meaning: FROM, WHERE, SELECT, then ORDER BY, then LIMIT.</p></div>
 <div class="b" data-click="3"><div class="sq"></div><p>LIMIT without ORDER BY returns <span class="w">any</span> three rows.</p></div></div>
-<p class="pn">88</p>
+<p class="pn">87</p>
 
 </section>

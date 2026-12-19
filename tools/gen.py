@@ -35,6 +35,16 @@ DECKS = {
                          (7, ['s4'], 'Set operations')]},
 }
 
+# Lectures published on the site for now (data/hosted.json). Other lectures are not generated or built.
+HOSTED = set(json.load(open(os.path.join(SITE, 'data', 'hosted.json')))['lectures'])
+for _cfg in DECKS.values():
+    _cfg['lectures'] = [l for l in _cfg['lectures'] if l[0] in HOSTED]
+for _d in [d for d, c in DECKS.items() if not c['lectures']]:
+    del DECKS[_d]
+
+# Code that is not Pagila SQL: shown, never run (another company's schema, a graph query, a syntax template)
+NORUN_SLIDES = {('main', 'm-silent'), ('main', 'dm-graph')}
+
 SQL_START = re.compile(r'^\s*(--[^\n]*\n\s*)*(SELECT|WITH|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|BEGIN|EXPLAIN|TABLE|VALUES|SHOW|COMMIT|ROLLBACK|TRUNCATE|\()\b', re.I)
 PSQL_SEP = re.compile(r'^-+(\+-+)*$')
 # first line of a PostgreSQL plan as EXPLAIN prints it
@@ -226,7 +236,8 @@ def transform(deck, sid, raw, blobs_needed, queries):
                     plan['data-out'] = str(k)
                     q.update(mode='plan', static={'lines': plan.get_text().rstrip('\n').split('\n')})
         pre['data-q'] = str(k)
-        if re.search(r'\.\.\.|…', q.get('sql', '')) and '___' not in q.get('sql', ''):
+        if (re.search(r'\.\.\.|…', q.get('sql', '')) and '___' not in q.get('sql', '')) \
+                or re.search(r'\[[A-Za-z ]+\]', q.get('sql', '')) or (deck, sid) in NORUN_SLIDES:
             pre['data-norun'] = '1'; q['norun'] = True
         out_el = sec.find(attrs={'data-out': str(k)}) if q['mode'] != 'none' else None
         if out_el is not None:
@@ -364,7 +375,10 @@ def main():
     json.dump(queries, open(os.path.join(SITE, 'data', 'queries.json'), 'w'), indent=1)
     open(os.path.join(SITE, 'data', 'setup.sql'), 'w').write('\n'.join(SETUP.values()) + '\n')
 
-    # Slidev entries
+    # Slidev entries (lecture files of lectures that are not hosted are removed)
+    for f in os.listdir(SITE):
+        m = re.fullmatch(r'lec(\d\d)\.md', f)
+        if m and int(m.group(1)) not in HOSTED: os.remove(os.path.join(SITE, f))
     for num, deck, title, pages in lectures:
         md = [f'''---
 title: "DSC 100 · Lecture {num}: {title}"
