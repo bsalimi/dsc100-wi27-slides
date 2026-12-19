@@ -1,9 +1,9 @@
 name: Keep the answers database awake
 # Supabase pauses a free project after about a week with too little activity
-# (winter break, spring break, between quarters). One tiny call a day prevents that.
+# (winter break, spring break, between quarters). One tiny call every six hours prevents that.
 on:
   schedule:
-    - cron: '23 14 * * *'
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 jobs:
   ping:

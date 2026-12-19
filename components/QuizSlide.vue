@@ -144,7 +144,7 @@ function toggleCounts() {
   showCounts.value = !showCounts.value
   if (showCounts.value && !onComment.value) lock(Math.min(step.value, steps.length - 1))   // seeing the class's answers makes yours final
   clearInterval(timer)
-  if (showCounts.value) { loadCounts(); timer = setInterval(loadCounts, 4000) }
+  if (showCounts.value) { loadCounts(); timer = setInterval(loadCounts, 10000) }
 }
 watch(step, () => {
   status.value = ''

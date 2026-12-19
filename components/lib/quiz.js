@@ -128,7 +128,7 @@ export function mountQuiz(section, quiz, context, alive) {
     const open = pop.style.display === 'none'
     pop.style.display = open ? '' : 'none'
     clearInterval(timer)
-    if (open) { showResults(); timer = setInterval(() => alive() ? showResults() : clearInterval(timer), 4000) }
+    if (open) { showResults(); timer = setInterval(() => alive() ? showResults() : clearInterval(timer), 10000) }
   }
 
   bar.append(status)

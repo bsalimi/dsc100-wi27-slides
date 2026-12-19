@@ -4,6 +4,25 @@ import fs from 'node:fs'
 const lecs = fs.readdirSync('.').filter(f => /^lec\d\d\.md$/.test(f)).sort()
 const only = process.argv.slice(2)
 fs.mkdirSync('dist', { recursive: true })
+
+// One shared copy of the large files for every lecture (Postgres in the browser and the Pagila data), so a
+// student's browser downloads them once and reuses them. Folder names carry a hash of the contents, so a new
+// version gets a new address and nobody gets a stale copy. components/lib/db.js reads data/shared.json.
+import crypto from 'node:crypto'
+const hashOf = (files) => { const h = crypto.createHash('sha256'); for (const f of files) h.update(fs.readFileSync(f)); return h.digest('hex').slice(0, 10) }
+const PG = 'node_modules/@electric-sql/pglite/dist/', PGV = JSON.parse(fs.readFileSync('node_modules/@electric-sql/pglite/package.json', 'utf8')).version
+const pgFiles = ['pglite.wasm', 'initdb.wasm', 'pglite.data'], pagilaFiles = ['schema.sql', 'pagila-data.json.gz', 'post.sql']
+const shared = {
+  pglite: `pglite-${PGV}-${hashOf(pgFiles.map(f => PG + f))}`,
+  pagila: `pagila-${hashOf(pagilaFiles.map(f => 'public/pagila/' + f))}`,
+}
+const sharedJson = JSON.stringify(shared, null, 2) + '\n'
+if (!fs.existsSync('data/shared.json') || fs.readFileSync('data/shared.json', 'utf8') !== sharedJson) fs.writeFileSync('data/shared.json', sharedJson)
+for (const [dir, src, files] of [[shared.pglite, PG, pgFiles], [shared.pagila, 'public/pagila/', pagilaFiles]]) {
+  fs.mkdirSync(`dist/shared/${dir}`, { recursive: true })
+  for (const f of files) fs.copyFileSync(src + f, `dist/shared/${dir}/${f}`)
+}
+console.log('shared files:', shared)
 const items = []
 for (const f of lecs) {
   const name = f.replace('.md', '')
@@ -39,7 +58,7 @@ h1{font-size:30px;margin:0 0 18px}h2{font-size:20px;margin:28px 0 8px}li{margin:
 <li>The pages are hosted on GitHub Pages and load fonts from Google Fonts; those services receive the usual web request data, such as your IP address.</li></ul>
 <h2>When you sign in to answer class activities</h2>
 <ul><li>Sign-in uses Google and accepts only UC San Diego (ucsd.edu) accounts. The slides receive your name, profile picture link, ucsd.edu email address and Google account ID; nothing else from your Google account is requested.</li>
-<li>When you press Submit on an activity, we store your email address, the activity, your answer (a vote, a number, a short written answer, an exit ticket, or the SQL you submitted), for a submitted query whether its result matched the expected result and how many rows and columns it returned, and the time. Submitting again replaces your earlier answer.</li>
+<li>When you press Submit on an activity, we store your email address, the activity, your answer (a vote, a number, a short written answer, an exit ticket, or the SQL you submitted), for a submitted query whether its result matched the expected result and how many rows and columns it returned, and the time the database received it. Each activity takes one submission, and it cannot be changed afterwards. We also record when you first open the answer or the class results for an activity.</li>
 <li>The answers are stored in a Supabase database (United States).</li></ul>
 <h2>Who can see your answers</h2>
 <ul><li>You can see your own answers. The instructor can see every student's answers.</li>
