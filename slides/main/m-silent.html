@@ -5,16 +5,16 @@
 <img alt="dbt Labs blog headline: Why an AI agent's revenue query was $3.5 million wrong, and how AWS fixed it with dbt Semantic Layer. Daniel Poppy, last edited on Oct 27, 2026." class="shot" src="%BASE%_blob/a210c48a659e9acbf6018378beab25d4.png" style="width:580px;height:331px"/>
 <p class="cap"><a href="https://www.getdbt.com/blog/aws-dbt-semantic-layer-ai-agent-revenue-accuracy">dbt Labs blog · Oct 27, 2026</a></p>
 </div>
-<div class="col" style="width:676px;gap:22px">
+<div class="col" data-click="1" style="width:676px;gap:22px">
 <div class="b"><div class="sq"></div><p>In a talk, two AWS solutions architects showed an AI agent's query for revenue by region. It returned <span class="w">$14.86M</span>: plausible, and wrong.</p></div>
 <pre class="code s30" data-norun="1" data-q="1"><span class="sq-k">SELECT</span> region, <span class="sq-f">SUM</span>(gross_amount)
 <span class="sq-k">FROM</span> fct_orders
 <span class="sq-k">GROUP BY</span> region;</pre>
 </div>
 </div>
-<div class="pts"><div class="b" data-click="1"><div class="sq"></div><p>True revenue was <span class="r">$11.36M</span>. The <span class="m">gross_amount</span> column counts sales before discounts and refunds. Refunds sit in a table the query never joins. Nothing in the query removes cancelled orders or test accounts.</p></div>
+<div class="pts"><div class="b" data-click="2"><div class="sq"></div><p>True revenue was <span class="r">$11.36M</span>. The <span class="m">gross_amount</span> column counts sales before discounts and refunds. Refunds sit in a table the query never joins. Nothing in the query removes cancelled orders or test accounts.</p></div>
 </div>
-<p class="take" data-click="2"><span class="r">Takeaway:</span> getting SQL right takes <span class="w">domain knowledge and a grasp of a large schema</span>. That's hard for AI: what gross_amount means and where refunds live aren't in the column names.</p>
+<p class="take" data-click="3"><span class="r">Takeaway:</span> getting SQL right takes <span class="w">domain knowledge and a grasp of a large schema</span>. That's hard for AI: what gross_amount means and where refunds live aren't in the column names.</p>
 <p class="pn">9</p>
 
 </section>

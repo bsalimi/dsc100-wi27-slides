@@ -1,8 +1,8 @@
 <section class="v2 f40" data-slide="c-sql2" id="c-sql2" style="gap:20px">
 <h2 class="how">A relational database also offers transactions</h2>
 <div class="box know"><p>A DBMS runs a group of changes as one <span class="d">transaction</span>: all of it, or none.</p></div>
-<p class="ql">Record a rental and its payment: customer 291 rents copy 2787 and pays $4.99.</p>
-<div class="outblk"><pre class="code s26" data-q="1"><span class="sq-k">BEGIN</span>;
+<p class="ql" data-click="1">Record a rental and its payment: customer 291 rents copy 2787 and pays $4.99.</p>
+<div class="outblk" data-click="1"><pre class="code s26" data-q="1"><span class="sq-k">BEGIN</span>;
 <span class="sq-k">INSERT</span> <span class="sq-k">INTO</span> rental (rental_date, inventory_id, customer_id, staff_id)
 <span class="sq-k">VALUES</span> (<span class="sq-s">'2026-07-28 18:00'</span>, <span class="sq-n">2787</span>, <span class="sq-n">291</span>, <span class="sq-n">6</span>)
 <span class="sq-k">RETURNING</span> rental_id;
@@ -10,8 +10,8 @@
 <span class="sq-k">VALUES</span> (<span class="sq-n">291</span>, <span class="sq-n">6</span>, <span class="sq-n">87605</span>, <span class="sq-n">4.99</span>, <span class="sq-s">'2026-07-28 18:00'</span>);
 <span class="sq-k">COMMIT</span>;</pre><table class="res s28" data-out="1"><tr><th class="n">rental_id</th></tr><tr><td class="n">87605</td></tr></table></div>
 <div class="pts" style="gap:14px">
-<div class="b" data-click="1"><div class="sq"></div><p><span class="d">BEGIN … COMMIT</span> make the two INSERTs one <span class="d">transaction</span>: both rows are saved, or neither is, even in a crash.</p></div>
-<div class="b" data-click="2"><div class="sq"></div><p>Until COMMIT, no one else sees the new rows, so <span class="d">no one sees half a sale</span>.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p><span class="d">BEGIN … COMMIT</span> make the two INSERTs one <span class="d">transaction</span>: both rows are saved, or neither is, even in a crash.</p></div>
+<div class="b" data-click="3"><div class="sq"></div><p>Until COMMIT, no one else sees the new rows, so <span class="d">no one sees half a sale</span>.</p></div>
 </div>
 <p class="pn">30</p>
 

@@ -6,12 +6,12 @@
 <div class="outblk"><table class="res s30"><tr><th class="n">film_id</th><th>title</th><th>rating</th></tr><tr><td class="n"><span class="mk-hl">1</span></td><td>ACADEMY DINOSAUR</td><td>PG</td></tr><tr><td class="n"><span class="mk-hl">2</span></td><td>ACE GOLDFINGER</td><td>G</td></tr><tr><td class="n"><span class="mk-hl">3</span></td><td>ADAPTATION HOLES</td><td>NC-17</td></tr></table><p class="tfoot">(3 rows)</p></div><div class="col" style="gap:6px;margin-top:18px"><p class="tl">In a schema, we underline the primary key</p><p style="font-size:40px">film(<u>film_id</u>, title, rating, …)</p></div>
 </div>
 <div class="pts" style="width:540px">
-<div class="b"><div class="sq"></div><p><span class="d">film_id</span> is the primary key of film.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>A key must stay unique for <span class="d">every row the table could ever hold</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p><span class="d">film_id</span> is the primary key of film.</p></div>
+<div class="b" data-click="2"><div class="sq"></div><p>A key must stay unique for <span class="d">every row the table could ever hold</span>.</p></div>
 </div>
 </div>
-<p class="ql" data-click="2">We try to add a second film with film_id 1. <span class="e">The DBMS rejects it:</span></p>
-<pre class="code s30" data-click="2" data-q="1" style="white-space:pre-wrap"><span class="sq-k">INSERT INTO</span> film (film_id, title, language_id)
+<p class="ql" data-click="3">We try to add a second film with film_id 1. <span class="e">The DBMS rejects it:</span></p>
+<pre class="code s30" data-click="3" data-q="1" style="white-space:pre-wrap"><span class="sq-k">INSERT INTO</span> film (film_id, title, language_id)
 <span class="sq-k">VALUES</span> (<span class="sq-n">1</span>, <span class="sq-s">'TEST FILM'</span>, <span class="sq-n">1</span>);
 <span class="lv-out" data-out="1"><span class="sq-e">ERROR:  duplicate key value violates unique constraint "film_pkey"</span>
 DETAIL:  Key (film_id)=(1) already exists.</span></pre>

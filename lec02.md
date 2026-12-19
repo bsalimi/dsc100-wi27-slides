@@ -26,7 +26,7 @@ clicks: 5
 
 ---
 layout: deck
-clicks: 1
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l2-unordered" />
@@ -61,63 +61,63 @@ clicks: 5
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-pdi" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-ldi" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l2-declarative" />
 
 ---
 layout: deck
-clicks: 4
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="l2-sfw" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-order" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l2-proj" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="l2-expr" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-sel" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-ww0" />
@@ -166,14 +166,14 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-ww-res" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-how" />
@@ -187,28 +187,28 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-andor" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-inb" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-like" />
 
 ---
 layout: deck
-clicks: 3
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l2-orderby" />
@@ -222,21 +222,21 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l2-distinct" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-sqlkinds" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-create" />
@@ -257,21 +257,21 @@ clicks: 3
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-alter" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-dfv-post" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-dfv-model" />
@@ -285,35 +285,35 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 0
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-dfv-list" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-dfv-types" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="l2-dfv-sym" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l2-pandas" />
 
 ---
 layout: deck
-clicks: 4
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="l2-dfv-trade" />

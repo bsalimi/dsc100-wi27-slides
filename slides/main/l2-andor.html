@@ -6,14 +6,14 @@
 <span class="sq-k">WHERE</span> rating = <span class="sq-s">'G'</span>
    <span class="sq-k">OR</span> (rating = <span class="sq-s">'PG'</span>
        <span class="sq-k">AND</span> length &gt; <span class="sq-n">180</span>);</pre><table class="res s40" data-out="1"><tr><th class="n">count</th></tr><tr><td class="n">182</td></tr></table></div></div>
-<div class="col" style="width:644px;gap:8px"><p class="tl r">What we meant: (G or PG), and long</p>
+<div class="col" data-click="1" style="width:644px;gap:8px"><p class="tl r">What we meant: (G or PG), and long</p>
 <div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> <span class="sq-f">COUNT</span>(*)
 <span class="sq-k">FROM</span> film
 <span class="sq-k">WHERE</span> (rating = <span class="sq-s">'G'</span>
     <span class="sq-k">OR</span> rating = <span class="sq-s">'PG'</span>)
   <span class="sq-k">AND</span> length &gt; <span class="sq-n">180</span>;</pre><table class="res s40" data-out="2"><tr><th class="n">count</th></tr><tr><td class="n">13</td></tr></table></div></div></div>
-<div class="pts"><div class="b"><div class="sq"></div><p>SQL applies <span class="m">NOT</span> first, then <span class="m">AND</span>, then <span class="m">OR</span>, the way × comes before +.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>When you mix AND and OR, <span class="r">write the parentheses</span>.</p></div></div>
+<div class="pts"><div class="b" data-click="2"><div class="sq"></div><p>SQL applies <span class="m">NOT</span> first, then <span class="m">AND</span>, then <span class="m">OR</span>, the way × comes before +.</p></div>
+<div class="b" data-click="3"><div class="sq"></div><p>When you mix AND and OR, <span class="r">write the parentheses</span>.</p></div></div>
 <p class="pn">84</p>
 
 </section>

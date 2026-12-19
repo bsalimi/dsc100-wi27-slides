@@ -4,12 +4,12 @@
 <span class="sq-k">FROM</span> film
 <span class="sq-k">WHERE</span> film_id &lt;= <span class="sq-n">6</span>
 <span class="sq-k">ORDER BY</span> film_id;</pre><table class="res s30" data-out="1"><tr><th class="n">film_id</th><th>title</th><th>rating</th><th class="n">length</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td><td>PG</td><td class="n">86</td></tr><tr><td class="n">2</td><td>ACE GOLDFINGER</td><td>G</td><td class="n">48</td></tr><tr><td class="n">3</td><td>ADAPTATION HOLES</td><td>NC-17</td><td class="n">50</td></tr><tr><td class="n">4</td><td>AFFAIR PREJUDICE</td><td>G</td><td class="n">117</td></tr><tr><td class="n">5</td><td>AFRICAN EGG</td><td>G</td><td class="n">130</td></tr><tr><td class="n">6</td><td>AGENT TRUMAN</td><td>PG</td><td class="n">169</td></tr></table></div>
-<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:620px;gap:8px"><p class="tl m">The query</p>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" data-click="1" style="width:620px;gap:8px"><p class="tl m">The query</p>
 <pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> title
 <span class="sq-k">FROM</span> film
 <span class="sq-k">WHERE</span> rating = <span class="sq-s">'G'</span>
   <span class="sq-k">AND</span> length &gt; <span class="sq-n">100</span>;</pre></div>
-<div class="col" style="width:644px;gap:8px"><p class="tl m">What it means</p>
+<div class="col" data-click="2" style="width:644px;gap:8px"><p class="tl m">What it means</p>
 <pre class="code s30">for each row f in film:
   if f.rating = 'G'
      and f.length &gt; 100:

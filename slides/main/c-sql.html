@@ -4,11 +4,11 @@
 <div class="b"><div class="sq"></div><p>With SQL we ask for the capabilities we listed: <span class="d">find an item, record a rental, revenue per location</span>.</p></div>
 </div>
 <div class="row" style="gap:40px;align-items:flex-start">
-<div class="col" style="width:650px;gap:14px"><p class="ql">Find an item by name: a film by its title.</p>
+<div class="col" data-click="1" style="width:650px;gap:14px"><p class="ql">Find an item by name: a film by its title.</p>
 <div class="outblk"><pre class="code s26" data-q="1"><span class="sq-k">SELECT</span> film_id, title, rental_rate
 <span class="sq-k">FROM</span> film
 <span class="sq-k">WHERE</span> title = <span class="sq-s">'MUSKETEERS WAIT'</span>;</pre><table class="res s28" data-out="1"><tr><th class="n">film_id</th><th>title</th><th class="n">rental_rate</th></tr><tr><td class="n">611</td><td>MUSKETEERS WAIT</td><td class="n">4.99</td></tr></table></div></div>
-<div class="col" data-click="1" style="width:606px;gap:14px"><p class="ql">Find items by category: Animation films.</p>
+<div class="col" data-click="2" style="width:606px;gap:14px"><p class="ql">Find items by category: Animation films.</p>
 <div class="outblk"><pre class="code s26" data-q="2"><span class="sq-k">SELECT</span> title
 <span class="sq-k">FROM</span> film
   <span class="sq-k">JOIN</span> film_category <span class="sq-k">USING</span> (film_id)

@@ -1,14 +1,14 @@
 <section class="v2 f40" data-slide="l2-unordered" id="l2-unordered" style="gap:32px">
 <h2>A table has no row order</h2>
 <div class="box know"><p>A relation is defined as a <span class="d">set</span> of tuples (rows). Elements of a set have no order among them, so the tuples in a relation have <span class="d">no particular order</span>.</p></div>
-<div class="row" style="gap:36px;align-items:flex-start"><div class="col" style="width:624px;gap:8px"><p class="tl">No ORDER BY</p>
+<div class="row" style="gap:36px;align-items:flex-start"><div class="col" data-click="1" style="width:624px;gap:8px"><p class="tl">No ORDER BY</p>
 <div class="outblk"><pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> film_id, title <span class="sq-k">FROM</span> film
 <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="1"><tr><th class="n">film_id</th><th>title</th></tr><tr><td class="n">483</td><td>JERICHO MULAN</td></tr><tr><td class="n">310</td><td>FEVER EMPIRE</td></tr><tr><td class="n">349</td><td>GANGS PRIDE</td></tr></table></div></div>
-<div class="col" style="width:636px;gap:8px"><p class="tl m">With ORDER BY</p>
+<div class="col" data-click="2" style="width:636px;gap:8px"><p class="tl m">With ORDER BY</p>
 <div class="outblk"><pre class="code s30" data-q="2"><span class="sq-k">SELECT</span> film_id, title <span class="sq-k">FROM</span> film
 <span class="sq-k">ORDER BY</span> film_id <span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre><table class="res s30" data-out="2"><tr><th class="n">film_id</th><th>title</th></tr><tr><td class="n">1</td><td>ACADEMY DINOSAUR</td></tr><tr><td class="n">2</td><td>ACE GOLDFINGER</td></tr><tr><td class="n">3</td><td>ADAPTATION HOLES</td></tr></table></div></div></div>
-<div class="pts"><div class="b"><div class="sq"></div><p>There is <span class="d">no default order</span>: PostgreSQL returns rows in the order they happen to sit on disk, not by key.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>The order can change after the table changes. <span class="w">Never rely on it</span>: ask with <span class="m">ORDER BY</span>.</p></div></div>
+<div class="pts"><div class="b" data-click="3"><div class="sq"></div><p>There is <span class="d">no default order</span>: PostgreSQL returns rows in the order they happen to sit on disk, not by key.</p></div>
+<div class="b" data-click="4"><div class="sq"></div><p>The order can change after the table changes. <span class="w">Never rely on it</span>: ask with <span class="m">ORDER BY</span>.</p></div></div>
 <p class="pn">62</p>
 
 </section>

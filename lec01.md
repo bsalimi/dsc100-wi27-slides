@@ -26,14 +26,14 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="m-devs" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="m-uses" />
@@ -47,28 +47,28 @@ clicks: 3
 
 ---
 layout: deck
-clicks: 4
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="m-ai-2026" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="m-ai-2024" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="m-answer-key" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="m-silent" />
@@ -82,7 +82,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="m-agent-db" />
@@ -96,14 +96,14 @@ clicks: 4
 
 ---
 layout: deck
-clicks: 3
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l1p1-03" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 7
 ---
 
 <DeckSlide deck="main" id="l1p1-05" />
@@ -124,14 +124,14 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l1p1-06a" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l1p1-06" />
@@ -201,7 +201,7 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="c-sql" />
@@ -215,77 +215,77 @@ clicks: 3
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="c-sql2" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="c-database" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="c-dbms" />
 
 ---
 layout: deck
-clicks: 3
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="c-datamodel" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 6
 ---
 
 <DeckSlide deck="main" id="dm-today" />
 
 ---
 layout: deck
-clicks: 4
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="dm-graph" />
 
 ---
 layout: deck
-clicks: 4
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="dm-vec" />
 
 ---
 layout: deck
-clicks: 4
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="dm-kv" />
 
 ---
 layout: deck
-clicks: 4
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="dm-doc" />
 
 ---
 layout: deck
-clicks: 4
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="dm-df" />
 
 ---
 layout: deck
-clicks: 4
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="dm-rel" />
@@ -299,28 +299,28 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="c-models-dbs" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="c-relation" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="d-dbms-used" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="p-rows" />
@@ -334,7 +334,7 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 0
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="c-schema" />
@@ -348,7 +348,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="c-key" />
@@ -362,21 +362,21 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="c-multikey" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="c-twokeys" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="c-fk" />
@@ -390,14 +390,14 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="p-trace" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="p-trace2" />

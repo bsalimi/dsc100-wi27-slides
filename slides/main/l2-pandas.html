@@ -6,7 +6,7 @@
 <span class="sq-k">WHERE</span> rating = <span class="sq-s">'G'</span>
   <span class="sq-k">AND</span> rental_rate = <span class="sq-n">0.99</span>
 <span class="sq-k">LIMIT</span> <span class="sq-n">2</span>;</pre><table class="res s30" data-out="1"><tr><th>title</th><th class="n">rental_rate</th></tr><tr><td>JAPANESE RUN</td><td class="n">0.99</td></tr><tr><td>GLASS DYING</td><td class="n">0.99</td></tr></table></div></div>
-<div class="col" style="width:700px;gap:8px"><p class="tl m">pandas</p>
+<div class="col" data-click="1" style="width:700px;gap:8px"><p class="tl m">pandas</p>
 <pre class="code s30">g = film.loc[
   (film.rating == <span class="sq-s">'G'</span>) &amp;
   (film.rental_rate == <span class="sq-n">0.99</span>),
@@ -15,9 +15,9 @@ g.<span class="sq-f">head</span>(<span class="sq-n">2</span>)
           title  rental_rate
 3  JAPANESE RUN         0.99
 6   GLASS DYING         0.99</pre></div></div>
-<div class="pts"><div class="b"><div class="sq"></div><p>Both return the same <span class="r">64 films</span>; here, the first two.</p></div>
-<div class="b" data-click="1"><div class="sq"></div><p>To use both, pull a query's result into pandas with <span class="m">pandas.read_sql</span>, as we did for film.</p></div></div>
-<p class="take" data-click="2"><span class="r">Takeaway:</span> the same filter in SQL and in pandas returns the same rows.</p>
+<div class="pts"><div class="b" data-click="2"><div class="sq"></div><p>Both return the same <span class="r">64 films</span>; here, the first two.</p></div>
+<div class="b" data-click="3"><div class="sq"></div><p>To use both, pull a query's result into pandas with <span class="m">pandas.read_sql</span>, as we did for film.</p></div></div>
+<p class="take" data-click="4"><span class="r">Takeaway:</span> the same filter in SQL and in pandas returns the same rows.</p>
 <p class="pn">101</p>
 
 </section>
