@@ -67,18 +67,43 @@ export async function mountGoogleButton(el, size = 'medium') {
 
 export async function signOut() { const c = await getClient(); await c?.auth.signOut() }
 
+// Each answer is submitted once. The database refuses a second submission and any change to it,
+// and sets the time itself (created_at). Returns { saved, at } or throws { final: true, mine } if already submitted.
 export async function saveAnswer(quizId, kind, answer, correct = null, detail = null) {
   const c = await getClient()
   if (!c || !auth.user) return { saved: false }
-  const { error } = await c.from('responses').upsert(
-    { course, quiz_id: quizId, kind, answer, correct, detail, user_id: auth.user.id, email: auth.email },
-    { onConflict: 'course,quiz_id,user_id' })
-  if (error) throw new Error(/row-level security/i.test(error.message) ? 'this answer is final: you already saw the answer' : error.message)
-  return { saved: true, at: new Date() }
+  const { data, error } = await c.from('responses')
+    .insert({ course, quiz_id: quizId, kind, answer, correct, detail })
+    .select('answer, created_at').single()
+  if (error) {
+    if (error.code === '23505' || /duplicate key/i.test(error.message)) {
+      const e = new Error('you already submitted this answer; it is final')
+      e.final = true; e.mine = await myAnswer(quizId).catch(() => null)
+      throw e
+    }
+    throw new Error(error.message)
+  }
+  return { saved: true, at: new Date(data.created_at) }
 }
 
-// The student has now seen the answer or the class results: from here on the answer cannot change
-// (the database refuses updates once revealed_at is set).
+// This student's own submitted answers, keyed by quiz id: { answer, at, revealed }
+export async function myAnswers(quizIds) {
+  const c = await getClient()
+  if (!c || !auth.user || !quizIds.length) return {}
+  let { data, error } = await c.from('responses').select('quiz_id, answer, created_at, revealed_at')
+    .eq('course', course).eq('user_id', auth.user.id).in('quiz_id', quizIds)
+  if (error) {   // a project without revealed_at yet
+    ({ data, error } = await c.from('responses').select('quiz_id, answer, created_at')
+      .eq('course', course).eq('user_id', auth.user.id).in('quiz_id', quizIds))
+    if (error) throw new Error(error.message)
+  }
+  const out = {}
+  for (const r of data ?? []) out[r.quiz_id] = { answer: r.answer, at: new Date(r.created_at), revealed: !!r.revealed_at }
+  return out
+}
+export async function myAnswer(quizId) { return (await myAnswers([quizId]))[quizId] ?? null }
+
+// The student has now seen the answer or the class results. The database sets the time, once.
 export async function markRevealed(quizId) {
   const c = await getClient()
   if (!c || !auth.user) return

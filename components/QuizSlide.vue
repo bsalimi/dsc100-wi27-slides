@@ -6,7 +6,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { onSlideEnter, useSlideContext } from '@slidev/client'
 import bank from '../data/questions.json'
-import { auth, saveAnswer, classCounts, listAnswers, isInstructor, markRevealed } from './lib/supa.js'
+import { auth, saveAnswer, myAnswers, classCounts, listAnswers, isInstructor, markRevealed } from './lib/supa.js'
 import { highlightSql } from './lib/highlight.js'
 
 const props = defineProps<{ id: string }>()
@@ -27,23 +27,25 @@ const kicker = item?.kicker ?? (isExit ? 'Exit ticket' : 'Question')
 
 const step = ref(0)                                   // 0..n-1 questions, n = the comment box (if any)
 const picked = ref<(number | null)[]>(steps.map((_, i) => { const v = store.get('ans:' + qid(i)); const k = v ? LETTERS.indexOf(v) : -1; return k >= 0 ? k : null }))
-// recorded: the answer reached the course database. locked: the student has seen the answer or the class results,
-// so the answer is final (the database refuses changes too). The answer is shown only once it is recorded.
+// recorded: the answer was submitted (to the course database; on this device only when the site has no database).
+// Each answer is submitted once and is final from then on; the database refuses a second submission and keeps
+// the time. The answer and the class results show only after submitting; seeing them is recorded too (revealed).
 const recorded = ref<boolean[]>(steps.map((_, i) => store.get('rec:' + qid(i)) === '1'))
-const locked = ref<boolean[]>(steps.map((_, i) => store.get('lock:' + qid(i)) === '1'))
-const shown = ref<boolean[]>(steps.map((_, i) => isMulti && locked.value[i]))
-const canSee = (i: number) => isInstructor() || recorded.value[i] || !auth.configured
-const isLocked = (i: number) => locked.value[i] && !isInstructor()
+const at = ref<(string | null)[]>(steps.map((_, i) => store.get('at:' + qid(i))))
+const locked = ref<boolean[]>(steps.map((_, i) => store.get('lock:' + qid(i)) === '1'))   // revealed: the answer or class results were seen
+const shown = ref<boolean[]>(steps.map((_, i) => isMulti && recorded.value[i]))
+const canSee = (i: number) => isInstructor() || recorded.value[i]
 const hhmm = (d: Date) => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+const when = (i: number) => at.value[i] ? ' at ' + hhmm(new Date(at.value[i] as string)) : ''
 function lock(i: number) {
-  if (isInstructor() || locked.value[i]) return
+  if (locked.value[i]) return
   locked.value[i] = true; store.set('lock:' + qid(i), '1')
   markRevealed(qid(i)).catch(() => {})
 }
 function reveal(i: number) { shown.value[i] = true; lock(i) }
 const status = ref('')
 const essay = ref(store.get('ans:' + essayId) ?? '')
-const essaySent = ref(false)
+const essaySent = ref(hasEssay && store.get('rec:' + essayId) === '1')
 const counts = ref<Record<string, number> | null>(null)
 const showCounts = ref(false)
 const answers = ref<any[]>([])
@@ -56,33 +58,39 @@ const ctx = computed(() => (cur.value?.context ?? []).map((c: any) => c.table ? 
 const print = computed(() => ['print', 'overview'].includes($renderContext.value))
 
 function esc(s: string) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }
+const needSignIn = () => auth.configured && !auth.user
 
-function note(r: { saved: boolean }) {
-  return r.saved ? '✓ Recorded' : (auth.configured ? 'Saved on this device. Sign in (top right) to send it.' : 'Saved on this device.')
+function setRecorded(i: number, d: Date) {
+  recorded.value[i] = true; store.set('rec:' + qid(i), '1')
+  at.value[i] = d.toISOString(); store.set('at:' + qid(i), at.value[i] as string)
 }
 
-async function choose(k: number) {
+// picking only selects; Submit sends it, once
+function choose(k: number) {
   const i = Math.min(step.value, steps.length - 1)
-  if (isLocked(i)) { status.value = 'Your answer is final: you have seen the answer.'; return }
+  if (recorded.value[i]) { status.value = 'You submitted' + when(i) + '. Your answer is final.'; return }
   picked.value[i] = k
   store.set('ans:' + qid(i), LETTERS[k])
-  status.value = ''
+  status.value = needSignIn() ? 'Sign in (top right), then press Submit.' : 'Press Submit when you are sure: you can submit once.'
+}
+
+async function submit() {
+  const i = Math.min(step.value, steps.length - 1)
+  const k = picked.value[i]
+  if (k === null || recorded.value[i]) return
+  if (needSignIn()) { status.value = 'Sign in (top right) to submit. Your choice is kept on this device.'; return }
   try {
     const r: any = await saveAnswer(qid(i), 'poll', LETTERS[k], k === steps[i].answer)
-    if (r.saved) {
-      recorded.value[i] = true; store.set('rec:' + qid(i), '1')
-      status.value = '✓ Recorded at ' + hhmm(r.at) + (isMulti ? '' : '. You can now see the answer; after that it is final.')
-      if (isMulti) reveal(i)
-    } else if (auth.configured) {
-      status.value = 'Saved on this device only. Sign in (top right) to record it; the answer shows once it is recorded.'
-    } else {
-      status.value = 'Saved on this device.'
-      if (isMulti) shown.value[i] = true
-    }
+    setRecorded(i, r.saved ? r.at : new Date())
+    status.value = (r.saved ? '✓ Submitted' : '✓ Submitted on this device') + when(i) + '. Your answer is final.'
+    if (isMulti) reveal(i)
   } catch (e: any) {
-    if (/final/.test(e.message)) {          // answered and revealed earlier, on another device
-      recorded.value[i] = true; store.set('rec:' + qid(i), '1'); reveal(i)
-      status.value = 'Your answer was recorded earlier and is final.'
+    if (e.final) {                               // submitted earlier, perhaps on another device
+      const m = e.mine
+      if (m) { const j = LETTERS.indexOf(m.answer); if (j >= 0) { picked.value[i] = j; store.set('ans:' + qid(i), m.answer) } }
+      setRecorded(i, m?.at ?? new Date())
+      status.value = 'You submitted earlier' + when(i) + '. Your answer is final.'
+      if (isMulti) reveal(i)
     } else status.value = 'Not sent: ' + e.message
   }
   if (showCounts.value) loadCounts()
@@ -90,11 +98,36 @@ async function choose(k: number) {
 
 async function sendEssay() {
   const t = essay.value.trim()
-  if (!t) return
+  if (!t || essaySent.value) return
   store.set('ans:' + essayId, t)
-  try { status.value = note(await saveAnswer(essayId, 'text', t)); essaySent.value = true }
-  catch (e: any) { status.value = 'Not sent: ' + e.message }
+  if (needSignIn()) { status.value = 'Sign in (top right) to send. Your text is kept on this device.'; return }
+  try {
+    const r: any = await saveAnswer(essayId, 'text', t)
+    essaySent.value = true; store.set('rec:' + essayId, '1')
+    status.value = (r.saved ? '✓ Sent at ' + hhmm(r.at) : '✓ Kept on this device') + '. Thank you.'
+  } catch (e: any) {
+    if (e.final) { essaySent.value = true; store.set('rec:' + essayId, '1'); if (e.mine) essay.value = e.mine.answer; status.value = 'You sent your comments earlier.' }
+    else status.value = 'Not sent: ' + e.message
+  }
 }
+
+// after sign-in (and on load), bring back what this student already submitted, from any device
+async function restore() {
+  if (!auth.user) return
+  try {
+    const mine: any = await myAnswers([...steps.map((_, i) => qid(i)), ...(hasEssay ? [essayId] : [])])
+    steps.forEach((_, i) => {
+      const m = mine[qid(i)]
+      if (!m) return
+      const j = LETTERS.indexOf(m.answer); if (j >= 0) { picked.value[i] = j; store.set('ans:' + qid(i), m.answer) }
+      setRecorded(i, m.at)
+      if (m.revealed) { locked.value[i] = true; store.set('lock:' + qid(i), '1') }
+      if (isMulti) shown.value[i] = true
+    })
+    if (hasEssay && mine[essayId]) { essay.value = mine[essayId].answer; essaySent.value = true; store.set('rec:' + essayId, '1') }
+  } catch { /* offline: keep what this device knows */ }
+}
+watch(() => auth.user?.id, () => restore(), { immediate: true })
 
 async function loadCounts() {
   try {
@@ -147,7 +180,7 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
     <h2 class="qs-title">{{ item.title }}</h2>
 
     <div v-if="isMulti" class="qs-steps">
-      <button v-for="(s, k) in steps" :key="k" class="qs-dot" :class="{ on: step === k, done: picked[k] !== null }" @click="step = k">Question {{ k + 1 }}</button>
+      <button v-for="(s, k) in steps" :key="k" class="qs-dot" :class="{ on: step === k, done: recorded[k] }" @click="step = k">Question {{ k + 1 }}</button>
       <button v-if="hasEssay" class="qs-dot" :class="{ on: onComment, done: essaySent }" @click="step = steps.length">Your comments</button>
     </div>
 
@@ -163,7 +196,7 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
       <div class="qs-opts" :class="{ two: short }">
         <button v-for="(o, k) in cur.options" :key="k" class="qs-opt"
                 :class="{ picked: picked[i] === k, right: shown[i] && k === cur.answer, wrong: shown[i] && picked[i] === k && k !== cur.answer }"
-                :disabled="print || isLocked(i)" @click="choose(k)">
+                :disabled="print || recorded[i]" @click="choose(k)">
           <span v-if="showCounts && counts" class="qs-bar" :style="{ width: pct(k) + '%' }" />
           <span class="qs-letter">{{ LETTERS[k] }}</span>
           <span class="qs-text">{{ o }}</span>
@@ -178,7 +211,7 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
 
     <template v-else>
       <p class="qs-stem">{{ item.essay }}</p>
-      <textarea v-model="essay" class="qs-essay" rows="6" maxlength="1500" placeholder="A sentence or two is plenty." @keydown="quiet" />
+      <textarea v-model="essay" class="qs-essay" rows="6" maxlength="1500" placeholder="A sentence or two is plenty." :disabled="essaySent" @keydown="quiet" />
       <!-- comments are private: they are never shown as class results (the instructor reads them on the dashboard) -->
     </template>
 
@@ -186,12 +219,14 @@ const i = computed(() => Math.min(step.value, steps.length - 1))
       <span class="qs-status">{{ status }}</span>
       <span v-if="showCounts && counts" class="qs-n">{{ total }} answer{{ total === 1 ? '' : 's' }}</span>
       <template v-if="!isMulti">
-        <button class="qs-btn" :disabled="!canSee(0)" :title="canSee(0) ? '' : 'Record your answer first (sign in, top right)'" @click="shown[0] ? (shown[0] = false) : reveal(0)">{{ shown[0] ? 'Hide the answer' : 'Show the answer' }}</button>
+        <button v-if="!recorded[0]" class="qs-btn" :disabled="picked[0] === null" :title="picked[0] === null ? 'Pick an answer first' : ''" @click="submit">Submit</button>
+        <button class="qs-btn" :class="{ ghost: !recorded[0] }" :disabled="!canSee(0)" :title="canSee(0) ? '' : 'Submit your answer first (sign in, top right)'" @click="shown[0] ? (shown[0] = false) : reveal(0)">{{ shown[0] ? 'Hide the answer' : 'Show the answer' }}</button>
       </template>
       <template v-else>
         <button v-if="step > 0" class="qs-btn ghost" @click="step--">← Back</button>
-        <button v-if="!onComment && (hasEssay || step < steps.length - 1)" class="qs-btn" @click="step++">{{ picked[i] === null ? 'Skip' : 'Next' }} →</button>
-        <button v-if="onComment" class="qs-btn" :disabled="!essay.trim()" @click="sendEssay">Send</button>
+        <button v-if="!onComment && !recorded[i]" class="qs-btn" :disabled="picked[i] === null" @click="submit">Submit</button>
+        <button v-if="!onComment && (hasEssay || step < steps.length - 1)" class="qs-btn" :class="{ ghost: !recorded[i] }" @click="step++">{{ recorded[i] ? 'Next' : 'Skip' }} →</button>
+        <button v-if="onComment" class="qs-btn" :disabled="!essay.trim() || essaySent" @click="sendEssay">{{ essaySent ? 'Sent' : 'Send' }}</button>
       </template>
       <button v-if="auth.configured && auth.user && !onComment && (isInstructor() || recorded[i])" class="qs-btn ghost" @click="toggleCounts">{{ showCounts ? 'Hide class results' : 'Class results' }}</button>
     </div>
