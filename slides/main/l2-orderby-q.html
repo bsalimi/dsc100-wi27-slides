@@ -1,1 +1,18 @@
-<section class="v2 f36" data-act="choice" data-answer="b" data-slide="l2-orderby-q" id="l2-orderby-q" style="gap:18px"><h2>Sorting by two columns: which column comes first matters</h2><div class="box q"><p class="boxt">Think for a minute, then vote</p><p>What is the difference between ORDER BY rating, title and ORDER BY title, rating?</p><p class="opt">(a) None: both sort by both columns.</p><p class="opt">(b) The first sorts by rating, then by title within each rating; the second sorts by title.</p><p class="opt">(c) The second column is ignored.</p></div><div class="row" data-click="1" style="gap:32px;align-items:flex-start"><div class="col" style="flex:1;gap:8px"><pre class="code s26"><span class="sq-k">ORDER BY</span> rating, title <span class="sq-k">LIMIT</span> <span class="sq-n">4</span></pre><div class="outblk"><table class="res s26"><tr><th>title</th><th>rating</th></tr><tr><td>ACE GOLDFINGER</td><td>G</td></tr><tr><td>AFFAIR PREJUDICE</td><td>G</td></tr><tr><td>AFRICAN EGG</td><td>G</td></tr><tr><td>ALAMO VIDEOTAPE</td><td>G</td></tr></table></div></div><div class="col" style="flex:1;gap:8px"><pre class="code s26"><span class="sq-k">ORDER BY</span> title, rating <span class="sq-k">LIMIT</span> <span class="sq-n">4</span></pre><div class="outblk"><table class="res s26"><tr><th>title</th><th>rating</th></tr><tr><td>ACADEMY DINOSAUR</td><td>PG</td></tr><tr><td>ACE GOLDFINGER</td><td>G</td></tr><tr><td>ADAPTATION HOLES</td><td>NC-17</td></tr><tr><td>AFFAIR PREJUDICE</td><td>G</td></tr></table></div></div></div><p data-click="1"><span class="r">Answer: (b).</span> The second column only breaks ties in the first.</p><p class="pn">89</p></section>
+<section class="v2 f40" data-act="choice" data-answer="b" data-slide="l2-orderby-q" id="l2-orderby-q" style="gap:30px"><h2 class="q">WHERE, ORDER BY and LIMIT together: what comes back?</h2>
+<pre class="code s30" data-q="1"><span class="sq-k">SELECT</span> title, length <span class="sq-k">FROM</span> film
+<span class="sq-k">WHERE</span> rating = <span class="sq-s">'G'</span>
+<span class="sq-k">ORDER BY</span> length, title
+<span class="sq-k">LIMIT</span> <span class="sq-n">3</span>;</pre>
+<div class="box q"><p class="boxt">Think for 30 seconds, then vote</p>
+<p class="opt">(a) The 3 shortest films overall, then only the G ones among them</p>
+<p class="opt">(b) The 3 shortest G films</p>
+<p class="opt">(c) Any 3 G films, then sorted by length</p>
+<p class="opt">(d) The 3 longest G films</p></div>
+<p data-click="1"><span class="r">Answer: (b).</span> WHERE keeps the G films, ORDER BY sorts them shortest first, and LIMIT comes last.</p><p class="pn">89</p><!-- old notes: Now a different query with two sort columns. ORDER BY rating, then length descending, LIMIT 3. Which sentence says what it returns? (a) the three longest films of any rating; (b) the three longest G films; (c) the longest film of each rating; (d) the three shortest G films. Think for 30 seconds, then vote.
+
+[Run the poll; read the result before clicking.]
+
+[Click] The answer is (b). The first column decides: rating puts all the G films first. The second column, length descending, only orders the films within each rating, longest first. LIMIT 3 then keeps the first three rows, all G films. (a) would need ORDER BY length DESC alone. (c) is not something ORDER BY and LIMIT can do. (d) ignores DESC.
+
+[Expected answer: (b). G sorts first both alphabetically and in Pagila's rating type order. This query was not run for the slide; run it before class if you want to show the titles. -->
+</section>

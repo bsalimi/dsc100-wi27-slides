@@ -1,5 +1,5 @@
 <section class="v2 f44" data-slide="l2-df" id="l2-df" style="gap:12px">
-<h2>A DataFrame is a table with an order and row labels</h2>
+<h2>Relational data model versus DataFrames</h2>
 <div class="box know"><p>A <span class="d">DataFrame</span> (Lecture 1's list) is a table with rows and columns in a fixed <span class="d">order</span>, each with a <span class="d">label</span>; pandas calls row labels the <span class="d">index</span>.</p></div>
 <p class="tl m">pandas: the film table as a DataFrame</p>
 <pre class="code s30">film = pd.<span class="sq-f">read_sql</span>(
@@ -13,6 +13,6 @@ film.<span class="sq-f">head</span>(<span class="sq-n">3</span>)
 <div class="pts"><div class="b"><div class="sq"></div><p>No ORDER BY: rows came in whatever order the DBMS found them; pandas labeled them <span class="d">0, 1, 2</span>.</p></div>
 </div>
 <p class="take" data-click="1"><span class="r">Takeaway:</span> a DataFrame keeps an order that a table never promised.</p>
-<p class="pn">101</p>
+<p class="pn">98</p>
 
 </section>

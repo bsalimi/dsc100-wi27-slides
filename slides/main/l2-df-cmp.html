@@ -1,0 +1,16 @@
+<section class="v2 f48" data-slide="l2-df-cmp" id="l2-df-cmp" style="gap:60px">
+<h2>Matrix, table and DataFrame side by side</h2>
+<table class="res s44"><tr><th></th><th>Matrix</th><th>Relational table</th><th>DataFrame</th></tr>
+<tr><td><b>Schema</b></td><td>implicit</td><td>declared, fixed</td><td>inferred</td></tr>
+<tr><td><b>Types</b></td><td>one for all</td><td>one per column</td><td>one per column</td></tr>
+<tr><td><b>Row order</b></td><td>by position</td><td><span class="w">none</span></td><td>ordered</td></tr>
+<tr><td><b>Labels</b></td><td>none</td><td>column names</td><td>rows, columns</td></tr>
+<tr><td><b>Keys</b></td><td>none</td><td><span class="r">enforced</span></td><td><span class="w">not enforced</span></td></tr>
+<tr><td><b>Lives in</b></td><td>memory</td><td>the DBMS</td><td>one program</td></tr></table>
+<div class="pts">
+<div class="b" data-click="1"><div class="sq"></div><p>A DataFrame is flexible for <span class="d">analysis</span>; a table keeps shared data <span class="d">correct</span>.</p></div>
+<div class="b" data-click="1"><div class="sq"></div><p>So we use both: SQL to keep and fetch, pandas to analyze.</p></div>
+</div>
+<p class="pn">104</p>
+
+</section>

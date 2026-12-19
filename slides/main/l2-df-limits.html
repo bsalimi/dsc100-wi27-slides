@@ -1,0 +1,22 @@
+<section class="v2 f40" data-slide="l2-df-limits" id="l2-df-limits" style="gap:36px">
+<h2>Matrices and tables each have limits for analysis</h2>
+<p class="tl">A matrix: three film columns as plain numbers</p>
+<div class="row" style="gap:36px;align-items:center">
+<pre class="code s30" style="width:770px">film2[[<span class="sq-s">"length"</span>, <span class="sq-s">"rental_rate"</span>,
+       <span class="sq-s">"replacement_cost"</span>]].<span class="sq-f">to_numpy</span>()[:<span class="sq-n">3</span>]
+[[171.     2.99  29.99]
+ [158.     4.99  20.99]
+ [185.     2.99  27.99]]</pre>
+<div class="pts" style="flex:1">
+<div class="b"><div class="sq"></div><p><span class="w">One type</span> for every cell: length 171 became 171.0.</p></div>
+<div class="b"><div class="sq"></div><p><span class="w">No labels</span>: nothing says which column is the price.</p></div>
+</div></div>
+<p class="tl">A relational table</p>
+<div class="pts">
+<div class="b"><div class="sq"></div><p><span class="w">Schema fixed up front</span>: every column and its type are declared in CREATE TABLE, before any row.</p></div>
+<div class="b"><div class="sq"></div><p><span class="w">No row order</span>: rows come back in any order unless the query asks with ORDER BY.</p></div>
+</div>
+<p class="take" data-click="1"><span class="r">Takeaway:</span> a DataFrame was designed to remove these four limits.</p>
+<p class="pn">100</p>
+
+</section>

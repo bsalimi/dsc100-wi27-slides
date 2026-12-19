@@ -292,7 +292,8 @@ def main():
             cur = starts.get(sid, cur)
             sec_of[sid] = cur
         for num, secs, title in cfg['lectures']:
-            ids = [s for s in order if sec_of[s] in secs]
+            # slides the author hid in the master deck are skipped, like the master's presenter does
+            ids = [s for s in order if sec_of[s] in secs and not re.match(r'<section\s+hidden\b', open(os.path.join(src, 'slides', f'{s}.html'), encoding='utf8').read().lstrip())]
             pages = []
             for sid in ids:
                 raw = open(os.path.join(src, 'slides', f'{sid}.html'), encoding='utf8').read()

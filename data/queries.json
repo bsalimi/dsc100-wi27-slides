@@ -1176,104 +1176,6 @@
  },
  {
   "deck": "main",
-  "slide": "l2-like-q",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT description\nFROM film\nWHERE film_id IN (557, 891);",
-  "static": {
-   "cols": [
-    "description"
-   ],
-   "numCols": [
-    false
-   ],
-   "rows": [
-    [
-     "A Stunning Tale of a Mad Cow And a Boy who must Battle a Boy in ."
-    ],
-    [
-     ".Berlin"
-    ],
-    [
-     "A Boring Display of a Man And a Dog who must Redeem a Girl in A ."
-    ],
-    [
-     ".U-Boat"
-    ]
-   ],
-   "rowCls": [
-    "",
-    "",
-    "",
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "l2-like-ans",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT COUNT(*)\nFROM film\nWHERE description LIKE '%Astronaut%';",
-  "static": {
-   "cols": [
-    "count"
-   ],
-   "numCols": [
-    true
-   ],
-   "rows": [
-    [
-     "78"
-    ]
-   ],
-   "rowCls": [
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "l2-like-ans",
-  "k": 2,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT title\nFROM film\nWHERE description LIKE '%Astronaut%'\nORDER BY title LIMIT 3;",
-  "static": {
-   "cols": [
-    "title"
-   ],
-   "numCols": [
-    false
-   ],
-   "rows": [
-    [
-     "ALLEY EVOLUTION"
-    ],
-    [
-     "AMERICAN CIRCUS"
-    ],
-    [
-     "ANGELS LIFE"
-    ]
-   ],
-   "rowCls": [
-    "",
-    "",
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
   "slide": "l2-orderby",
   "k": 1,
   "mode": "table",
@@ -1310,6 +1212,14 @@
    "footer": null
   },
   "hlTexts": []
+ },
+ {
+  "deck": "main",
+  "slide": "l2-orderby-q",
+  "k": 1,
+  "mode": "none",
+  "cls": "code s30",
+  "sql": "SELECT title, length FROM film\nWHERE rating = 'G'\nORDER BY length, title\nLIMIT 3;"
  },
  {
   "deck": "main",
@@ -1393,55 +1303,11 @@
  },
  {
   "deck": "main",
-  "slide": "l2-ex",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT title, rating, length\nFROM film\nWHERE rating IN ('PG', 'PG-13')\n  AND description LIKE '%Dog%'\nORDER BY length\nLIMIT 3;",
-  "static": {
-   "cols": [
-    "title",
-    "rating",
-    "length"
-   ],
-   "numCols": [
-    false,
-    false,
-    true
-   ],
-   "rows": [
-    [
-     "CHAMPION FLATLINERS",
-     "PG",
-     "51"
-    ],
-    [
-     "GOODFELLAS SALUTE",
-     "PG",
-     "56"
-    ],
-    [
-     "VISION TORQUE",
-     "PG-13",
-     "59"
-    ]
-   ],
-   "rowCls": [
-    "",
-    "",
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
   "slide": "l2-create",
   "k": 1,
   "mode": "none",
   "cls": "code s32",
-  "sql": "CREATE TABLE film_review (\n  review_id    INTEGER PRIMARY KEY,\n  film_id      INTEGER NOT NULL REFERENCES film(film_id),\n  customer_id  INTEGER NOT NULL REFERENCES customer(customer_id),\n  stars        SMALLINT NOT NULL,\n  written_on   DATE\n);"
+  "sql": "CREATE TABLE film_review (\n  review_id    INTEGER PRIMARY KEY,\n  film_id      INTEGER REFERENCES film(film_id),\n  customer_id  INTEGER REFERENCES customer(customer_id),\n  stars        SMALLINT,\n  written_on   DATE\n);"
  },
  {
   "deck": "main",
@@ -1450,42 +1316,6 @@
   "mode": "none",
   "cls": "code s30",
   "sql": "INSERT INTO film_review VALUES\n  (1, 611, 291, 5, '2026-01-06'),\n  (2,   1, 291, 3, '2026-01-07'),\n  (3,   2, 130, 4, NULL);\n\nSELECT * FROM film_review;"
- },
- {
-  "deck": "main",
-  "slide": "l2-refuse",
-  "k": 1,
-  "mode": "none",
-  "cls": "code s28",
-  "sql": "INSERT INTO film_review\nVALUES (1, 2, 291, 4, NULL);",
-  "printedOutput": "ERROR:  duplicate key value violates unique constraint \"film_review_pkey\""
- },
- {
-  "deck": "main",
-  "slide": "l2-refuse",
-  "k": 2,
-  "mode": "none",
-  "cls": "code s28",
-  "sql": "INSERT INTO film_review\nVALUES (NULL, 2, 291, 4, NULL);",
-  "printedOutput": "ERROR:  null value in column \"review_id\" of relation \"film_review\" violates not-null constraint"
- },
- {
-  "deck": "main",
-  "slide": "l2-refuse",
-  "k": 3,
-  "mode": "none",
-  "cls": "code s28",
-  "sql": "INSERT INTO film_review\nVALUES (4, 99999, 291, 4, NULL);",
-  "printedOutput": "ERROR:  insert or update on table \"film_review\" violates foreign key constraint \"film_review_film_id_fkey\""
- },
- {
-  "deck": "main",
-  "slide": "l2-refuse",
-  "k": 4,
-  "mode": "none",
-  "cls": "code s28",
-  "sql": "INSERT INTO film_review\nVALUES (5, 2, 291, 'great', NULL);",
-  "printedOutput": "ERROR:  invalid input syntax for type smallint: \"great\""
  },
  {
   "deck": "main",
@@ -1521,19 +1351,6 @@
   "printedOutput": "ERROR:  relation \"film_review\" does not exist",
   "static": {
    "error": "ERROR:  relation \"film_review\" does not exist"
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "l2-act-table",
-  "k": 1,
-  "mode": "error",
-  "cls": "code s24",
-  "sql": "CREATE TABLE watchlist (\n  customer_id  INTEGER REFERENCES customer(customer_id),\n  film_id      INTEGER REFERENCES film(film_id),\n  added_on     DATE,\n  PRIMARY KEY (customer_id, film_id)\n);\nINSERT INTO watchlist VALUES (291, 611, '2026-01-06'), (291, 1, '2026-01-06');\nINSERT INTO watchlist VALUES (291, 611, '2026-01-09');",
-  "printedOutput": "ERROR:  duplicate key value violates unique constraint \"watchlist_pkey\"\nDETAIL:  Key (customer_id, film_id)=(291, 611) already exists.",
-  "static": {
-   "error": "ERROR:  duplicate key value violates unique constraint \"watchlist_pkey\"\nDETAIL:  Key (customer_id, film_id)=(291, 611) already exists."
   },
   "hlTexts": []
  },
@@ -1593,93 +1410,6 @@
     ]
    ],
    "rowCls": [
-    "",
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "l2-ai",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT rental_id, customer_id FROM rental\nWHERE rental_date = '2026-07-04';",
-  "static": {
-   "cols": [
-    "rental_id",
-    "customer_id"
-   ],
-   "numCols": [
-    false,
-    false
-   ],
-   "rows": [],
-   "rowCls": [],
-   "footer": "(0 rows)"
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "l2-ai",
-  "k": 2,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT rental_date\nFROM rental\nWHERE rental_id = 54;",
-  "static": {
-   "cols": [
-    "rental_date"
-   ],
-   "numCols": [
-    false
-   ],
-   "rows": [
-    [
-     "2022-05-25 06:23:25+00"
-    ]
-   ],
-   "rowCls": [
-    ""
-   ],
-   "footer": null
-  },
-  "hlTexts": []
- },
- {
-  "deck": "main",
-  "slide": "l2-ai-ans",
-  "k": 1,
-  "mode": "table",
-  "cls": "code s30",
-  "sql": "SELECT rental_id, rental_date FROM rental\nWHERE rental_date >= '2026-07-04'\n  AND rental_date <  '2026-07-05'\nORDER BY rental_date LIMIT 3;",
-  "static": {
-   "cols": [
-    "rental_id",
-    "rental_date"
-   ],
-   "numCols": [
-    true,
-    false
-   ],
-   "rows": [
-    [
-     "86966",
-     "2026-07-04 01:04:38.71124+00"
-    ],
-    [
-     "86951",
-     "2026-07-04 01:09:10.118683+00"
-    ],
-    [
-     "86940",
-     "2026-07-04 01:35:31.933386+00"
-    ]
-   ],
-   "rowCls": [
-    "",
     "",
     ""
    ],

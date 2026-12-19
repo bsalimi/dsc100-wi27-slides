@@ -1,35 +1,6 @@
 [
  {
   "type": "sql",
-  "id": "main/l2-like-q",
-  "deck": "main",
-  "slide": "l2-like-q",
-  "answerFrom": "main/l2-like-ans/1",
-  "answerSql": "SELECT COUNT(*)\nFROM film\nWHERE description LIKE '%Astronaut%';"
- },
- {
-  "type": "sql",
-  "id": "main/l2-ex",
-  "deck": "main",
-  "slide": "l2-ex"
- },
- {
-  "type": "sql",
-  "id": "main/l2-act-table",
-  "deck": "main",
-  "slide": "l2-act-table"
- },
- {
-  "type": "sqlfix",
-  "label": "Fix the query",
-  "answerSql": "SELECT rental_id, customer_id FROM rental WHERE rental_date >= '2026-07-04' AND rental_date < '2026-07-05';",
-  "id": "main/l2-ai",
-  "deck": "main",
-  "slide": "l2-ai",
-  "answerFrom": "activities.json"
- },
- {
-  "type": "sql",
   "id": "main/l3-ex",
   "deck": "main",
   "slide": "l3-ex",

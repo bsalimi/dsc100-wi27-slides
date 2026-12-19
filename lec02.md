@@ -194,7 +194,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 0
 ---
 
 <DeckSlide deck="main" id="l2-andor-q" />
@@ -222,20 +222,6 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-like-q" />
-
----
-layout: deck
-clicks: 0
----
-
-<DeckSlide deck="main" id="l2-like-ans" />
-
----
-layout: deck
 clicks: 3
 ---
 
@@ -257,13 +243,6 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-ex" />
-
----
-layout: deck
 clicks: 0
 ---
 
@@ -271,17 +250,10 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 2
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="l2-create" />
-
----
-layout: deck
-clicks: 3
----
-
-<DeckSlide deck="main" id="l2-insert" />
 
 ---
 layout: deck
@@ -292,17 +264,10 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
+clicks: 3
 ---
 
-<DeckSlide deck="main" id="l2-fk-dir" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-refuse" />
+<DeckSlide deck="main" id="l2-insert" />
 
 ---
 layout: deck
@@ -323,7 +288,7 @@ layout: deck
 clicks: 1
 ---
 
-<DeckSlide deck="main" id="l2-act-table" />
+<DeckSlide deck="main" id="l2-df-hist" />
 
 ---
 layout: deck
@@ -331,6 +296,27 @@ clicks: 1
 ---
 
 <DeckSlide deck="main" id="l2-df" />
+
+---
+layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="l2-df-kinds" />
+
+---
+layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="l2-df-limits" />
+
+---
+layout: deck
+clicks: 0
+---
+
+<DeckSlide deck="main" id="l2-df-adds" />
 
 ---
 layout: deck
@@ -355,24 +341,17 @@ clicks: 1
 
 ---
 layout: deck
+clicks: 1
+---
+
+<DeckSlide deck="main" id="l2-df-cmp" />
+
+---
+layout: deck
 clicks: 3
 ---
 
 <DeckSlide deck="main" id="l2-pandas" />
-
----
-layout: deck
-clicks: 1
----
-
-<DeckSlide deck="main" id="l2-ai" />
-
----
-layout: deck
-clicks: 2
----
-
-<DeckSlide deck="main" id="l2-ai-ans" />
 
 ---
 layout: deck
