@@ -19,7 +19,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="l2-where" />
@@ -54,14 +54,14 @@ clicks: 2
 
 ---
 layout: deck
-clicks: 3
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="l2-when" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-pdi" />
@@ -236,7 +236,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-create" />
@@ -264,7 +264,7 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 0
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="l2-dfv-post" />
@@ -313,7 +313,7 @@ clicks: 2
 
 ---
 layout: deck
-clicks: 3
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l2-dfv-trade" />
@@ -334,7 +334,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 4
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="l2-close" />

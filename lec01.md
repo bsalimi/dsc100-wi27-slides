@@ -40,7 +40,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 0
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="m-jobs" />
@@ -89,7 +89,7 @@ clicks: 2
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="m-course-for" />
@@ -117,7 +117,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 0
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="l1p1-06s" />
@@ -145,28 +145,28 @@ clicks: 4
 
 ---
 layout: deck
-clicks: 0
+clicks: 5
 ---
 
 <DeckSlide deck="main" id="l1p1-09" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 7
 ---
 
 <DeckSlide deck="main" id="l1p1-10" />
 
 ---
 layout: deck
-clicks: 1
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="l1p1-12" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 7
 ---
 
 <DeckSlide deck="main" id="l1p1-12q" />
@@ -180,14 +180,14 @@ clicks: 6
 
 ---
 layout: deck
-clicks: 5
+clicks: 9
 ---
 
 <DeckSlide deck="main" id="c-weeks" />
 
 ---
 layout: deck
-clicks: 2
+clicks: 8
 ---
 
 <DeckSlide deck="main" id="d-needs" />
@@ -208,7 +208,7 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 2
+clicks: 3
 ---
 
 <DeckSlide deck="main" id="c-txn-why" />
@@ -250,42 +250,42 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="dm-graph" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="dm-vec" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="dm-kv" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="dm-doc" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="dm-df" />
 
 ---
 layout: deck
-clicks: 0
+clicks: 4
 ---
 
 <DeckSlide deck="main" id="dm-rel" />
@@ -299,7 +299,7 @@ clicks: 0
 
 ---
 layout: deck
-clicks: 0
+clicks: 1
 ---
 
 <DeckSlide deck="main" id="c-models-dbs" />
@@ -369,7 +369,7 @@ clicks: 1
 
 ---
 layout: deck
-clicks: 1
+clicks: 2
 ---
 
 <DeckSlide deck="main" id="c-twokeys" />
